@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dev-dist/
+build/
+.wrangler/
+
+# Test & coverage artifacts
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Environment & local state
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Nix build symlinks
+result
+result-*

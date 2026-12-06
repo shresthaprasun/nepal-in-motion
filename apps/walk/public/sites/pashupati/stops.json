@@ -1,0 +1,291 @@
+{
+  "siteId": "pashupati",
+  "stops": [
+    {
+      "id": "stop-01",
+      "order": 1,
+      "title": "West Gate & The Sacred Threshold",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": true,
+      "coords": [
+        27.71047,
+        85.34815
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/01-west-gate.wav",
+      "etiquetteNote": "Leave shoes and leather items at the West Gate shoe stand before stepping toward the sanctum threshold.",
+      "restrictedForNonHindus": false,
+      "transcript": "Welcome to Pashupatinath, Nepal's most revered Shiva sanctuary beside the Bagmati River. Before you stands the gilded West Gate, marking the boundary of a living temple complex continuously active since the fifth century. Here, pilgrims shed worldly haste, store leather and footwear, and prepare for darshan or an unhurried riverside walk.",
+      "highlights": [
+        "Gilded western gateway & temple bell pavilion",
+        "Shoe & leather storage stands before the inner threshold",
+        "Orientation to Sightseeing (all visitors) vs. Worship paths"
+      ]
+    },
+    {
+      "id": "stop-02",
+      "order": 2,
+      "title": "Main Courtyard & The Great Nandi",
+      "modes": [
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71044,
+        85.34847
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/02-main-courtyard-nandi.wav",
+      "etiquetteNote": "Photography and leather items are strictly prohibited inside the courtyard.",
+      "restrictedForNonHindus": true,
+      "restrictedNotice": "Hindus Only: Entry past the West Gate into the main inner courtyard is reserved exclusively for practicing Hindus. Non-Hindu visitors can view the golden roofs clearly from the East Bank Pandra Shivalaya terrace.",
+      "transcript": "Inside the stone-paved inner courtyard, your gaze meets the colossal gilded bronze Nandi, Shiva's loyal bull mount, facing the sanctum doorway. Installed during the Malla era, this monumental sculpture anchors the courtyard's sacred geometry. Devotees whisper prayers into Nandi's ear and circumambulate clockwise past shrines honoring Surya, Vasuki Naga, and Narayan.",
+      "highlights": [
+        "Monumental gilded Malla-era Nandi sculpture",
+        "Clockwise parikrama shrines around the paved courtyard",
+        "Carved wooden struts beneath the two-tiered copper roof"
+      ]
+    },
+    {
+      "id": "stop-03",
+      "order": 3,
+      "title": "Garbhagriha & Panchamukhi Lingam",
+      "modes": [
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71044,
+        85.3487
+      ],
+      "durationSec": 19,
+      "audioUrl": "/sites/pashupati/audio/03-garbhagriha-lingam.wav",
+      "etiquetteNote": "Keep phones switched off or silent inside the sanctum queue and follow temple priest guidance.",
+      "restrictedForNonHindus": true,
+      "restrictedNotice": "Hindus Only: Access to the Garbhagriha sanctum is strictly reserved for Hindu worshippers. Non-Hindu guests may listen to this architectural and spiritual story from outside the courtyard.",
+      "transcript": "At the spiritual heart of the pagoda rests the four-faced Panchamukhi Shiva Lingam inside the silver-clad Garbhagriha. Each directional face—Sadyojata, Vamadeva, Aghora, and Tatpurusha—plus the upward-gazing Ishana embodies an element and cosmic aspect of Shiva. South Indian Bhatta priests perform daily abhisheka with Bagmati water, milk, and bel leaves.",
+      "highlights": [
+        "Four-faced sacred Panchamukhi Lingam iconography",
+        "Silver-embossed sanctum doorways & gold-plated pagoda roof",
+        "Centuries-old daily Bhatta priestly ritual tradition"
+      ]
+    },
+    {
+      "id": "stop-04",
+      "order": 4,
+      "title": "Arya Ghat & Sacred Riverbank",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71085,
+        85.34943
+      ],
+      "durationSec": 22,
+      "audioUrl": "/sites/pashupati/audio/04-arya-ghat.wav",
+      "etiquetteNote": "Observe from a respectful distance and never take close-up photos or videos of bereaved families or cremation pyres.",
+      "restrictedForNonHindus": false,
+      "transcript": "Stepping toward the western riverbank brings you to Arya Ghat, the most sacred cremation terrace along the Bagmati. In Hindu belief, departing here releases the soul from the cycle of rebirth, with ashes carried southward toward the Ganges. Notice the serene dignity of the rituals, the carved stone lions, and the quiet resilience of mourning families.",
+      "highlights": [
+        "Historic stone cremation platforms beside the Bagmati",
+        "Philosophical view of moksha & the cycle of life",
+        "Strict privacy & respectful photography etiquette"
+      ]
+    },
+    {
+      "id": "stop-05",
+      "order": 5,
+      "title": "Bhasmeshwar Ghat & Stone Bridge",
+      "modes": [
+        "sightseeing"
+      ],
+      "isFree": false,
+      "coords": [
+        27.70994,
+        85.34922
+      ],
+      "durationSec": 19,
+      "audioUrl": "/sites/pashupati/audio/05-bhasmeshwar-ghat.wav",
+      "etiquetteNote": "Keep the central stone bridge walkway clear for funeral processions and devotees crossing with offerings.",
+      "restrictedForNonHindus": false,
+      "transcript": "South of the central stone bridge lies Bhasmeshwar Ghat, where riverside steps accommodate everyday community cremations beneath centuries-old stone pavilions. Pause on the bridge to watch the Bagmati flow between sacred stone embankments. Across the water, wooden sattal rest houses once sheltered pilgrims arriving on foot from across the Himalayas.",
+      "highlights": [
+        "Vantage point on the central stone river bridge",
+        "Community cremation ghats & heritage sattal pavilions",
+        "Inscribed Licchavi-era stone water spouts nearby"
+      ]
+    },
+    {
+      "id": "stop-06",
+      "order": 6,
+      "title": "Sandhya Aarati East Bank Steps",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.7106,
+        85.34971
+      ],
+      "durationSec": 21,
+      "audioUrl": "/sites/pashupati/audio/06-sandhya-aarati.wav",
+      "etiquetteNote": "Arrive 30–40 minutes before sunset to find seating without blocking temple stairways or walkways.",
+      "restrictedForNonHindus": false,
+      "transcript": "Every dusk at around six o'clock, these East Bank stone steps transform into an amphitheater of fire and devotion for Bagmati Sandhya Aarati. Three priests raise towering multi-tiered brass oil lamps in synchronized arcs while bells, damaru drums, and conch shells echo off the water. Anyone may sit peacefully here to witness the ceremony.",
+      "highlights": [
+        "Prime free-access evening Sandhya Aarati amphitheater",
+        "Synchronized multi-tiered oil lamps & sacred music",
+        "Clear sunset reflection of the main pagoda across the river"
+      ]
+    },
+    {
+      "id": "stop-07",
+      "order": 7,
+      "title": "Pandra Shivalaya (Fifteen Shrines Terrace)",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71101,
+        85.35011
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/07-pandra-shivalaya.wav",
+      "etiquetteNote": "Ask politely before taking portraits of resident sadhus seated on the shrine verandas.",
+      "restrictedForNonHindus": false,
+      "transcript": "Just above the Aarati steps stand the Pandra Shivalaya, a serene row of fifteen whitewashed stone shrines built in memory of nineteenth-century nobles. Each domed pavilion houses a Shiva lingam inside a shaded sanctuary. For non-Hindu visitors, this elevated terrace offers the finest panoramic view across the river into Pashupatinath's golden rooftops.",
+      "highlights": [
+        "15 symmetrical Rana-era domed Shiva shrines",
+        "Best non-Hindu panoramic lookout over the Main Temple",
+        "Quiet stone veranda & traditional sadhu gathering spot"
+      ]
+    },
+    {
+      "id": "stop-08",
+      "order": 8,
+      "title": "Ram Mandir & Ascetic Caves",
+      "modes": [
+        "sightseeing"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71019,
+        85.34989
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/08-ram-mandir.wav",
+      "etiquetteNote": "Keep voices low near meditation caves and watch your footing on steep stone steps.",
+      "restrictedForNonHindus": false,
+      "transcript": "Following the southern riverbank path leads to Ram Mandir, a tranquil Vaishnavite courtyard nestled beside ancient cliffside meditation caves. For generations, wandering yogis and Tantric adepts retreated into these cool rock chambers above the river during monsoon rains. Today, soft morning sunlight filters through sculpted brick archways, revealing Pashupatinath's quieter contemplative side.",
+      "highlights": [
+        "Peaceful Vaishnavite courtyard south of the main ghats",
+        "Rock-cut meditation caves used by historic ascetics",
+        "Views of the southern Bagmati gorge & carved brickwork"
+      ]
+    },
+    {
+      "id": "stop-09",
+      "order": 9,
+      "title": "Gorakhnath Temple & Mrigasthali Forest",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71088,
+        85.35203
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/09-gorakhnath-mrigasthali.wav",
+      "etiquetteNote": "Do not feed the wild spotted deer or macaques in Mrigasthali forest, and secure loose food bags.",
+      "restrictedForNonHindus": false,
+      "transcript": "Climbing the stone steps eastward brings you under the cool canopy of Mrigasthali, the ancient Deer Forest where legend says Shiva once wandered in disguise as a golden gazelle. At the ridge stands the ornate brick shikhara of Gorakhnath Temple, sacred to Nath yogis who honor the mystic founder of Hatha Yoga tradition.",
+      "highlights": [
+        "Shaded woodland canopy & wild spotted deer habitat",
+        "Tall terracotta shikhara of Gorakhnath Temple",
+        "Mythological trail of Shiva's sojourn as a golden deer"
+      ]
+    },
+    {
+      "id": "stop-10",
+      "order": 10,
+      "title": "Vishwaroopa Courtyard & Stone Art",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.7099,
+        85.35327
+      ],
+      "durationSec": 21,
+      "audioUrl": "/sites/pashupati/audio/10-vishwaroopa.wav",
+      "etiquetteNote": "Avoid leaning on weathered stone reliefs or stepping onto raised altar plinths.",
+      "restrictedForNonHindus": false,
+      "transcript": "Tucked deeper on the eastern plateau lies the walled courtyard of Vishwaroopa, often missed by hurried tour groups. Built in the nineteenth century, the sanctuary preserves fine carved stone sculptures, courtyard bells, and quiet devotional stillness beneath mature pipal trees. Take a moment here to appreciate the intricate Licchavi and Malla stone craft traditions.",
+      "highlights": [
+        "Secluded eastern sanctuary away from main crowds",
+        "Intricate Nepali stone carvings & courtyard bronze bells",
+        "Shaded pipal courtyard ideal for unhurried reflection"
+      ]
+    },
+    {
+      "id": "stop-11",
+      "order": 11,
+      "title": "Guhyeshwari Forest Trail",
+      "modes": [
+        "worship",
+        "sightseeing"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71187,
+        85.35384
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/11-guhyeshwari-trail.wav",
+      "etiquetteNote": "Guhyeshwari's inner sanctum is also Hindu-only; stay along the peaceful northern forest path and outer courtyard.",
+      "restrictedForNonHindus": false,
+      "transcript": "Descending the northern woodland trail brings you near Guhyeshwari, one of South Asia's most revered Shakti Peetha shrines dedicated to the Goddess Adi Shakti. Revered by both Hindus and Newar Vajrayana Buddhists, this serene river bend balances Shiva's presence at Pashupatinath with sacred feminine energy, accompanied by birdsong and rustling bamboo.",
+      "highlights": [
+        "Scenic northern woodland descent along the upper Bagmati",
+        "Revered Shakti Peetha uniting Hindu & Vajrayana traditions",
+        "Cool shaded trail connecting east and west riverbanks"
+      ]
+    },
+    {
+      "id": "stop-12",
+      "order": 12,
+      "title": "Kailash Hill & Licchavi Chaityas",
+      "modes": [
+        "sightseeing",
+        "worship"
+      ],
+      "isFree": false,
+      "coords": [
+        27.71186,
+        85.34918
+      ],
+      "durationSec": 20,
+      "audioUrl": "/sites/pashupati/audio/12-kailash-hill.wav",
+      "etiquetteNote": "Walk clockwise around ancient chaityas and keep clear of steep terraced ledges along the western ridge.",
+      "restrictedForNonHindus": false,
+      "transcript": "Your loop concludes atop Kailash Hill, overlooking the entire Pashupatinath valley from the northwest. Scattered across these grassy terraces sit weathered fifth-to-seventh-century Licchavi stone chaityas and Shiva lingams, testifying to over fifteen hundred years of shared Hindu and Buddhist reverence. Rest under the pines as temple bells drift upward from the Bagmati below.",
+      "highlights": [
+        "Fifth-to-seventh-century Licchavi stone chaityas & shrines",
+        "Sweeping elevated view of the temple complex & river valley",
+        "Peaceful conclusion before descending back toward the West Gate"
+      ]
+    }
+  ]
+}

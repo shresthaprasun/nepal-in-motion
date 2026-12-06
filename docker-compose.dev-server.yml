@@ -1,0 +1,37 @@
+services:
+  walk:
+    container_name: nepal-invites-walk-dev-server
+    image: "${IMAGE_NAME:-nepal-invites-walk}:${IMAGE_TAG:-dev}"
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev-server
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-4173}:4173"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - ENTITLEMENT_SECRET=${ENTITLEMENT_SECRET:-}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:-}
+      - RESEND_API_KEY=${RESEND_API_KEY:-}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,604 @@
+{
+  "siteId": "pashupati",
+  "tileSize": 256,
+  "totalTiles": 85,
+  "totalBytes": 73440,
+  "vectorSvgBytes": 51482,
+  "tiles": [
+    {
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/0/0/0.webp",
+      "bytes": 1824
+    },
+    {
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/1/0/0.webp",
+      "bytes": 568
+    },
+    {
+      "z": 1,
+      "x": 0,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/1/0/1.webp",
+      "bytes": 1346
+    },
+    {
+      "z": 1,
+      "x": 1,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/1/1/0.webp",
+      "bytes": 1478
+    },
+    {
+      "z": 1,
+      "x": 1,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/1/1/1.webp",
+      "bytes": 2134
+    },
+    {
+      "z": 2,
+      "x": 0,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/2/0/0.webp",
+      "bytes": 374
+    },
+    {
+      "z": 2,
+      "x": 0,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/2/0/1.webp",
+      "bytes": 338
+    },
+    {
+      "z": 2,
+      "x": 0,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/2/0/2.webp",
+      "bytes": 322
+    },
+    {
+      "z": 2,
+      "x": 0,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/2/0/3.webp",
+      "bytes": 1614
+    },
+    {
+      "z": 2,
+      "x": 1,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/2/1/0.webp",
+      "bytes": 340
+    },
+    {
+      "z": 2,
+      "x": 1,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/2/1/1.webp",
+      "bytes": 1028
+    },
+    {
+      "z": 2,
+      "x": 1,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/2/1/2.webp",
+      "bytes": 1842
+    },
+    {
+      "z": 2,
+      "x": 1,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/2/1/3.webp",
+      "bytes": 348
+    },
+    {
+      "z": 2,
+      "x": 2,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/2/2/0.webp",
+      "bytes": 334
+    },
+    {
+      "z": 2,
+      "x": 2,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/2/2/1.webp",
+      "bytes": 3454
+    },
+    {
+      "z": 2,
+      "x": 2,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/2/2/2.webp",
+      "bytes": 4370
+    },
+    {
+      "z": 2,
+      "x": 2,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/2/2/3.webp",
+      "bytes": 458
+    },
+    {
+      "z": 2,
+      "x": 3,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/2/3/0.webp",
+      "bytes": 384
+    },
+    {
+      "z": 2,
+      "x": 3,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/2/3/1.webp",
+      "bytes": 344
+    },
+    {
+      "z": 2,
+      "x": 3,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/2/3/2.webp",
+      "bytes": 292
+    },
+    {
+      "z": 2,
+      "x": 3,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/2/3/3.webp",
+      "bytes": 1180
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/0/0.webp",
+      "bytes": 420
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/0/1.webp",
+      "bytes": 338
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/0/2.webp",
+      "bytes": 412
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/0/3.webp",
+      "bytes": 334
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/0/4.webp",
+      "bytes": 378
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/0/5.webp",
+      "bytes": 358
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/0/6.webp",
+      "bytes": 292
+    },
+    {
+      "z": 3,
+      "x": 0,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/0/7.webp",
+      "bytes": 3350
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/1/0.webp",
+      "bytes": 354
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/1/1.webp",
+      "bytes": 294
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/1/2.webp",
+      "bytes": 232
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/1/3.webp",
+      "bytes": 258
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/1/4.webp",
+      "bytes": 250
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/1/5.webp",
+      "bytes": 234
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/1/6.webp",
+      "bytes": 266
+    },
+    {
+      "z": 3,
+      "x": 1,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/1/7.webp",
+      "bytes": 316
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/2/0.webp",
+      "bytes": 406
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/2/1.webp",
+      "bytes": 232
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/2/2.webp",
+      "bytes": 258
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/2/3.webp",
+      "bytes": 250
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/2/4.webp",
+      "bytes": 234
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/2/5.webp",
+      "bytes": 266
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/2/6.webp",
+      "bytes": 246
+    },
+    {
+      "z": 3,
+      "x": 2,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/2/7.webp",
+      "bytes": 320
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/3/0.webp",
+      "bytes": 340
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/3/1.webp",
+      "bytes": 258
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/3/2.webp",
+      "bytes": 250
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/3/3.webp",
+      "bytes": 2142
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/3/4.webp",
+      "bytes": 4150
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/3/5.webp",
+      "bytes": 480
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/3/6.webp",
+      "bytes": 242
+    },
+    {
+      "z": 3,
+      "x": 3,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/3/7.webp",
+      "bytes": 308
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/4/0.webp",
+      "bytes": 388
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/4/1.webp",
+      "bytes": 250
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/4/2.webp",
+      "bytes": 680
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/4/3.webp",
+      "bytes": 7904
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/4/4.webp",
+      "bytes": 7128
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/4/5.webp",
+      "bytes": 2176
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/4/6.webp",
+      "bytes": 572
+    },
+    {
+      "z": 3,
+      "x": 4,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/4/7.webp",
+      "bytes": 290
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/5/0.webp",
+      "bytes": 354
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/5/1.webp",
+      "bytes": 234
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/5/2.webp",
+      "bytes": 266
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/5/3.webp",
+      "bytes": 982
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/5/4.webp",
+      "bytes": 1862
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/5/5.webp",
+      "bytes": 212
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/5/6.webp",
+      "bytes": 220
+    },
+    {
+      "z": 3,
+      "x": 5,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/5/7.webp",
+      "bytes": 344
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/6/0.webp",
+      "bytes": 310
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/6/1.webp",
+      "bytes": 266
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/6/2.webp",
+      "bytes": 246
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/6/3.webp",
+      "bytes": 242
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/6/4.webp",
+      "bytes": 212
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/6/5.webp",
+      "bytes": 220
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/6/6.webp",
+      "bytes": 258
+    },
+    {
+      "z": 3,
+      "x": 6,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/6/7.webp",
+      "bytes": 1048
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 0,
+      "url": "/sites/pashupati/map-tiles/3/7/0.webp",
+      "bytes": 416
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 1,
+      "url": "/sites/pashupati/map-tiles/3/7/1.webp",
+      "bytes": 316
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 2,
+      "url": "/sites/pashupati/map-tiles/3/7/2.webp",
+      "bytes": 314
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 3,
+      "url": "/sites/pashupati/map-tiles/3/7/3.webp",
+      "bytes": 286
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 4,
+      "url": "/sites/pashupati/map-tiles/3/7/4.webp",
+      "bytes": 274
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 5,
+      "url": "/sites/pashupati/map-tiles/3/7/5.webp",
+      "bytes": 320
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 6,
+      "url": "/sites/pashupati/map-tiles/3/7/6.webp",
+      "bytes": 346
+    },
+    {
+      "z": 3,
+      "x": 7,
+      "y": 7,
+      "url": "/sites/pashupati/map-tiles/3/7/7.webp",
+      "bytes": 1664
+    }
+  ]
+}

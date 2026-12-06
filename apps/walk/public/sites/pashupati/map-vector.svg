@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+  <defs>
+    <linearGradient id="parchmentBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F1E2" />
+      <stop offset="55%" stop-color="#F2E8D2" />
+      <stop offset="100%" stop-color="#EAE0C6" />
+    </linearGradient>
+    <radialGradient id="hillGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DCE4C7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#DCE4C7" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6CE65" />
+      <stop offset="55%" stop-color="#D99B2B" />
+      <stop offset="100%" stop-color="#A86E14" />
+    </linearGradient>
+    <pattern id="restrictedHatch" width="16" height="16" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#9E2A2B" stroke-width="2.5" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="stoneCourtyard" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#E3D4B7" />
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#CBB794" stroke-width="1.2" />
+    </pattern>
+  </defs>
+
+  <!-- Parchment Terrain Base -->
+  <rect width="2048" height="2048" fill="url(#parchmentBg)" />
+
+  <!-- Topographic Elevation Hills -->
+  <ellipse cx="997.24" cy="994.09" rx="95" ry="70" fill="url(#hillGlow)" />
+  <ellipse cx="1181.24" cy="1052.81" rx="150" ry="135" fill="url(#hillGlow)" />
+  <ellipse cx="1265.4" cy="993.44" rx="110" ry="80" fill="url(#hillGlow)" />
+
+  <!-- Contour Rings: Kailash Hill -->
+  <ellipse cx="997.24" cy="994.09" rx="80" ry="56" fill="none" stroke="#C6B89A" stroke-width="1" stroke-dasharray="5 3" />
+  <ellipse cx="997.24" cy="994.09" rx="58" ry="40" fill="none" stroke="#B6A583" stroke-width="1" />
+  <ellipse cx="997.24" cy="994.09" rx="36" ry="24" fill="#E9E0C8" stroke="#A69470" stroke-width="1" />
+
+  <!-- Contour Rings: Mrigasthali Ridge -->
+  <ellipse cx="1176.24" cy="1057.81" rx="130" ry="115" fill="none" stroke="#BFC5A2" stroke-width="1" stroke-dasharray="6 3" />
+  <ellipse cx="1173.24" cy="1053.81" rx="98" ry="84" fill="none" stroke="#ACB68C" stroke-width="1" />
+  <ellipse cx="1167.24" cy="1051.81" rx="64" ry="54" fill="#DFE4C9" stroke="#96A474" stroke-width="1" />
+
+  <!-- Bagmati River Valley & Stone Embankments -->
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#C8B696" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#B09A77" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#1E6873" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#2D8490" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#4CA4AF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 1408 1134.64 L 1336.32 1052.68 L 1285.12 980.97 L 1264.64 965.61 L 1177.6 936.92 L 1111.04 902.09 L 1085.44 881.6 L 1059.84 899.02 L 1048.58 950.24 L 1080.32 988.14 L 1077.25 1006.58 L 1042.43 1027.07 L 1019.9 1070.1 L 1005.57 1129.52 L 1003.52 1201.23 L 1018.88 1278.06 L 1052.67 1370.26 L 1087.49 1462.46 L 1070.08 1554.66" fill="none" stroke="#8BD0D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8" stroke-opacity="0.7" />
+
+  <!-- West Bank Stone Ghats (Arya Ghat & Bhasmeshwar Ghat) -->
+  <g>
+    <rect x="997.63" y="1037.76" width="20" height="44" rx="2" fill="#DDD0B6" stroke="#8C7756" stroke-width="1" />
+    <rect x="985.54" y="1098.92" width="20" height="44" rx="2" fill="#DDD0B6" stroke="#8C7756" stroke-width="1" />
+  </g>
+
+  <!-- East Bank Aarati Amphitheater Steps & Pandra Terrace -->
+  <g>
+    <rect x="1019.74" y="1048.01" width="34" height="60" rx="3" fill="#E6D9BE" stroke="#957E5D" stroke-width="1" />
+    <circle cx="1029.74" cy="1066.01" r="2.5" fill="#D97B24" />
+    <circle cx="1029.74" cy="1076.01" r="3" fill="#E89B2D" />
+    <circle cx="1029.74" cy="1086.01" r="2.5" fill="#D97B24" />
+  </g>
+
+  <!-- River Bridges -->
+  
+    <g transform="translate(1083.39, 879.55) rotate(-14)">
+      <rect x="-17" y="-5" width="34" height="10" rx="2" fill="#9E8768" stroke="#6E5A40" stroke-width="1" />
+      <rect x="-15" y="-3" width="30" height="6" rx="1" fill="#D8C7A6" />
+    </g>
+  
+  
+    <g transform="translate(1026.05, 1061.9) rotate(4)">
+      <rect x="-15" y="-5" width="30" height="10" rx="2" fill="#9E8768" stroke="#6E5A40" stroke-width="1" />
+      <rect x="-13" y="-3" width="26" height="6" rx="1" fill="#D8C7A6" />
+    </g>
+  
+  
+    <g transform="translate(1011.71, 1115.17) rotate(-2)">
+      <rect x="-15" y="-5" width="30" height="10" rx="2" fill="#9E8768" stroke="#6E5A40" stroke-width="1" />
+      <rect x="-13" y="-3" width="26" height="6" rx="1" fill="#D8C7A6" />
+    </g>
+  
+
+  <!-- Illustrated Stone Footpaths -->
+  <path d="M 877.55 1084.46 L 937.97 1084.46 L 956.39 1086.42" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 877.55 1084.46 L 937.97 1084.46 L 956.39 1086.42" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<path d="M 937.97 1084.46 L 947.75 1053.26 L 989.76 1044.81 L 1011.63 1059.76" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 937.97 1084.46 L 947.75 1053.26 L 989.76 1044.81 L 1011.63 1059.76" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<path d="M 937.97 1084.46 L 968.47 1123.47 L 999.54 1118.92" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 937.97 1084.46 L 968.47 1123.47 L 999.54 1118.92" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<path d="M 1027.74 1076.01 L 1050.76 1049.36 L 1041.55 1085.77 L 1038.1 1102.67" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 1027.74 1076.01 L 1050.76 1049.36 L 1041.55 1085.77 L 1038.1 1102.67" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<path d="M 1038.1 1102.67 L 1099.1 1085.77 L 1161.24 1057.81 L 1196.92 1095.52 L 1232.6 1121.52" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 1038.1 1102.67 L 1099.1 1085.77 L 1161.24 1057.81 L 1196.92 1095.52 L 1232.6 1121.52" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+<path d="M 1161.24 1057.81 L 1214.18 1018.8 L 1265.4 993.44 L 1165.27 958.98 L 1076.08 929.73 L 1030.04 968.74 L 997.24 994.09" fill="none" stroke="#C5B089" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+         <path d="M 1161.24 1057.81 L 1214.18 1018.8 L 1265.4 993.44 L 1165.27 958.98 L 1076.08 929.73 L 1030.04 968.74 L 997.24 994.09" fill="none" stroke="#E9DEC4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3" />
+
+  <!-- West Gate Entrance Plaza -->
+  <rect x="915.97" y="1066.46" width="40" height="36" rx="5" fill="#E3D3B3" stroke="#9B8360" stroke-width="1" />
+  <g transform="translate(937.97, 1084.46) scale(0.35)">
+    <rect x="-18" y="-28" width="36" height="56" rx="4" fill="#9E2A2B" stroke="#D89B2B" stroke-width="3" />
+    <polygon points="-24,-22 0,-42 24,-22" fill="url(#goldRoof)" stroke="#754E10" stroke-width="1.5" />
+  </g>
+
+  <!-- Restricted Inner Sanctum Courtyard (Pixel-Aligned to geoBounds) -->
+  <polygon points="950.06,1066.91 989.19,1066.91 989.19,1107.22 950.06,1107.22" fill="url(#stoneCourtyard)" stroke="#8C2323" stroke-width="2" />
+  <polygon points="950.06,1066.91 989.19,1066.91 989.19,1107.22 950.06,1107.22" fill="url(#restrictedHatch)" />
+
+  <!-- Great Nandi Sculpture inside Courtyard -->
+  <g transform="translate(956.39, 1086.42) scale(0.32)">
+    <ellipse cx="4" cy="8" rx="22" ry="13" fill="#4E3B2C" fill-opacity="0.28" />
+    <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#C7B492" stroke="#7A6547" stroke-width="2" />
+    <ellipse cx="0" cy="-2" rx="13" ry="8" fill="#E7B346" stroke="#8F6314" stroke-width="1.5" />
+    <circle cx="11" cy="-4" r="5" fill="#F2C864" stroke="#8F6314" stroke-width="1.2" />
+  </g>
+
+  <!-- Main Pashupatinath 2.5D Isometric Two-Tier Golden Pagoda -->
+  <g transform="translate(969.62, 1086.42) scale(0.32)">
+    <polygon points="-58,36 62,36 82,58 -36,58" fill="#423020" fill-opacity="0.25" />
+    <rect x="-56" y="-22" width="112" height="62" rx="4" fill="#7D2021" stroke="#4D1314" stroke-width="2.5" />
+    <polygon points="0,-54 -72,18 72,18" fill="url(#goldRoof)" stroke="#734A0E" stroke-width="2" />
+    <polygon points="-64,18 64,18 54,28 -54,28" fill="#5D1617" />
+    <rect x="-36" y="-56" width="72" height="32" fill="#8C2526" stroke="#D89B2B" stroke-width="2" />
+    <polygon points="0,-96 -52,-46 52,-46" fill="url(#goldRoof)" stroke="#734A0E" stroke-width="2" />
+    <line x1="0" y1="-96" x2="0" y2="-122" stroke="#F5CA5C" stroke-width="5" stroke-linecap="round" />
+    <circle cx="0" cy="-124" r="6" fill="#F9DC85" stroke="#8C5D10" stroke-width="1.5" />
+  </g>
+
+  <!-- Pandra Shivalaya 15 Stone Shrines -->
+  
+      <g transform="translate(1038.8, 1069.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1041.2, 1065.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1043.6, 1061.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1046.0, 1057.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1048.4, 1053.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1050.8, 1049.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1053.2, 1045.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1055.6, 1041.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1058.0, 1037.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1060.4, 1033.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+      <g transform="translate(1062.8, 1029.4)">
+        <rect x="-2.5" y="-1.5" width="5" height="4.5" rx="0.8" fill="#EFE6D3" stroke="#9F8B6C" stroke-width="0.7" />
+        <polygon points="-2.2,-1.5 0,-5 2.2,-1.5" fill="#D5C4A1" stroke="#8C7756" stroke-width="0.6" />
+      </g>
+    
+
+  <!-- Ram Mandir & Ascetic Caves (Southeast Bank) -->
+  <g transform="translate(1038.1, 1102.67) scale(0.34)">
+    <rect x="-46" y="-28" width="92" height="58" rx="6" fill="#E3D2B2" stroke="#8E7858" stroke-width="2" />
+    <path d="M -38 24 A 10 12 0 0 1 -18 24 Z" fill="#46372C" />
+    <path d="M -10 24 A 10 12 0 0 1 10 24 Z" fill="#46372C" />
+    <path d="M 18 24 A 10 12 0 0 1 38 24 Z" fill="#46372C" />
+    <rect x="-20" y="-22" width="40" height="24" fill="#9A3E2A" stroke="#6B281B" stroke-width="1.5" />
+    <polygon points="0,-42 -28,-18 28,-18" fill="#C97334" stroke="#6B281B" stroke-width="1.5" />
+  </g>
+
+  <!-- Woodland Canopies (Mrigasthali, Guhyeshwari, Kailash Pines) -->
+  <g transform="translate(1181.1, 1059.4)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1126.9, 1043.4)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1207.6, 1019.3)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1153.9, 1100.2)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1148.0, 1024.6)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1210.6, 1055.2)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1110.4, 1069.1)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1173.5, 1027.1)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1180.9, 1075.3)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1114.9, 1027.5)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1182.4, 1041.4)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1148.9, 1069.0)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1154.3, 1008.0)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1217.7, 1074.7)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1139.1, 1048.8)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1191.7, 1020.1)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1168.2, 1091.2)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1151.3, 1034.8)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1200.0, 1046.8)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1127.2, 1071.8)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1173.2, 994.0)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1181.5, 1064.0)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+  <g transform="translate(1119.9, 1129.2)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1132.4, 1088.9)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1161.8, 1141.7)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1117.7, 1115.0)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1153.5, 1101.5)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1127.8, 1147.4)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1107.0, 1081.8)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1154.0, 1120.2)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1105.4, 1129.3)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1146.6, 1080.8)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1140.0, 1129.1)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1108.4, 1106.3)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1168.8, 1105.1)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1127.5, 1125.0)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+  <g transform="translate(1285.7, 981.5)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1293.2, 1028.8)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1222.6, 985.8)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1299.9, 996.0)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1256.6, 1024.1)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1263.3, 967.8)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1291.9, 1008.9)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1242.8, 1004.7)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1304.4, 977.6)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1279.0, 1040.8)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1255.9, 988.9)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1315.6, 1002.1)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1235.2, 1024.7)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1277.8, 987.3)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1295.6, 1020.0)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1229.0, 995.1)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+  <g transform="translate(940.0, 982.4)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(978.9, 953.3)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(966.3, 985.8)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(945.8, 967.0)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(992.0, 972.5)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(939.9, 999.2)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(962.0, 962.5)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(981.7, 989.9)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(929.5, 975.6)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(973.3, 969.0)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(961.0, 993.2)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(945.4, 957.0)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+  <g transform="translate(1236.5, 1188.0)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1241.9, 1150.9)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1265.7, 1166.2)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1218.4, 1168.6)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1264.6, 1129.0)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1251.0, 1173.1)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1224.7, 1147.7)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1281.4, 1153.9)">
+          <ellipse cx="1.5" cy="2.5" rx="8" ry="6.6" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="8" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.9" cy="-2.1" r="4.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1239.4, 1167.8)">
+          <ellipse cx="1.5" cy="2.5" rx="11" ry="9.0" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="11" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.6" cy="-2.9" r="5.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1244.5, 1141.0)">
+          <ellipse cx="1.5" cy="2.5" rx="7" ry="5.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="7" fill="#597A4E" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-1.7" cy="-1.8" r="3.6" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1269.7, 1177.5)">
+          <ellipse cx="1.5" cy="2.5" rx="10" ry="8.2" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="10" fill="#6B8B5B" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.4" cy="-2.6" r="5.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1205.9, 1159.8)">
+          <ellipse cx="1.5" cy="2.5" rx="13" ry="10.7" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="13" fill="#7C9C69" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-3.1" cy="-3.4" r="6.8" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1259.2, 1149.3)">
+          <ellipse cx="1.5" cy="2.5" rx="9" ry="7.4" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="9" fill="#4E6E46" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.2" cy="-2.3" r="4.7" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+<g transform="translate(1244.5, 1182.6)">
+          <ellipse cx="1.5" cy="2.5" rx="12" ry="9.8" fill="#3E4E34" fill-opacity="0.16" />
+          <circle cx="0" cy="0" r="12" fill="#8AA876" stroke="#46603D" stroke-width="0.8" stroke-opacity="0.45" />
+          <circle cx="-2.9" cy="-3.1" r="6.2" fill="#A5BF8E" fill-opacity="0.38" />
+        </g>
+
+  <!-- Gorakhnath Brick Shikhara Spire -->
+  <g transform="translate(1161.24, 1057.81) scale(0.35)">
+    <ellipse cx="4" cy="14" rx="34" ry="16" fill="#3E3524" fill-opacity="0.26" />
+    <rect x="-26" y="-8" width="52" height="24" rx="3" fill="#B64B32" stroke="#752C1B" stroke-width="2" />
+    <path d="M -20 -8 Q -14 -48 0 -64 Q 14 -48 20 -8 Z" fill="#C9593B" stroke="#752C1B" stroke-width="2" />
+    <circle cx="0" cy="-68" r="5" fill="#F2C65A" />
+  </g>
+
+  <!-- Vishwaroopa Courtyard -->
+  <g transform="translate(1232.6, 1121.52) scale(0.36)">
+    <rect x="-56" y="-44" width="112" height="88" rx="6" fill="#E4D6BA" stroke="#8C7554" stroke-width="3" />
+    <rect x="-24" y="-20" width="48" height="40" fill="#B55B3D" stroke="#6F311E" stroke-width="2" />
+    <polygon points="0,-36 -30,-14 30,-14" fill="#D5863C" stroke="#6F311E" stroke-width="1.5" />
+  </g>
+
+  <!-- Guhyeshwari North Shrine Pavilion -->
+  <g transform="translate(1265.4, 993.44) scale(0.36)">
+    <rect x="-42" y="-26" width="84" height="52" rx="6" fill="#E8DBC1" stroke="#8C7554" stroke-width="2.5" />
+    <polygon points="0,-40 -34,-12 34,-12" fill="url(#goldRoof)" stroke="#754E10" stroke-width="1.8" />
+  </g>
+
+  <!-- Kailash Hill Licchavi Chaityas -->
+  
+      <g transform="translate(981.2, 1000.1) scale(0.42)">
+        <ellipse cx="3" cy="12" rx="20" ry="9" fill="#6F5E45" fill-opacity="0.24" />
+        <rect x="-17" y="-2" width="34" height="12" rx="3" fill="#DDD0B6" stroke="#8E7A5B" stroke-width="1.5" />
+        <path d="M -13 -2 A 13 13 0 0 1 13 -2 Z" fill="#F2E9D5" stroke="#8E7A5B" stroke-width="1.5" />
+        <rect x="-4" y="-19" width="8" height="5" fill="#D89B2B" />
+        <polygon points="-5,-19 0,-28 5,-19" fill="#E8B74B" />
+      </g>
+
+      <g transform="translate(1002.2, 986.1) scale(0.38)">
+        <ellipse cx="3" cy="12" rx="20" ry="9" fill="#6F5E45" fill-opacity="0.24" />
+        <rect x="-17" y="-2" width="34" height="12" rx="3" fill="#DDD0B6" stroke="#8E7A5B" stroke-width="1.5" />
+        <path d="M -13 -2 A 13 13 0 0 1 13 -2 Z" fill="#F2E9D5" stroke="#8E7A5B" stroke-width="1.5" />
+        <rect x="-4" y="-19" width="8" height="5" fill="#D89B2B" />
+        <polygon points="-5,-19 0,-28 5,-19" fill="#E8B74B" />
+      </g>
+
+      <g transform="translate(1013.2, 1004.1) scale(0.36)">
+        <ellipse cx="3" cy="12" rx="20" ry="9" fill="#6F5E45" fill-opacity="0.24" />
+        <rect x="-17" y="-2" width="34" height="12" rx="3" fill="#DDD0B6" stroke="#8E7A5B" stroke-width="1.5" />
+        <path d="M -13 -2 A 13 13 0 0 1 13 -2 Z" fill="#F2E9D5" stroke="#8E7A5B" stroke-width="1.5" />
+        <rect x="-4" y="-19" width="8" height="5" fill="#D89B2B" />
+        <polygon points="-5,-19 0,-28 5,-19" fill="#E8B74B" />
+      </g>
+
+  <!-- Subtle Terrain Stop Anchor Rings -->
+  <circle cx="937.97" cy="1084.46" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="956.39" cy="1086.42" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="969.62" cy="1086.42" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1011.63" cy="1059.76" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="999.54" cy="1118.92" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1027.74" cy="1076.01" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1050.76" cy="1049.36" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1038.1" cy="1102.67" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1161.24" cy="1057.81" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1232.6" cy="1121.52" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="1265.4" cy="993.44" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+<circle cx="997.24" cy="994.09" r="8" fill="#B58D59" fill-opacity="0.28" stroke="#8C673A" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Cartography Labels -->
+  
+        <g transform="translate(997.24, 972.09)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">KAILASH HILL</text>
+          
+        </g>
+      
+
+        <g transform="translate(969.62, 1050.42)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">PASHUPATINATH</text>
+          
+        </g>
+      
+
+        <g transform="translate(937.97, 1108.46)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">WEST GATE</text>
+          
+        </g>
+      
+
+        <g transform="translate(1050.76, 1019.3599999999999)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">PANDRA SHIVALAYA</text>
+          
+        </g>
+      
+
+        <g transform="translate(1038.1, 1124.67)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">RAM MANDIR</text>
+          
+        </g>
+      
+
+        <g transform="translate(1161.24, 1029.81)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">MRIGASTHALI</text>
+          
+        </g>
+      
+
+        <g transform="translate(1232.6, 1149.52)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">VISHWAROOPA</text>
+          
+        </g>
+      
+
+        <g transform="translate(1265.4, 971.44)">
+          <text x="0" y="0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#3D2B1F" stroke="#F7F1E3" stroke-width="3" paint-order="stroke">GUHYESHWARI</text>
+          
+        </g>
+      
+
+  <!-- River Name Label -->
+  <text x="1045.63" y="909.76" transform="rotate(-74 1045.63 909.76)" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" letter-spacing="4" fill="#185159" stroke="#E9F4F5" stroke-opacity="0.7" stroke-width="4" paint-order="stroke">BAGMATI RIVER</text>
+
+  <!-- Cartographic Border Frame -->
+  <rect x="16" y="16" width="2016" height="2016" fill="none" stroke="#8C7352" stroke-width="3" stroke-opacity="0.65" />
+  <rect x="24" y="24" width="2000" height="2000" fill="none" stroke="#8C7352" stroke-width="1" stroke-opacity="0.4" />
+
+  <!-- Classic Compass Rose (SW Corner) -->
+  <g transform="translate(154, 1880)">
+    <circle cx="0" cy="0" r="64" fill="#F7F1E3" fill-opacity="0.88" stroke="#7A6243" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#B7A07B" stroke-width="1.2" stroke-dasharray="4 4" />
+    <polygon points="0,-48 11,-10 0,-18 -11,-10" fill="#9E2A2B" />
+    <polygon points="0,48 11,10 0,18 -11,10" fill="#7A6243" />
+    <polygon points="-48,0 -10,-11 -18,0 -10,11" fill="#7A6243" />
+    <polygon points="48,0 10,-11 18,0 10,11" fill="#7A6243" />
+    <circle cx="0" cy="0" r="6" fill="#D89B2B" />
+    <text x="0" y="-54" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#9E2A2B">N</text>
+    <text x="0" y="68" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#5D4B3B">S</text>
+    <text x="64" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#5D4B3B">E</text>
+    <text x="-64" y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#5D4B3B">W</text>
+  </g>
+
+  <!-- Scale Bar (SE Corner) -->
+  <g transform="translate(1740, 1930)">
+    <rect x="-24" y="-34" width="236" height="58" rx="8" fill="#F7F1E3" fill-opacity="0.88" stroke="#8C7352" stroke-width="1.5" />
+    <line x1="0" y1="0" x2="188" y2="0" stroke="#3D2B1F" stroke-width="3" />
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="#3D2B1F" stroke-width="3" />
+    <line x1="94" y1="-6" x2="94" y2="6" stroke="#3D2B1F" stroke-width="2" />
+    <line x1="188" y1="-8" x2="188" y2="8" stroke="#3D2B1F" stroke-width="3" />
+    <text x="94" y="-12" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#3D2B1F">approx. 60 m · Pashupati Sanctum</text>
+  </g>
+</svg>

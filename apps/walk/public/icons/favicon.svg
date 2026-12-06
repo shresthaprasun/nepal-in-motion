@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E2A2B" />
+      <stop offset="100%" stop-color="#5E1618" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7D47A" />
+      <stop offset="100%" stop-color="#C88B22" />
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" />
+  <rect x="40" y="40" width="432" height="432" rx="92" fill="none" stroke="#E8B856" stroke-opacity="0.35" stroke-width="6" />
+  <!-- Acoustic heritage waves -->
+  <path d="M 136 172 A 164 164 0 0 1 376 172" fill="none" stroke="#FAF3E3" stroke-opacity="0.32" stroke-width="14" stroke-linecap="round" />
+  <path d="M 170 206 A 120 120 0 0 1 342 206" fill="none" stroke="#FAF3E3" stroke-opacity="0.55" stroke-width="14" stroke-linecap="round" />
+  <!-- Golden Gajur Pinnacle -->
+  <line x1="256" y1="116" x2="256" y2="162" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round" />
+  <circle cx="256" cy="116" r="10" fill="#F7D47A" />
+  <!-- Upper Pagoda Tier -->
+  <polygon points="256,156 174,218 338,218" fill="url(#goldGrad)" />
+  <path d="M 164 218 Q 256 230 348 218" fill="none" stroke="#FAF3E3" stroke-width="6" stroke-linecap="round" />
+  <!-- Upper Shrine Core -->
+  <rect x="206" y="218" width="100" height="42" fill="#7A1E20" stroke="#E8B856" stroke-width="4" />
+  <!-- Lower Pagoda Tier -->
+  <polygon points="256,238 134,308 378,308" fill="url(#goldGrad)" />
+  <path d="M 122 308 Q 256 322 390 308" fill="none" stroke="#FAF3E3" stroke-width="6" stroke-linecap="round" />
+  <!-- Base & Sanctum Doors -->
+  <rect x="172" y="308" width="168" height="72" rx="6" fill="#7A1E20" stroke="#E8B856" stroke-width="4" />
+  <rect x="234" y="326" width="44" height="54" rx="22" fill="#F7D47A" />
+  <!-- Stone Plinth -->
+  <rect x="136" y="380" width="240" height="22" rx="6" fill="#EADCC1" />
+  <rect x="116" y="402" width="280" height="18" rx="6" fill="#D5C19B" />
+</svg>

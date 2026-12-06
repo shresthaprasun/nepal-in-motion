@@ -1,0 +1,107 @@
+{
+  "siteId": "pashupati",
+  "amenities": [
+    {
+      "id": "amenity-restroom-west",
+      "category": "restroom",
+      "name": "West Gate Pilgrim Restrooms",
+      "coords": [27.71033, 85.34783],
+      "description": "Public stone restroom block just outside the West Gate pedestrian plaza.",
+      "tip": "Carry small Nepali rupee notes (NPR 10–20) and tissues.",
+      "hours": "5:00 AM – 8:30 PM"
+    },
+    {
+      "id": "amenity-restroom-east",
+      "category": "restroom",
+      "name": "East Bank Terrace Restrooms",
+      "coords": [27.71047, 85.35039],
+      "description": "Clean public facilities tucked behind the southern end of the Pandra Shivalaya terrace.",
+      "tip": "Convenient before sitting down for the 6:00 PM Sandhya Aarati.",
+      "hours": "6:00 AM – 8:30 PM"
+    },
+    {
+      "id": "amenity-shoe-west",
+      "category": "shoe_stand",
+      "name": "West Gate Shoe & Leather Stand",
+      "coords": [27.71063, 85.34804],
+      "description": "Staffed PADT shoe and leather bag storage booth right before the temple threshold.",
+      "tip": "Receive a numbered token; nominal tip NPR 20–50 at pickup.",
+      "hours": "4:30 AM – 9:00 PM"
+    },
+    {
+      "id": "amenity-shoe-south",
+      "category": "shoe_stand",
+      "name": "South Courtyard Shoe Rack",
+      "coords": [27.70987, 85.34868],
+      "description": "Covered footwear counter serving visitors arriving from the southern stone gate.",
+      "tip": "Remove leather belts and watch straps if entering inner sanctum zones.",
+      "hours": "5:00 AM – 8:30 PM"
+    },
+    {
+      "id": "amenity-water-west",
+      "category": "water",
+      "name": "West Plaza Filtered Water Station",
+      "coords": [27.71082, 85.3479],
+      "description": "Refill tap with UV-filtered drinking water near the information kiosk.",
+      "tip": "Bring a reusable bottle to avoid single-use plastic along the Bagmati.",
+      "hours": "24 hours"
+    },
+    {
+      "id": "amenity-water-mrigasthali",
+      "category": "water",
+      "name": "Pandra Shivalaya Drinking Tap",
+      "coords": [27.71123, 85.35043],
+      "description": "Filtered refill tap at the northern stairway leading up to Mrigasthali forest.",
+      "tip": "Top up before climbing toward Gorakhnath and Vishwaroopa.",
+      "hours": "6:00 AM – 8:00 PM"
+    },
+    {
+      "id": "amenity-aarati-steps",
+      "category": "aarati_viewpoint",
+      "name": "East Bank Aarati Main Steps",
+      "coords": [27.71069, 85.34971],
+      "description": "Classic front-row amphitheater steps directly facing the three Aarati priests.",
+      "tip": "Arrive by 5:20 PM for prime seated steps.",
+      "hours": "Daily Aarati ~6:00 PM – 7:30 PM"
+    },
+    {
+      "id": "amenity-aarati-upper",
+      "category": "aarati_viewpoint",
+      "name": "Pandra Shivalaya Upper Balcony",
+      "coords": [27.71085, 85.35],
+      "description": "Elevated stone terrace framing both the evening oil-lamp Aarati and the golden pagoda roof.",
+      "tip": "Ideal if you prefer standing room with less crowding.",
+      "hours": "Open all day; best 5:45 PM – 7:30 PM"
+    },
+    {
+      "id": "amenity-partner-chiya",
+      "category": "partner_spot",
+      "name": "Bagmati Rooftop Chiya & Bakery",
+      "coords": [27.71091, 85.34751],
+      "description": "Calm family-run rooftop cafe just west of the gate serving spiced masala chiya, Himalayan honey toast, and clean Wi-Fi.",
+      "tip": "Show your walk pass for a complimentary cardamom tea refill.",
+      "hours": "6:30 AM – 8:00 PM",
+      "isPartnerRecommended": true
+    },
+    {
+      "id": "amenity-partner-bowls",
+      "category": "partner_spot",
+      "name": "Kailash Rudraksha & Singing Bowl Studio",
+      "coords": [27.71151, 85.34836],
+      "description": "Ethical artisan studio offering hand-hammered seven-metal singing bowls and certified Nepali rudraksha beads with no pushy sales.",
+      "tip": "Ask for a 2-minute sound-bath demonstration on the garden terrace.",
+      "hours": "8:00 AM – 7:00 PM",
+      "isPartnerRecommended": true
+    },
+    {
+      "id": "amenity-partner-teahouse",
+      "category": "partner_spot",
+      "name": "Mrigasthali Heritage Tea House",
+      "coords": [27.71126, 85.35274],
+      "description": "Quiet courtyard tea house on the eastern ridge serving Ilam green tea, lemon-ginger infusions, and shaded rest.",
+      "tip": "Great halfway pause between Vishwaroopa and Guhyeshwari Trail.",
+      "hours": "7:30 AM – 6:30 PM",
+      "isPartnerRecommended": true
+    }
+  ]
+}

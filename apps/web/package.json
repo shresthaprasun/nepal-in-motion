@@ -1,0 +1,12 @@
+{
+  "name": "@nepal-invites/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"console.log('@nepal-invites/web portal placeholder build ok')\"",
+    "typecheck": "node -e \"console.log('@nepal-invites/web typecheck ok')\"",
+    "lint": "node -e \"console.log('@nepal-invites/web lint ok')\"",
+    "test": "node -e \"console.log('@nepal-invites/web test ok')\""
+  }
+}

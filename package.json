@@ -1,0 +1,24 @@
+{
+  "name": "nepal-invites",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @nepal-invites/walk dev",
+    "dev:local": "scripts/nix-run.sh docker-dev",
+    "dev:local:start": "scripts/nix-run.sh docker-dev-start",
+    "dev:local:shell": "scripts/nix-run.sh docker-shell",
+    "dev:local:exec": "scripts/nix-run.sh docker-exec",
+    "dev:local:down": "scripts/nix-run.sh docker-down",
+    "deploy:dev:test": "scripts/nix-run.sh docker-preview",
+    "deploy:dev": "scripts/nix-run.sh deploy-dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "test:e2e": "pnpm --filter @nepal-invites/walk test:e2e"
+  }
+}

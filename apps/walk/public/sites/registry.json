@@ -1,0 +1,72 @@
+{
+  "valleyPassPriceUsd": 14.99,
+  "sites": [
+    {
+      "siteId": "pashupati",
+      "name": "Pashupatinath Temple Complex",
+      "subtitle": "UNESCO World Heritage · Sacred Bagmati River & Living Shrines",
+      "status": "live",
+      "routePath": "/pashupati",
+      "passPriceUsd": 4.99,
+      "stopCount": 12,
+      "initialVotes": 320,
+      "highlights": [
+        "12 narrated audio stops (Worship & Sightseeing routes)",
+        "2.5D illustrated map with non-Hindu sanctum clarity",
+        "Offline walk pack (< 15 MB) & Sandhya Aarati viewing guide"
+      ]
+    },
+    {
+      "siteId": "boudhanath",
+      "name": "Boudhanath Stupa",
+      "subtitle": "Great Mandala Stupa · Tibetan Monasteries & Kora Walk",
+      "status": "upcoming",
+      "routePath": "/boudhanath",
+      "initialVotes": 142,
+      "highlights": [
+        "Clockwise kora prayer-wheel audio story",
+        "Rooftop monastery viewpoints & butter-lamp etiquette",
+        "Quiet morning meditation timings"
+      ]
+    },
+    {
+      "siteId": "swayambhunath",
+      "name": "Swayambhunath (Monkey Temple)",
+      "subtitle": "Ancient Hilltop Stupa Overlooking the Kathmandu Valley",
+      "status": "upcoming",
+      "routePath": "/swayambhunath",
+      "initialVotes": 118,
+      "highlights": [
+        "365-step eastern stairway & Licchavi chaitya lore",
+        "Harati Devi shrine & Vajra mandala stories",
+        "Sunrise panorama & macaque safety tips"
+      ]
+    },
+    {
+      "siteId": "patan",
+      "name": "Patan Durbar Square",
+      "subtitle": "Newar Bronze Artistry, Bahals & Royal Courtyards",
+      "status": "upcoming",
+      "routePath": "/patan",
+      "initialVotes": 96,
+      "highlights": [
+        "Keshav Narayan, Mul & Sundari Chowk architecture",
+        "Golden Temple (Hiranya Varna Mahavihar) hidden courtyards",
+        "Artisan metalcraft & stone-carving alleyways"
+      ]
+    },
+    {
+      "siteId": "bhaktapur",
+      "name": "Bhaktapur Durbar Square",
+      "subtitle": "Medieval Pottery Squares & Five-Tiered Nyatapola",
+      "status": "upcoming",
+      "routePath": "/bhaktapur",
+      "initialVotes": 84,
+      "highlights": [
+        "55-Window Palace & Golden Gate iconography",
+        "Taumadhi Square & seismic story of Nyatapola Temple",
+        "Pottery Square traditions & juju dhau stops"
+      ]
+    }
+  ]
+}
