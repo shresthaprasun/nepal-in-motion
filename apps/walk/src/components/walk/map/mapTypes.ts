@@ -65,6 +65,8 @@ export interface HeritageMapProps {
   geoState: GeoState;
   editorMode?: boolean;
   editorTool?: EditorTool;
+  itemsListOpen?: boolean;
+  onCloseItemsList?: () => void;
   selectedRouteNodeIndex?: number | null;
   selectedShapeId?: string | null;
   selectedIconId?: string | null;

@@ -92,6 +92,7 @@ export function SiteWalkPage() {
   });
   const [awayBannerDismissed, setAwayBannerDismissed] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [itemsListOpen, setItemsListOpen] = useState(false);
   const [focusRequest, setFocusRequest] = useState<{
     coords: [number, number];
     seq: number;
@@ -135,6 +136,12 @@ export function SiteWalkPage() {
     setRelocatingStopId,
     hasEditorDraft,
     setHasEditorDraft,
+    undoCount,
+    canUndo,
+    isSaving,
+    saveNotice,
+    handleUndo,
+    handleSaveToServer,
     handleToggleEditorMode,
     handleSelectEditorTool,
     handleOpenDetailsForm,
@@ -167,7 +174,6 @@ export function SiteWalkPage() {
     handleDeleteZone,
     handleDeleteElevationPoint,
     handleEditorMapClick,
-    handleExportEditorJson,
     handleResetEditorDefaults,
     handleSaveAndCloseForm,
     handleCloseForm
@@ -822,32 +828,31 @@ export function SiteWalkPage() {
         />
       </div>
 
-      {/* Floating Left-Side Editor Controls (mirrors right-side map controls) */}
+      {/* Floating Left-Side Editor Controls (Select, Add, Undo, Save, Delete, List) */}
       <EditorToolbar
         editorMode={editorMode}
         tool={editorTool}
         activeStampIcon={activeStampIcon}
         relocatingStopId={relocatingStopId}
         hasUnsavedDraft={hasEditorDraft}
+        canUndo={canUndo}
+        undoCount={undoCount}
+        isSaving={isSaving}
+        saveNotice={saveNotice}
+        itemsListOpen={itemsListOpen}
         draftShapeCount={draftShapePoints.length}
-        draftZoneCount={draftZonePoints.length}
         onSelectTool={handleSelectEditorTool}
         onSelectStampIcon={setActiveStampIcon}
         onFinishLineStrip={() => createShapeFromDraft("linestrip")}
-        onCloseShapeAsPolygon={() => createShapeFromDraft("polygon")}
+        onCloseShapeAsPolygon={(kind) => createShapeFromDraft("polygon", kind)}
         onUndoShapePoint={() =>
           setDraftShapePoints((prev) => prev.slice(0, -1))
         }
         onClearShapeDraft={() => setDraftShapePoints([])}
-        onQuickBoxZone={handleQuickBoxZone}
-        onFinishZone={handleFinishZone}
-        onUndoZonePoint={() =>
-          setDraftZonePoints((prev) => prev.slice(0, -1))
-        }
-        onClearZoneDraft={() => setDraftZonePoints([])}
-        onOpenStudio={() => setStudioModalOpen(true)}
-        onExportJson={handleExportEditorJson}
+        onUndo={handleUndo}
+        onSaveToServer={handleSaveToServer}
         onResetDefaults={handleResetEditorDefaults}
+        onToggleItemsList={() => setItemsListOpen((prev) => !prev)}
       />
 
       {/* Full-Screen Interactive 2.5D Heritage Map */}
@@ -878,6 +883,8 @@ export function SiteWalkPage() {
           geoState={geoState}
           editorMode={editorMode}
           editorTool={editorTool}
+          itemsListOpen={itemsListOpen}
+          onCloseItemsList={() => setItemsListOpen(false)}
           selectedRouteNodeIndex={selectedRouteNodeIndex}
           selectedShapeId={selectedShapeId}
           selectedIconId={selectedIconId}

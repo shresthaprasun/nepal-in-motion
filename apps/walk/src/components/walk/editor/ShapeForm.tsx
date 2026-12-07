@@ -35,7 +35,7 @@ export function ShapeForm({
 }: ShapeFormProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-      {tool === "draw_shape" ? (
+      {tool === "draw_polyline" || tool === "draw_polygon" ? (
         <div
           data-testid="editor-shape-draft-box"
           style={{

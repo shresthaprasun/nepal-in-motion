@@ -10,6 +10,7 @@ import {
   handleCreateEditorLink,
   handleVerifyEditorToken
 } from "./routes/editorAuth.ts";
+import { handleSaveSite } from "./routes/siteSave.ts";
 import {
   handleGetVotes,
   handlePostVote,
@@ -59,6 +60,10 @@ export async function handleApiRequest(
 
   if (pathname === "/api/verify-editor-token" && method === "GET") {
     return handleVerifyEditorToken(url, env);
+  }
+
+  if (pathname === "/api/site-save" && method === "POST") {
+    return handleSaveSite(request);
   }
 
   if (pathname === "/api/votes" && method === "GET") {

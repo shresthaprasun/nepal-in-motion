@@ -502,3 +502,59 @@ export function MoreVerticalIcon({ size = 20, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function CursorIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <path d="M5 3l14 8-6.5 1.8L10 19.5 5 3z" />
+    </svg>
+  );
+}
+
+export function UndoIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <path d="M9 14L4 9l5-5" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+    </svg>
+  );
+}
+
+export function SaveIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+      <polyline points="17 21 17 13 7 13 7 21" />
+      <polyline points="7 3 7 8 15 8" />
+    </svg>
+  );
+}
+
+export function PolylineIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <circle cx="4.5" cy="18.5" r="2" />
+      <circle cx="10" cy="8" r="2" />
+      <circle cx="19.5" cy="14" r="2" />
+      <path d="M5.5 16.7L9 9.8M11.7 9.1l6.1 3.8" />
+    </svg>
+  );
+}
+
+export function PolygonIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <polygon points="12 3 21 9 18 20 6 20 3 9" />
+    </svg>
+  );
+}
+
+export function AnchorIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg {...baseProps(size, props)}>
+      <circle cx="12" cy="5" r="2.2" />
+      <line x1="12" y1="7.2" x2="12" y2="21" />
+      <path d="M5 13H2a10 10 0 0 0 20 0h-3" />
+    </svg>
+  );
+}

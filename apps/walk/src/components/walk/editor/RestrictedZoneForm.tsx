@@ -17,7 +17,6 @@ export interface RestrictedZoneFormProps {
 }
 
 export function RestrictedZoneForm({
-  tool,
   selectedZone,
   restrictedZones,
   draftZonePoints,
@@ -31,7 +30,7 @@ export function RestrictedZoneForm({
 }: RestrictedZoneFormProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-      {tool === "add_restricted" ? (
+      {draftZonePoints.length > 0 ? (
         <div
           style={{
             padding: "10px",

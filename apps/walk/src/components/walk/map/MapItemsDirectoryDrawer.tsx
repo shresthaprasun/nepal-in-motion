@@ -21,6 +21,7 @@ export interface MapItemsDirectoryDrawerProps {
   onClose: () => void;
   onCenterOnCoords: (coords: [number, number]) => void;
   onRouteClick?: () => void;
+  onDeleteRouteNode?: (index: number) => void;
   onSelectShape?: (shape: MapShape) => void;
   onDeleteShape?: (shapeId: string) => void;
   onSelectIconStamp?: (icon: MapIconStamp) => void;
@@ -79,6 +80,7 @@ export function MapItemsDirectoryDrawer({
   onClose,
   onCenterOnCoords,
   onRouteClick,
+  onDeleteRouteNode,
   onSelectShape,
   onDeleteShape,
   onSelectIconStamp,
@@ -88,8 +90,14 @@ export function MapItemsDirectoryDrawer({
   onActivateRadial,
   onOpenDetailsForm
 }: MapItemsDirectoryDrawerProps) {
+  const anchorNodes = resolvedRouteNodes
+    .map((node, index) => ({ node, index }))
+    .filter((entry) => entry.node.type === "waypoint");
+
   const totalItemsCount =
+    1 + // 2D base map image
     stops.length +
+    anchorNodes.length +
     (config.shapes?.length ?? 0) +
     (config.mapIcons?.length ?? 0) +
     config.restrictedZones.length +
@@ -105,9 +113,54 @@ export function MapItemsDirectoryDrawer({
       maxHeightPx={460}
       onClose={onClose}
     >
+      {/* 1. Base 2D Image Layer */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+        <span style={sectionHeadingStyle}>Base Layer (2D Image)</span>
+        <button
+          type="button"
+          data-testid="map-list-base-image"
+          onClick={() => onCenterOnCoords(config.defaultCenter)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "6px 8px",
+            borderRadius: "var(--radius-sm)",
+            border: "1px solid var(--color-border-strong)",
+            backgroundColor: "var(--color-bg-cream)",
+            fontSize: "0.78rem",
+            fontWeight: 700,
+            color: "var(--color-ink)",
+            textAlign: "left"
+          }}
+        >
+          <span
+            style={{
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
+            }}
+          >
+            {config.officialMapOverlay?.label ?? `${config.shortName} 2D Base Map`}
+          </span>
+          <span
+            style={{
+              fontSize: "0.68rem",
+              fontWeight: 700,
+              color: "var(--color-ink-muted)",
+              flexShrink: 0,
+              marginLeft: "6px"
+            }}
+          >
+            Base
+          </span>
+        </button>
+      </div>
+
+      {/* 2. Route & Anchors */}
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
         <span style={sectionHeadingStyle}>
-          Route ({resolvedRouteNodes.length} nodes)
+          Route &amp; Anchors ({anchorNodes.length} anchors · {resolvedRouteNodes.length} nodes)
         </span>
         <button
           type="button"
@@ -134,9 +187,39 @@ export function MapItemsDirectoryDrawer({
             {activeRoute.directed ? "Directed" : "Undirected"})
           </span>
           <span style={{ fontSize: "0.7rem", color: "var(--color-teal-dark)" }}>
-            Nodes
+            Route
           </span>
         </button>
+        {anchorNodes.map(({ node, index }, anchorIdx) => (
+          <div
+            key={node.id}
+            data-testid={`map-list-anchor-${node.id}`}
+            style={rowCardStyle}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                onCenterOnCoords(node.coords);
+                onActivateRadial?.({
+                  kind: "route_node",
+                  index,
+                  coords: node.coords
+                });
+              }}
+              style={rowLabelBtnStyle}
+            >
+              Anchor #{anchorIdx + 1} (node {index + 1})
+            </button>
+            <button
+              type="button"
+              aria-label={`Delete Anchor #${anchorIdx + 1}`}
+              onClick={() => onDeleteRouteNode?.(index)}
+              style={deleteIconBtnStyle}
+            >
+              <TrashIcon size={13} />
+            </button>
+          </div>
+        ))}
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>

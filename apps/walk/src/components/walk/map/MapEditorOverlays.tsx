@@ -155,7 +155,7 @@ export function MapEditorOverlays({
       ))}
 
       {/* Editable Popped-Out Route Nodes (Draggable Waypoints + Spot-Attached Indicators) */}
-      {editorMode && editorTool === "edit_route"
+      {editorMode && editorTool === "add_anchor"
         ? routeProjectedPoints.map((pt, idx) => {
             const isSelectedNode = selectedRouteNodeIndex === idx;
             const isSpotNode = pt.node.type === "spot";

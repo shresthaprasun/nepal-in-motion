@@ -56,6 +56,8 @@ export function HeritageMap({
   geoState,
   editorMode = false,
   editorTool = "select",
+  itemsListOpen = false,
+  onCloseItemsList,
   selectedRouteNodeIndex = null,
   selectedShapeId = null,
   selectedIconId = null,
@@ -529,7 +531,7 @@ export function HeritageMap({
   }, [activeRoute.directed, routeProjectedPoints]);
 
   const routeMidpointInserts = useMemo(() => {
-    if (!editorMode || editorTool !== "edit_route" || routeProjectedPoints.length < 2) {
+    if (!editorMode || editorTool !== "add_anchor" || routeProjectedPoints.length < 2) {
       return [];
     }
     const items: Array<{
@@ -839,7 +841,10 @@ export function HeritageMap({
                     strokeLinejoin="round"
                     vectorEffect="non-scaling-stroke"
                     style={{
-                      pointerEvents: editorTool === "draw_shape" ? "none" : "stroke",
+                      pointerEvents:
+                        editorTool === "draw_polyline" || editorTool === "draw_polygon"
+                          ? "none"
+                          : "stroke",
                       cursor: "pointer"
                     }}
                     onPointerDown={
@@ -925,7 +930,7 @@ export function HeritageMap({
                   vectorEffect="non-scaling-stroke"
                   style={{
                     pointerEvents:
-                      editorTool === "draw_shape"
+                      editorTool === "draw_polyline" || editorTool === "draw_polygon"
                         ? "none"
                         : isBorder
                           ? "stroke"
@@ -985,7 +990,9 @@ export function HeritageMap({
                     vectorEffect="non-scaling-stroke"
                     style={{
                       pointerEvents:
-                        editorTool === "draw_shape" ? "none" : "stroke",
+                        editorTool === "draw_polyline" || editorTool === "draw_polygon"
+                          ? "none"
+                          : "stroke",
                       cursor: "pointer"
                     }}
                     onPointerDown={
@@ -1396,7 +1403,7 @@ export function HeritageMap({
                         // Ignore
                       }
                       if (wasClick) {
-                        if (editorTool === "edit_route") {
+                        if (editorTool === "add_anchor") {
                           const linkedIdx = resolvedRouteNodes.findIndex(
                             (n) => n.type === "spot" && n.stopId === stop.id
                           );
@@ -1749,6 +1756,8 @@ export function HeritageMap({
         overlayVisible={overlayVisible}
         overlayOpacity={overlayOpacity}
         activeDrawer={activeDrawer}
+        itemsListOpen={itemsListOpen}
+        onCloseItemsList={onCloseItemsList}
         onSetActiveDrawer={setActiveDrawer}
         onZoomBy={zoomBy}
         onResetView={resetView}
@@ -1759,6 +1768,7 @@ export function HeritageMap({
         onToggleAmenityCategory={onToggleAmenityCategory}
         onCenterOnCoords={centerOnUserCoords}
         onRouteClick={onRouteClick}
+        onDeleteRouteNode={onDeleteRouteNode}
         onSelectShape={onSelectShape}
         onDeleteShape={onDeleteShape}
         onSelectIconStamp={onSelectIconStamp}

@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type Dispatch,
   type MutableRefObject,
@@ -8,7 +9,6 @@ import {
 } from "react";
 import {
   resolveRouteNodes,
-  type ElevationPoint,
   type MapIconStamp,
   type MapShape,
   type RestrictedZone,
@@ -93,6 +93,20 @@ export function useSiteEditor({
   const [relocatingStopId, setRelocatingStopId] = useState<string | null>(null);
   const [hasEditorDraft, setHasEditorDraft] = useState(false);
   const [draftPersistSeq, setDraftPersistSeq] = useState(0);
+  const [undoStack, setUndoStack] = useState<SiteBundle[]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+
+  const bundleRef = useRef<SiteBundle | null>(bundle);
+  useEffect(() => {
+    bundleRef.current = bundle;
+  }, [bundle]);
+
+  useEffect(() => {
+    if (!saveNotice) return;
+    const timer = window.setTimeout(() => setSaveNotice(null), 3200);
+    return () => window.clearTimeout(timer);
+  }, [saveNotice]);
 
   // Persist editor drafts outside React state updaters
   useEffect(() => {
@@ -103,11 +117,80 @@ export function useSiteEditor({
 
   const mutateBundle = useCallback(
     (updater: (prev: SiteBundle) => SiteBundle) => {
+      const snapshot = bundleRef.current;
+      if (snapshot) {
+        setUndoStack((stack) => [...stack.slice(-49), snapshot]);
+      }
       setBundle((prev) => (prev ? updater(prev) : prev));
       setDraftPersistSeq((seq) => seq + 1);
     },
     [setBundle]
   );
+
+  const handleUndo = useCallback(() => {
+    if (draftShapePoints.length > 0) {
+      setDraftShapePoints((prev) => prev.slice(0, -1));
+      return;
+    }
+    if (draftZonePoints.length > 0) {
+      setDraftZonePoints((prev) => prev.slice(0, -1));
+      return;
+    }
+    if (undoStack.length === 0) return;
+
+    const previous = undoStack[undoStack.length - 1];
+    const nextStack = undoStack.slice(0, -1);
+    setUndoStack(nextStack);
+    setBundle(previous);
+    setRadialTarget(null);
+    setEditorFormMode(null);
+    setRelocatingStopId(null);
+
+    if (nextStack.length === 0 && previous === baseBundleRef.current) {
+      clearEditorDraft(previous.config.siteId);
+      setHasEditorDraft(false);
+    } else {
+      saveEditorDraft(previous);
+      setHasEditorDraft(true);
+    }
+  }, [
+    baseBundleRef,
+    draftShapePoints.length,
+    draftZonePoints.length,
+    setBundle,
+    undoStack
+  ]);
+
+  const handleSaveToServer = useCallback(async () => {
+    const current = bundleRef.current;
+    if (!current || isSaving) return;
+    setIsSaving(true);
+    try {
+      const response = await fetch("/api/site-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          siteId: current.config.siteId,
+          config: current.config,
+          stops: current.stops,
+          routes: current.routes,
+          amenities: current.amenities
+        })
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      baseBundleRef.current = current;
+      clearEditorDraft(current.config.siteId);
+      setUndoStack([]);
+      setHasEditorDraft(false);
+      setSaveNotice("Saved to server");
+    } catch {
+      setSaveNotice("Failed to save to server");
+    } finally {
+      setIsSaving(false);
+    }
+  }, [baseBundleRef, isSaving]);
 
   const handleToggleEditorMode = useCallback(() => {
     setEditorMode((prev) => {
@@ -143,11 +226,9 @@ export function useSiteEditor({
       setRelocatingStopId(null);
       setRadialTarget(null);
       setEditorFormMode(null);
-      if (nextTool !== "add_restricted") {
-        setDraftZonePoints([]);
-        setSelectedZoneId(null);
-      }
-      if (nextTool !== "draw_shape") {
+      setDraftZonePoints([]);
+      setSelectedZoneId(null);
+      if (nextTool !== "draw_polyline" && nextTool !== "draw_polygon") {
         setDraftShapePoints([]);
         if (nextTool !== "select") {
           setSelectedShapeId(null);
@@ -309,25 +390,36 @@ export function useSiteEditor({
   );
 
   const handleRouteClick = useCallback(() => {
-    setEditorTool("edit_route");
+    setEditorTool("add_anchor");
     setSelectedZoneId(null);
     setSelectedShapeId(null);
     setRadialTarget(null);
   }, []);
 
   const createShapeFromDraft = useCallback(
-    (geometry: "linestrip" | "polygon") => {
+    (geometry: "linestrip" | "polygon", polygonKind: "zone" | "border" = "zone") => {
       const minPts = geometry === "polygon" ? 3 : 2;
       if (draftShapePoints.length < minPts) return;
       const newId = `shape-${Date.now()}`;
+      const isBorder = geometry === "polygon" && polygonKind === "border";
       const newShape: MapShape = {
         id: newId,
         geometry,
-        polygonKind: geometry === "polygon" ? "zone" : undefined,
-        role: geometry === "polygon" ? "zone" : "other",
-        label: geometry === "polygon" ? "New Heritage Zone" : "New Line Strip",
+        polygonKind: geometry === "polygon" ? polygonKind : undefined,
+        role: geometry === "polygon" ? (isBorder ? "border" : "zone") : "other",
+        label:
+          geometry === "polygon"
+            ? isBorder
+              ? "New Border"
+              : "New Area"
+            : "New Polyline",
         description: "",
-        color: geometry === "polygon" ? "#7B2CBF" : "#1F6E78",
+        color:
+          geometry === "polygon"
+            ? isBorder
+              ? "#9E2A2B"
+              : "#7B2CBF"
+            : "#1F6E78",
         strokeWidth: 3,
         dashed: false,
         points: draftShapePoints
@@ -781,26 +873,7 @@ export function useSiteEditor({
         return;
       }
 
-      if (editorTool === "add_elevation") {
-        const newElev: ElevationPoint = {
-          id: `elev-${Date.now()}`,
-          label: `Hill (${1340 + (bundle.config.elevationPoints?.length ?? 0) * 15}m)`,
-          coords,
-          elevationMeters:
-            1340 + (bundle.config.elevationPoints?.length ?? 0) * 15,
-          radiusMeters: 95
-        };
-        mutateBundle((prev) => ({
-          ...prev,
-          config: {
-            ...prev.config,
-            elevationPoints: [...(prev.config.elevationPoints ?? []), newElev]
-          }
-        }));
-        return;
-      }
-
-      if (editorTool === "edit_route") {
+      if (editorTool === "add_anchor") {
         const newNode: RouteNode = {
           id: `node-wp-${Date.now()}`,
           type: "waypoint",
@@ -810,17 +883,11 @@ export function useSiteEditor({
         return;
       }
 
-      if (editorTool === "draw_shape") {
+      if (editorTool === "draw_polyline" || editorTool === "draw_polygon") {
         setDraftShapePoints((prev) => [...prev, coords]);
         setSelectedShapeId(null);
         setSelectedZoneId(null);
         return;
-      }
-
-      if (editorTool === "add_restricted") {
-        setDraftZonePoints((prev) => [...prev, coords]);
-        setSelectedZoneId(null);
-        setSelectedShapeId(null);
       }
     },
     [
@@ -853,6 +920,7 @@ export function useSiteEditor({
     if (!baseBundleRef.current) return;
     clearEditorDraft(baseBundleRef.current.config.siteId);
     setBundle(baseBundleRef.current);
+    setUndoStack([]);
     setHasEditorDraft(false);
     setDraftZonePoints([]);
     setDraftShapePoints([]);
@@ -862,6 +930,7 @@ export function useSiteEditor({
     setRadialTarget(null);
     setEditorFormMode(null);
     setRelocatingStopId(null);
+    setSaveNotice("All unsaved changes cleared");
   }, [baseBundleRef, setBundle]);
 
   const handleSaveAndCloseForm = useCallback(() => {
@@ -908,6 +977,15 @@ export function useSiteEditor({
     setRelocatingStopId,
     hasEditorDraft,
     setHasEditorDraft,
+    undoCount: undoStack.length,
+    canUndo:
+      undoStack.length > 0 ||
+      draftShapePoints.length > 0 ||
+      draftZonePoints.length > 0,
+    isSaving,
+    saveNotice,
+    handleUndo,
+    handleSaveToServer,
     handleToggleEditorMode,
     handleSelectEditorTool,
     handleOpenDetailsForm,

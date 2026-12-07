@@ -3,12 +3,11 @@ import type { MapShapeRole } from "@nepal-invites/shared";
 
 export type EditorTool =
   | "select"
+  | "draw_polyline"
+  | "draw_polygon"
   | "add_spot"
-  | "edit_route"
-  | "draw_shape"
-  | "add_icon"
-  | "add_elevation"
-  | "add_restricted";
+  | "add_anchor"
+  | "add_icon";
 
 export const SHAPE_ROLES: Array<{ id: MapShapeRole; label: string }> = [
   { id: "zone", label: "Zone" },

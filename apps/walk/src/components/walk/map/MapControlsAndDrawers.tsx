@@ -67,6 +67,8 @@ export interface MapControlsAndDrawersProps {
   overlayVisible: boolean;
   overlayOpacity: number;
   activeDrawer: ActiveMapDrawer;
+  itemsListOpen?: boolean;
+  onCloseItemsList?: () => void;
   onSetActiveDrawer: (drawer: ActiveMapDrawer) => void;
   onZoomBy: (delta: number) => void;
   onResetView: () => void;
@@ -77,6 +79,7 @@ export interface MapControlsAndDrawersProps {
   onToggleAmenityCategory?: (category: AmenityCategory) => void;
   onCenterOnCoords: (coords: [number, number]) => void;
   onRouteClick?: () => void;
+  onDeleteRouteNode?: (index: number) => void;
   onSelectShape?: (shape: MapShape) => void;
   onDeleteShape?: (shapeId: string) => void;
   onSelectIconStamp?: (icon: MapIconStamp) => void;
@@ -106,6 +109,8 @@ export function MapControlsAndDrawers({
   overlayVisible,
   overlayOpacity,
   activeDrawer,
+  itemsListOpen = false,
+  onCloseItemsList,
   onSetActiveDrawer,
   onZoomBy,
   onResetView,
@@ -116,6 +121,7 @@ export function MapControlsAndDrawers({
   onToggleAmenityCategory,
   onCenterOnCoords,
   onRouteClick,
+  onDeleteRouteNode,
   onSelectShape,
   onDeleteShape,
   onSelectIconStamp,
@@ -488,16 +494,20 @@ export function MapControlsAndDrawers({
         </MapFloatingDrawer>
       ) : null}
 
-      {/* Editor Map Items Directory Drawer */}
-      {editorMode && activeDrawer === "items" ? (
+      {/* Editor Map Items Directory Drawer (toggled from left toolbar List button or right controls) */}
+      {itemsListOpen || (editorMode && activeDrawer === "items") ? (
         <MapItemsDirectoryDrawer
           config={config}
           stops={stops}
           activeRoute={activeRoute}
           resolvedRouteNodes={resolvedRouteNodes}
-          onClose={() => onSetActiveDrawer("none")}
+          onClose={() => {
+            onSetActiveDrawer("none");
+            onCloseItemsList?.();
+          }}
           onCenterOnCoords={onCenterOnCoords}
           onRouteClick={onRouteClick}
+          onDeleteRouteNode={onDeleteRouteNode}
           onSelectShape={onSelectShape}
           onDeleteShape={onDeleteShape}
           onSelectIconStamp={onSelectIconStamp}
