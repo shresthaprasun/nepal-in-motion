@@ -1,10 +1,7 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import type { ElevationPoint, RelevantAppLink } from "@nepal-invites/shared";
 import {
-  clearStoredEditorCapability,
-  DEV_SUPER_ADMIN_KEY,
-  mintEditorLink,
-  saveStoredEditorCapability,
+  buildOpenEditUrl,
   type StoredEditorCapability
 } from "../../lib/editorAuth";
 import {
@@ -12,7 +9,6 @@ import {
   saveCustomSiteBundle
 } from "../../lib/editorStorage";
 import {
-  CheckCircleIcon,
   CloseIcon,
   CopyIcon,
   MountainIcon,
@@ -91,8 +87,6 @@ export function StudioAdminModal({
   isOpen,
   initialTab = "share",
   currentSiteId,
-  capability,
-  onCapabilityChange,
   onSiteCreated,
   onClose
 }: StudioAdminModalProps) {
@@ -104,17 +98,17 @@ export function StudioAdminModal({
     }
   }, [initialTab, isOpen]);
 
-  // Super Admin passwordless key & share link state
-  const [adminKey, setAdminKey] = useState(
-    () => capability?.adminKey ?? ""
-  );
+  // Open shareable edit link state (no authorization required)
   const [shareScope, setShareScope] = useState<string>(currentSiteId || "*");
-  const [shareLabel, setShareLabel] = useState("Field Editor");
-  const [expiresDays, setExpiresDays] = useState(30);
-  const [generatedLink, setGeneratedLink] = useState<string | null>(null);
+  const [generatedLink, setGeneratedLink] = useState<string>(() =>
+    buildOpenEditUrl(currentSiteId || "*")
+  );
   const [copied, setCopied] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setGeneratedLink(buildOpenEditUrl(shareScope));
+    setCopied(false);
+  }, [shareScope]);
 
   // New Site creator state
   const [siteName, setSiteName] = useState("");
@@ -151,55 +145,9 @@ export function StudioAdminModal({
 
   if (!isOpen) return null;
 
-  const isSuperAdmin = true;
-
-  const handleActivateSuperAdmin = async (keyToUse: string) => {
-    setAuthError(null);
-    setBusy(true);
-    try {
-      const res = await mintEditorLink({
-        adminKey: keyToUse,
-        siteId: "*",
-        role: "super_admin",
-        label: "Super Admin"
-      });
-      const cap: StoredEditorCapability = {
-        token: res.token,
-        payload: res.payload,
-        adminKey: keyToUse
-      };
-      saveStoredEditorCapability(cap);
-      onCapabilityChange(cap);
-    } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : "Invalid Super Admin key"
-      );
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleGenerateShareLink = async () => {
-    const keyToUse = adminKey.trim() || capability?.adminKey || DEV_SUPER_ADMIN_KEY;
-    setAuthError(null);
-    setBusy(true);
+  const handleGenerateShareLink = () => {
     setCopied(false);
-    try {
-      const res = await mintEditorLink({
-        adminKey: keyToUse,
-        siteId: shareScope,
-        role: "editor",
-        label: shareLabel.trim() || "Guest Editor",
-        expiresInDays: expiresDays
-      });
-      setGeneratedLink(res.shareUrl);
-    } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : "Could not generate edit link"
-      );
-    } finally {
-      setBusy(false);
-    }
+    setGeneratedLink(buildOpenEditUrl(shareScope));
   };
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -339,7 +287,7 @@ export function StudioAdminModal({
             style={{ fontSize: "0.82rem", padding: "8px 10px" }}
           >
             <ShareIcon size={15} />
-            <span>Admin &amp; Share Link</span>
+            <span>Share Edit Link</span>
           </button>
           <button
             type="button"
@@ -354,205 +302,80 @@ export function StudioAdminModal({
           </button>
         </div>
 
-        {/* TAB 1: PASSWORDLESS SUPER ADMIN & SHAREABLE EDIT LINK */}
+        {/* TAB 1: OPEN SHAREABLE EDIT LINK */}
         {tab === "share" ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--color-ink-muted)" }}>
-              Authentication is currently disabled — Editor Mode and shareable
-              edit links are open directly without a key or login.
+              Editing is open to everyone — no login, key, or authorization is
+              required. Share this link so anyone can jump straight into Editor
+              Mode.
             </p>
 
-            {capability ? (
-              <div
-                data-testid="studio-active-capability"
-                style={{
-                  padding: "10px 12px",
-                  borderRadius: "var(--radius-sm)",
-                  backgroundColor: "var(--color-teal-soft)",
-                  border: "1px solid var(--color-teal)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px",
-                  fontSize: "0.82rem"
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontWeight: 700 }}>
-                  <CheckCircleIcon size={16} style={{ color: "var(--color-teal-dark)" }} />
-                  Active: {isSuperAdmin ? "Super Admin" : "Editor"} (
-                  {capability.payload.siteId === "*"
-                    ? "All Sites"
-                    : capability.payload.siteId}
-                  )
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearStoredEditorCapability();
-                    onCapabilityChange(null);
-                  }}
-                  style={{
-                    border: "none",
-                    background: "transparent",
-                    color: "var(--color-crimson)",
-                    fontWeight: 700,
-                    fontSize: "0.75rem"
-                  }}
-                >
-                  Revoke Local
-                </button>
-              </div>
-            ) : null}
-
             <label style={labelStyle}>
-              <span>Super Admin Key</span>
-              <div style={{ display: "flex", gap: "6px" }}>
-                <input
-                  type="password"
-                  data-testid="studio-admin-key-input"
-                  value={adminKey}
-                  onChange={(e) => setAdminKey(e.target.value)}
-                  placeholder="Enter SUPER_ADMIN_KEY"
-                  style={{ ...inputStyle, flex: 1 }}
-                />
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  data-testid="studio-use-dev-key"
-                  onClick={() => {
-                    setAdminKey(DEV_SUPER_ADMIN_KEY);
-                    void handleActivateSuperAdmin(DEV_SUPER_ADMIN_KEY);
-                  }}
-                  style={{ fontSize: "0.76rem", padding: "8px 10px", whiteSpace: "nowrap" }}
-                >
-                  Dev Unlock
-                </button>
-              </div>
+              <span>Site to Edit</span>
+              <select
+                data-testid="studio-share-scope"
+                value={shareScope}
+                onChange={(e) => setShareScope(e.target.value)}
+                style={inputStyle}
+              >
+                <option value={currentSiteId}>
+                  Current site ({currentSiteId})
+                </option>
+                <option value="*">All sites (Pashupatinath default)</option>
+              </select>
             </label>
 
-            {!isSuperAdmin ? (
+            <button
+              type="button"
+              className="btn btn-teal"
+              data-testid="studio-generate-link-btn"
+              onClick={handleGenerateShareLink}
+            >
+              <ShareIcon size={16} />
+              <span>Refresh Edit Link</span>
+            </button>
+
+            <div
+              data-testid="studio-generated-link-box"
+              style={{
+                padding: "10px",
+                borderRadius: "var(--radius-sm)",
+                backgroundColor: "var(--color-bg-cream)",
+                border: "1px solid var(--color-border-strong)",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px"
+              }}
+            >
+              <span style={{ fontSize: "0.75rem", fontWeight: 700 }}>
+                Open Edit Link (no authorization needed):
+              </span>
+              <code
+                data-testid="studio-generated-link-url"
+                style={{
+                  fontSize: "0.75rem",
+                  wordBreak: "break-all",
+                  backgroundColor: "var(--color-bg-card)",
+                  padding: "6px",
+                  borderRadius: "4px"
+                }}
+              >
+                {generatedLink}
+              </code>
               <button
                 type="button"
-                className="btn btn-primary"
-                data-testid="studio-unlock-admin-btn"
-                disabled={busy || !adminKey.trim()}
-                onClick={() => void handleActivateSuperAdmin(adminKey.trim())}
+                className="btn btn-secondary"
+                onClick={() => {
+                  void navigator.clipboard?.writeText(generatedLink);
+                  setCopied(true);
+                }}
+                style={{ fontSize: "0.78rem", padding: "6px 10px" }}
               >
-                Unlock Super Admin Mode
+                <CopyIcon size={14} />
+                <span>{copied ? "Copied Link!" : "Copy Share Link"}</span>
               </button>
-            ) : (
-              <>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                  <label style={labelStyle}>
-                    <span>Site Scope</span>
-                    <select
-                      data-testid="studio-share-scope"
-                      value={shareScope}
-                      onChange={(e) => setShareScope(e.target.value)}
-                      style={inputStyle}
-                    >
-                      <option value={currentSiteId}>
-                        Current site ({currentSiteId})
-                      </option>
-                      <option value="*">All sites (*)</option>
-                    </select>
-                  </label>
-                  <label style={labelStyle}>
-                    <span>Expires (days)</span>
-                    <input
-                      type="number"
-                      min={1}
-                      max={365}
-                      value={expiresDays}
-                      onChange={(e) =>
-                        setExpiresDays(Math.max(1, Number(e.target.value) || 7))
-                      }
-                      style={inputStyle}
-                    />
-                  </label>
-                </div>
-
-                <label style={labelStyle}>
-                  <span>Collaborator Label</span>
-                  <input
-                    type="text"
-                    data-testid="studio-share-label"
-                    value={shareLabel}
-                    onChange={(e) => setShareLabel(e.target.value)}
-                    placeholder="e.g. Local Cartographer"
-                    style={inputStyle}
-                  />
-                </label>
-
-                <button
-                  type="button"
-                  className="btn btn-teal"
-                  data-testid="studio-generate-link-btn"
-                  disabled={busy}
-                  onClick={() => void handleGenerateShareLink()}
-                >
-                  <ShareIcon size={16} />
-                  <span>Generate Shareable Edit Link</span>
-                </button>
-              </>
-            )}
-
-            {authError ? (
-              <p
-                role="alert"
-                style={{
-                  margin: 0,
-                  color: "var(--color-crimson)",
-                  fontSize: "0.8rem",
-                  fontWeight: 600
-                }}
-              >
-                {authError}
-              </p>
-            ) : null}
-
-            {generatedLink ? (
-              <div
-                data-testid="studio-generated-link-box"
-                style={{
-                  padding: "10px",
-                  borderRadius: "var(--radius-sm)",
-                  backgroundColor: "var(--color-bg-cream)",
-                  border: "1px solid var(--color-border-strong)",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "6px"
-                }}
-              >
-                <span style={{ fontSize: "0.75rem", fontWeight: 700 }}>
-                  Signed Passwordless Edit Link:
-                </span>
-                <code
-                  data-testid="studio-generated-link-url"
-                  style={{
-                    fontSize: "0.75rem",
-                    wordBreak: "break-all",
-                    backgroundColor: "var(--color-bg-card)",
-                    padding: "6px",
-                    borderRadius: "4px"
-                  }}
-                >
-                  {generatedLink}
-                </code>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(generatedLink);
-                    setCopied(true);
-                  }}
-                  style={{ fontSize: "0.78rem", padding: "6px 10px" }}
-                >
-                  <CopyIcon size={14} />
-                  <span>{copied ? "Copied Link!" : "Copy Share Link"}</span>
-                </button>
-              </div>
-            ) : null}
+            </div>
           </div>
         ) : null}
 

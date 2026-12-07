@@ -131,22 +131,31 @@ export function useSiteEditor({
     });
   }, [onEnterEditorMode]);
 
-  const handleSelectEditorTool = useCallback((nextTool: EditorTool) => {
-    setEditorTool(nextTool);
-    setRelocatingStopId(null);
-    setRadialTarget(null);
-    setEditorFormMode(null);
-    if (nextTool !== "add_restricted") {
-      setDraftZonePoints([]);
-      setSelectedZoneId(null);
-    }
-    if (nextTool !== "draw_shape") {
-      setDraftShapePoints([]);
-      if (nextTool !== "select") {
-        setSelectedShapeId(null);
+  const handleSelectEditorTool = useCallback(
+    (nextTool: EditorTool) => {
+      setEditorMode((prev) => {
+        if (!prev) {
+          onEnterEditorMode();
+        }
+        return true;
+      });
+      setEditorTool(nextTool);
+      setRelocatingStopId(null);
+      setRadialTarget(null);
+      setEditorFormMode(null);
+      if (nextTool !== "add_restricted") {
+        setDraftZonePoints([]);
+        setSelectedZoneId(null);
       }
-    }
-  }, []);
+      if (nextTool !== "draw_shape") {
+        setDraftShapePoints([]);
+        if (nextTool !== "select") {
+          setSelectedShapeId(null);
+        }
+      }
+    },
+    [onEnterEditorMode]
+  );
 
   const handleOpenDetailsForm = useCallback(
     (target: RadialTarget) => {

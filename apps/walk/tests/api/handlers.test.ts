@@ -347,6 +347,37 @@ describe("server/handlers API integration", () => {
     expect(badEvent.status).toBe(400);
   });
 
+  it("POST /api/editor-link and GET /api/verify-editor-token allow editing for anyone without authorization", async () => {
+    const linkRes = await handleApiRequest(
+      new Request("https://walk.nepalinvites.test/api/editor-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ siteId: "pashupati" })
+      }),
+      { ...TEST_ENV, REQUIRE_EDITOR_AUTH: "true" }
+    );
+    expect(linkRes.status).toBe(200);
+    const linkJson = (await linkRes.json()) as {
+      token: string;
+      shareUrl: string;
+      payload: { siteId: string; role: string };
+    };
+    expect(linkJson.shareUrl).toBe("https://walk.nepalinvites.test/pashupati?edit=1");
+    expect(linkJson.payload.siteId).toBe("pashupati");
+
+    const verifyNoToken = await handleApiRequest(
+      new Request("https://walk.nepalinvites.test/api/verify-editor-token?siteId=pashupati"),
+      TEST_ENV
+    );
+    expect(verifyNoToken.status).toBe(200);
+    const verifyJson = (await verifyNoToken.json()) as {
+      valid: boolean;
+      payload: { siteId: string; role: string };
+    };
+    expect(verifyJson.valid).toBe(true);
+    expect(verifyJson.payload.siteId).toBe("pashupati");
+  });
+
   it("returns 404 for unknown API routes", async () => {
     const res = await handleApiRequest(
       new Request("https://walk.nepalinvites.test/api/nonexistent"),

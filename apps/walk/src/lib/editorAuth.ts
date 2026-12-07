@@ -38,19 +38,22 @@ export function clearStoredEditorCapability(): void {
 }
 
 export function canEditSite(
-  cap: StoredEditorCapability | null,
-  siteId: string
+  _cap?: StoredEditorCapability | null,
+  _siteId?: string
 ): boolean {
-  if (!cap) return false;
-  return (
-    cap.payload.role === "super_admin" ||
-    cap.payload.siteId === "*" ||
-    cap.payload.siteId === siteId
-  );
+  return true;
+}
+
+export function buildOpenEditUrl(siteId: string, origin?: string): string {
+  const resolvedOrigin =
+    origin ??
+    (typeof window !== "undefined" ? window.location.origin : "");
+  const routePath = !siteId || siteId === "*" ? "/pashupati" : `/${siteId}`;
+  return `${resolvedOrigin}${routePath}?edit=1`;
 }
 
 export async function mintEditorLink(options: {
-  adminKey: string;
+  adminKey?: string;
   siteId: string;
   role?: "super_admin" | "editor";
   label?: string;
@@ -97,8 +100,8 @@ export async function verifyEditorLinkToken(
 }
 
 /**
- * Resolves passwordless editor capability from URL (`?edit_token=` or `?admin_key=`)
- * or `localStorage`, and strips sensitive query params from the URL bar.
+ * Resolves open editor activation from URL (`?edit=1`, `?edit_token=`, or `?admin_key=`)
+ * or `localStorage`. Editing is open to everyone without authorization.
  */
 export async function resolveEditorCapability(
   siteId: string,
@@ -108,44 +111,32 @@ export async function resolveEditorCapability(
   justActivatedFromLink: boolean;
 }> {
   const params = new URLSearchParams(search);
+  const urlEdit = params.get("edit") === "1";
   const urlToken = params.get("edit_token");
   const urlAdminKey = params.get("admin_key");
 
   if (urlAdminKey) {
-    try {
-      const minted = await mintEditorLink({
-        adminKey: urlAdminKey,
-        siteId: "*",
-        role: "super_admin",
-        label: "Super Admin"
-      });
-      const cap: StoredEditorCapability = {
-        token: minted.token,
-        payload: minted.payload,
-        adminKey: urlAdminKey
-      };
-      saveStoredEditorCapability(cap);
-      stripQueryParams(["admin_key"]);
-      return { capability: cap, justActivatedFromLink: true };
-    } catch {
-      // Invalid admin key — ignore
-    }
+    stripQueryParams(["admin_key"]);
   }
-
   if (urlToken) {
-    try {
-      const payload = await verifyEditorLinkToken(urlToken, siteId);
-      if (payload) {
-        const cap: StoredEditorCapability = { token: urlToken, payload };
-        saveStoredEditorCapability(cap);
-        stripQueryParams(["edit_token"]);
-        return { capability: cap, justActivatedFromLink: true };
-      }
-    } catch {
-      // Invalid token — fall through
-    }
+    stripQueryParams(["edit_token"]);
   }
 
   const stored = getStoredEditorCapability();
+  if (urlEdit || urlToken || urlAdminKey) {
+    return {
+      capability: stored ?? {
+        token: urlToken ?? "",
+        payload: {
+          role: "editor",
+          siteId: siteId || "*",
+          label: "Open Editor",
+          iat: Math.floor(Date.now() / 1000)
+        }
+      },
+      justActivatedFromLink: true
+    };
+  }
+
   return { capability: stored, justActivatedFromLink: false };
 }

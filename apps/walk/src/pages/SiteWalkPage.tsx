@@ -820,36 +820,35 @@ export function SiteWalkPage() {
           results={searchResults}
           onQueryChange={setSearchQuery}
         />
-
-        {/* Editor Mode Toolbar (shown only while editing) */}
-        {editorMode ? (
-          <EditorToolbar
-            tool={editorTool}
-            activeStampIcon={activeStampIcon}
-            relocatingStopId={relocatingStopId}
-            hasUnsavedDraft={hasEditorDraft}
-            draftShapeCount={draftShapePoints.length}
-            draftZoneCount={draftZonePoints.length}
-            onSelectTool={handleSelectEditorTool}
-            onSelectStampIcon={setActiveStampIcon}
-            onFinishLineStrip={() => createShapeFromDraft("linestrip")}
-            onCloseShapeAsPolygon={() => createShapeFromDraft("polygon")}
-            onUndoShapePoint={() =>
-              setDraftShapePoints((prev) => prev.slice(0, -1))
-            }
-            onClearShapeDraft={() => setDraftShapePoints([])}
-            onQuickBoxZone={handleQuickBoxZone}
-            onFinishZone={handleFinishZone}
-            onUndoZonePoint={() =>
-              setDraftZonePoints((prev) => prev.slice(0, -1))
-            }
-            onClearZoneDraft={() => setDraftZonePoints([])}
-            onOpenStudio={() => setStudioModalOpen(true)}
-            onExportJson={handleExportEditorJson}
-            onResetDefaults={handleResetEditorDefaults}
-          />
-        ) : null}
       </div>
+
+      {/* Floating Left-Side Editor Controls (mirrors right-side map controls) */}
+      <EditorToolbar
+        editorMode={editorMode}
+        tool={editorTool}
+        activeStampIcon={activeStampIcon}
+        relocatingStopId={relocatingStopId}
+        hasUnsavedDraft={hasEditorDraft}
+        draftShapeCount={draftShapePoints.length}
+        draftZoneCount={draftZonePoints.length}
+        onSelectTool={handleSelectEditorTool}
+        onSelectStampIcon={setActiveStampIcon}
+        onFinishLineStrip={() => createShapeFromDraft("linestrip")}
+        onCloseShapeAsPolygon={() => createShapeFromDraft("polygon")}
+        onUndoShapePoint={() =>
+          setDraftShapePoints((prev) => prev.slice(0, -1))
+        }
+        onClearShapeDraft={() => setDraftShapePoints([])}
+        onQuickBoxZone={handleQuickBoxZone}
+        onFinishZone={handleFinishZone}
+        onUndoZonePoint={() =>
+          setDraftZonePoints((prev) => prev.slice(0, -1))
+        }
+        onClearZoneDraft={() => setDraftZonePoints([])}
+        onOpenStudio={() => setStudioModalOpen(true)}
+        onExportJson={handleExportEditorJson}
+        onResetDefaults={handleResetEditorDefaults}
+      />
 
       {/* Full-Screen Interactive 2.5D Heritage Map */}
       <main className="walk-main">

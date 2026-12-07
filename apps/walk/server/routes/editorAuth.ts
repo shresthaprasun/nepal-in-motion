@@ -1,14 +1,11 @@
 import type { EditorCapabilityPayload } from "@nepal-invites/shared";
 import {
   getEntitlementSecret,
-  getSuperAdminKey,
   signEditorToken,
-  timingSafeEqual,
   verifyEditorToken
 } from "../entitlements.ts";
 import {
   deriveSafeOrigin,
-  getEnvVar,
   jsonResponse,
   readJsonBody,
   SITE_ID_PATTERN,
@@ -22,17 +19,6 @@ export async function handleCreateEditorLink(
   const body = await readJsonBody(request);
   if (!body) {
     return jsonResponse({ error: "Invalid JSON body" }, 400);
-  }
-
-  const requireAuth = getEnvVar(env, "REQUIRE_EDITOR_AUTH") === "true";
-  const expectedAdminKey = getSuperAdminKey(env);
-  const adminKey = typeof body.adminKey === "string" ? body.adminKey.trim() : "";
-  const encoder = new TextEncoder();
-  if (
-    requireAuth &&
-    !timingSafeEqual(encoder.encode(adminKey), encoder.encode(expectedAdminKey))
-  ) {
-    return jsonResponse({ error: "Invalid super admin key" }, 403);
   }
 
   const rawSiteId = typeof body.siteId === "string" ? body.siteId.trim() : "";
@@ -64,7 +50,7 @@ export async function handleCreateEditorLink(
   const token = await signEditorToken(payload, secret);
   const origin = deriveSafeOrigin(request);
   const routePath = targetSite === "*" ? "/pashupati" : `/${targetSite}`;
-  const shareUrl = `${origin}${routePath}?edit_token=${encodeURIComponent(token)}`;
+  const shareUrl = `${origin}${routePath}?edit=1`;
 
   return jsonResponse({
     token,
@@ -78,24 +64,33 @@ export async function handleVerifyEditorToken(
   env?: ApiEnv
 ): Promise<Response> {
   const token = url.searchParams.get("token") ?? "";
-  const siteId = url.searchParams.get("siteId") ?? "";
-  const secret = getEntitlementSecret(env);
-  const verified = await verifyEditorToken(token, secret);
-  if (!verified.valid) {
-    return jsonResponse({ valid: false, reason: verified.reason }, 401);
+  const rawSiteId = (url.searchParams.get("siteId") ?? "").trim();
+  const targetSite =
+    rawSiteId && (rawSiteId === "*" || SITE_ID_PATTERN.test(rawSiteId))
+      ? rawSiteId
+      : "*";
+
+  if (token) {
+    const secret = getEntitlementSecret(env);
+    const verified = await verifyEditorToken(token, secret);
+    if (verified.valid) {
+      return jsonResponse({
+        valid: true,
+        payload: verified.payload
+      });
+    }
   }
-  if (
-    siteId &&
-    verified.payload.siteId !== "*" &&
-    verified.payload.siteId !== siteId
-  ) {
-    return jsonResponse(
-      { valid: false, reason: "Editor link is scoped to another site" },
-      403
-    );
-  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  const openPayload: EditorCapabilityPayload = {
+    role: "editor",
+    siteId: targetSite,
+    label: "Open Editor",
+    iat: nowSec
+  };
+
   return jsonResponse({
     valid: true,
-    payload: verified.payload
+    payload: openPayload
   });
 }

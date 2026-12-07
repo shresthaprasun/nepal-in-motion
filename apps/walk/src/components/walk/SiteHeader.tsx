@@ -102,26 +102,29 @@ export function SiteHeader({
             flexShrink: 0
           }}
         >
-          {editorMode ? (
-            <button
-              type="button"
-              className="btn btn-secondary"
-              data-testid="editor-done-btn"
-              onClick={onToggleEditorMode}
-              style={{
-                fontSize: "0.76rem",
-                padding: "5px 10px",
-                minHeight: "34px",
-                whiteSpace: "nowrap",
-                backgroundColor: "var(--color-gold)",
-                color: "#ffffff",
-                borderColor: "var(--color-gold)"
-              }}
-            >
-              <EditIcon size={14} />
-              <span>Done</span>
-            </button>
-          ) : null}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-testid={editorMode ? "editor-done-btn" : "editor-enter-btn"}
+            aria-pressed={editorMode}
+            onClick={onToggleEditorMode}
+            style={{
+              fontSize: "0.76rem",
+              padding: "5px 10px",
+              minHeight: "34px",
+              whiteSpace: "nowrap",
+              ...(editorMode
+                ? {
+                    backgroundColor: "var(--color-gold)",
+                    color: "#ffffff",
+                    borderColor: "var(--color-gold)"
+                  }
+                : {})
+            }}
+          >
+            <EditIcon size={14} />
+            <span>{editorMode ? "Done" : "Edit"}</span>
+          </button>
 
           <button
             type="button"
