@@ -1,0 +1,282 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.nim-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.nim-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 246, 238, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nim-topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nim-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.nim-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--color-crimson), var(--color-teal));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.nim-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nim-nav-btn {
+  padding: 7px 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-card);
+  color: var(--color-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nim-nav-btn.active {
+  background: var(--color-crimson);
+  border-color: var(--color-crimson);
+  color: #ffffff;
+}
+
+.nim-main {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  flex: 1;
+}
+
+.nim-hero {
+  background: radial-gradient(
+      circle at top right,
+      rgba(217, 138, 22, 0.16),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(31, 110, 120, 0.12),
+      transparent 52%
+    ),
+    var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 34px 30px;
+  margin-bottom: 26px;
+}
+
+.nim-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: var(--color-crimson-soft);
+  color: var(--color-crimson-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.nim-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  max-width: 22ch;
+}
+
+.nim-hero p {
+  margin: 0 0 18px;
+  max-width: 62ch;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+}
+
+.nim-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 18px;
+}
+
+.nim-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.nim-card-bar {
+  height: 7px;
+  width: 100%;
+}
+
+.nim-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.nim-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nim-subdomain {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--color-ink-subtle);
+}
+
+.nim-status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nim-status--live {
+  background: var(--color-teal-soft);
+  color: var(--color-teal-dark);
+}
+
+.nim-status--upcoming {
+  background: var(--color-amber-soft);
+  color: var(--color-ink);
+}
+
+.nim-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.nim-tagline {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-crimson-dark);
+  margin: 0;
+}
+
+.nim-desc {
+  font-size: 0.88rem;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.nim-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nim-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nim-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-card);
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nim-cta--live {
+  background: var(--color-crimson);
+  border-color: var(--color-crimson);
+  color: #ffffff;
+}
+
+.nim-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--color-ink-muted);
+}

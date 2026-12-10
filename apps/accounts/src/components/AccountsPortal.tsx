@@ -6,7 +6,7 @@ import {
   resolveSafeRedirectUrl,
   supportsPasskeys,
   useAuthSession
-} from "@nepal-invites/auth";
+} from "@nepal-in-motion/auth";
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 
@@ -37,15 +37,19 @@ function arrayBufferToBase64Url(buffer: ArrayBuffer): string {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-const WEB_APP_URL =
-  process.env.NEXT_PUBLIC_WEB_APP_URL || "https://www.nepalinvites.com";
-const WALK_APP_URL =
-  process.env.NEXT_PUBLIC_WALK_APP_URL || "https://walk.nepalinvites.com";
+const PORTAL_APP_URL =
+  process.env.NEXT_PUBLIC_PORTAL_URL || "https://nepalinmotion.com";
+const INVITES_APP_URL =
+  process.env.NEXT_PUBLIC_INVITES_APP_URL || "https://invites.nepalinmotion.com";
+const WALKS_APP_URL =
+  process.env.NEXT_PUBLIC_WALKS_APP_URL || "https://walks.nepalinmotion.com";
+const MAKES_APP_URL =
+  process.env.NEXT_PUBLIC_MAKES_APP_URL || "https://makes.nepalinmotion.com";
 
 export function AccountsPortal() {
   const searchParams = useSearchParams();
   const nextRaw = searchParams.get("next");
-  const safeNext = resolveSafeRedirectUrl(nextRaw, WEB_APP_URL);
+  const safeNext = resolveSafeRedirectUrl(nextRaw, PORTAL_APP_URL);
   const { user, loading, configured, signOut } = useAuthSession();
 
   const [email, setEmail] = useState("");
@@ -277,7 +281,7 @@ export function AccountsPortal() {
         publicKey: {
           challenge: base64UrlToUint8Array(challengeData.challenge),
           rp: {
-            name: "Nepal Invites",
+            name: "Nepal in Motion",
             id: challengeData.rpId || window.location.hostname
           },
           user: {
@@ -378,15 +382,17 @@ export function AccountsPortal() {
   return (
     <main className="accounts-shell">
       <header className="accounts-topbar">
-        <a className="accounts-brand" href={WEB_APP_URL}>
+        <a className="accounts-brand" href={PORTAL_APP_URL}>
           <span className="accounts-brand-mark" aria-hidden="true">
-            NI
+            NM
           </span>
-          <span className="accounts-brand-title">Nepal Invites Accounts</span>
+          <span className="accounts-brand-title">Nepal in Motion Accounts</span>
         </a>
-        <nav className="accounts-nav-links" aria-label="Nepal Invites apps">
-          <a href={WEB_APP_URL}>nepalinvites.com</a>
-          <a href={WALK_APP_URL}>walk.nepalinvites.com</a>
+        <nav className="accounts-nav-links" aria-label="Nepal in Motion apps">
+          <a href={PORTAL_APP_URL}>nepalinmotion.com</a>
+          <a href={INVITES_APP_URL}>Invites</a>
+          <a href={WALKS_APP_URL}>Walks</a>
+          <a href={MAKES_APP_URL}>Makes</a>
         </nav>
       </header>
 
@@ -400,7 +406,7 @@ export function AccountsPortal() {
           <span className="accounts-code">NEXT_PUBLIC_SUPABASE_ANON_KEY</span>,
           and{" "}
           <span className="accounts-code">
-            NEXT_PUBLIC_COOKIE_DOMAIN=.nepalinvites.com
+            NEXT_PUBLIC_COOKIE_DOMAIN=.nepalinmotion.com
           </span>{" "}
           in Vercel / <span className="accounts-code">.env.local</span>, and run{" "}
           <span className="accounts-code">
@@ -429,12 +435,13 @@ export function AccountsPortal() {
       ) : !user ? (
         <section className="accounts-card" data-testid="passwordless-signin-card">
           <span className="accounts-badge">Zero Passwords · Single Sign-On</span>
-          <h1 className="accounts-heading">Sign in to Nepal Invites</h1>
+          <h1 className="accounts-heading">Sign in to Nepal in Motion</h1>
           <p className="accounts-sub">
             One passwordless account works across{" "}
-            <strong>nepalinvites.com</strong> and{" "}
-            <strong>walk.nepalinvites.com</strong>. We never ask for or store a
-            password.
+            <strong>Nepal Invites</strong>, <strong>Nepal Walks</strong>,{" "}
+            <strong>Nepal Makes</strong>, and every{" "}
+            <strong>nepalinmotion.com</strong> project. We never ask for or
+            store a password.
           </p>
 
           <div className="accounts-stack">
@@ -551,17 +558,23 @@ export function AccountsPortal() {
             <p className="accounts-sub">
               Signed in as <strong>{user.email}</strong>
               {user.provider ? ` via ${user.provider}` : ""}. Your session is
-              shared across all Nepal Invites apps.
+              shared across all Nepal in Motion apps.
             </p>
             <div className="accounts-row">
               <a className="accounts-btn accounts-btn--primary" href={safeNext}>
                 Continue to App
               </a>
-              <a className="accounts-btn" href={WEB_APP_URL}>
-                Nepal Invites Home
+              <a className="accounts-btn" href={PORTAL_APP_URL}>
+                Nepal in Motion Hub
               </a>
-              <a className="accounts-btn" href={WALK_APP_URL}>
-                WalkLikeLocals
+              <a className="accounts-btn" href={INVITES_APP_URL}>
+                Nepal Invites
+              </a>
+              <a className="accounts-btn" href={WALKS_APP_URL}>
+                Nepal Walks
+              </a>
+              <a className="accounts-btn" href={MAKES_APP_URL}>
+                Nepal Makes
               </a>
               <button
                 type="button"

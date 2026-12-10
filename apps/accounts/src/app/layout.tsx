@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@nepal-invites/shared/styles/tokens.css";
+import "@nepal-in-motion/shared/styles/tokens.css";
 import "../styles/accounts.css";
 
 export const metadata: Metadata = {
-  title: "Nepal Invites Accounts — Passwordless Sign In",
+  title: "Nepal in Motion Accounts — Passwordless Sign In",
   description:
-    "Sign in once across Nepal Invites and WalkLikeLocals with Google, Passkeys, or Email Magic Link / 6-digit OTP. Zero passwords stored."
+    "Sign in once across Nepal in Motion (Invites, Walks, Makes, Competes, Invests, Innovates) with Google, Facebook, Passkeys, or Email OTP. Zero passwords stored."
 };
 
 export const viewport: Viewport = {

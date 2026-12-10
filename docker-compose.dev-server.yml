@@ -1,7 +1,7 @@
 services:
-  walk:
-    container_name: nepal-invites-walk-dev-server
-    image: "${IMAGE_NAME:-nepal-invites-walk}:${IMAGE_TAG:-dev}"
+  walks:
+    container_name: nepal-in-motion-walks-dev-server
+    image: "${IMAGE_NAME:-nepal-in-motion-walks}:${IMAGE_TAG:-dev}"
     build:
       context: .
       dockerfile: Dockerfile

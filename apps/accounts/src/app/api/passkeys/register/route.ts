@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from "@nepal-invites/auth/server";
+import { createServerSupabaseClient } from "@nepal-in-motion/auth/server";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {

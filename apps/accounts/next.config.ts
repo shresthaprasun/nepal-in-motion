@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@nepal-invites/shared", "@nepal-invites/auth"]
+  transpilePackages: ["@nepal-in-motion/shared", "@nepal-in-motion/auth"]
 };
 
 export default nextConfig;

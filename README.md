@@ -1,13 +1,21 @@
-# Nepal Invites Monorepo
+# Nepal in Motion (`nepalinmotion.com`)
 
-A `pnpm` workspace monorepo for the **Nepal Invites** platform (Next.js 16 App Router), featuring the main experience & safety web platform in `apps/web`, the mobile-first heritage audio walk PWA in `apps/walk`, and shared domain/geospatial/UI token utilities in `packages/shared`.
+A `pnpm` + Next.js 16 (App Router) monorepo powering the **Nepal in Motion** umbrella ecosystem—six interconnected civic, cultural, and economic platforms sharing one passwordless SSO account across `*.nepalinmotion.com`.
 
-## Workspace Structure
+## Ecosystem Architecture
 
-- `apps/web` (`@nepal-invites/web`) — Main Nepal Invites platform web app (Discovery Portal, Host KYC/KYB Onboarding & Dashboard, Admin KYC & Geofence Safety Panel)
-- `apps/walk` (`@nepal-invites/walk`) — Mobile-first self-guided heritage audio walk PWA (Pashupatinath & Kathmandu Valley)
-- `packages/shared` (`@nepal-invites/shared`) — Shared TypeScript domain types, Nepal Invites platform constants/safety/refund helpers, and Leaflet `CRS.Simple` geo projection utilities
-- `docs/` — WalkLikeLocals specs (`docs/walk/*.md`) and Nepal Invites platform specs (`docs/platform/*.md`)
+| App / Package | Package Name | Domain | Local Port | Status |
+|---|---|---|---|---|
+| `apps/portal` | `@nepal-in-motion/portal` | `nepalinmotion.com` | `5170` | Live (Umbrella Hub) |
+| `apps/invites` | `@nepal-in-motion/invites` | `invites.nepalinmotion.com` | `5174` | Live (Experiences, Host KYC & Safety) |
+| `apps/walks` | `@nepal-in-motion/walks` | `walks.nepalinmotion.com` | `5173` | Live (2.5D Heritage Maps & Audio Tours) |
+| `apps/makes` | `@nepal-in-motion/makes` | `makes.nepalinmotion.com` | `5176` | Live (Made-in-Nepal Goods & Makers) |
+| `apps/competes` | `@nepal-in-motion/competes` | `competes.nepalinmotion.com` | `5177` | Live (Trail Races, Hackathons, Esports & Challenges) |
+| `apps/invests` | `@nepal-in-motion/invests` | `invests.nepalinmotion.com` | `5178` | Live (Diaspora & Local Capital for Nepali Founders & SMEs) |
+| `apps/innovates` | `@nepal-in-motion/innovates` | `innovates.nepalinmotion.com` | `5179` | Live (Open R&D, Civic Tech & Himalayan Climate Labs) |
+| `apps/accounts` | `@nepal-in-motion/accounts` | `accounts.nepalinmotion.com` | `5175` | Live (Passwordless SSO: Google, Facebook, Passkeys, Email OTP) |
+| `packages/shared` | `@nepal-in-motion/shared` | — | — | Shared domain types, geo projection & design tokens |
+| `packages/auth` | `@nepal-in-motion/auth` | — | — | Shared Supabase SSR/browser client & `<AccountBadge />` |
 
 ## Quick Commands
 
@@ -17,47 +25,42 @@ pnpm build
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm test:e2e
+pnpm test:e2e:invites
+pnpm test:e2e:walks
 ```
 
-## Nix-Managed Scripting & DevShell
-
-All development, Docker, and dev-server deployment scripts are managed in `flake.nix`.
-
-Enter the reproducible dev shell (puts `node`, `pnpm`, `docker`, `openssh`, `rsync`, and all `ni-*` scripts on `PATH`):
+Run any individual app locally:
 
 ```bash
-nix develop
-ni-help
+pnpm dev:portal     # http://localhost:5170
+pnpm dev:walks      # http://localhost:5173
+pnpm dev:invites    # http://localhost:5174
+pnpm dev:accounts   # http://localhost:5175
+pnpm dev:makes      # http://localhost:5176
+pnpm dev:competes   # http://localhost:5177
+pnpm dev:invests    # http://localhost:5178
+pnpm dev:innovates  # http://localhost:5179
 ```
 
-Or run any script directly via `nix run`:
+## Docker & Nix Development
 
 ```bash
-# Local workspace
-nix run .#dev            # Build @nepal-invites/shared & start Vite dev server
-nix run .#build          # Build all workspace packages
-nix run .#check          # Run typecheck, lint, and unit tests
-nix run .#test-e2e       # Run end-to-end tests
-
-# Docker local development (container-first workflow)
-pnpm dev:local           # Build & start dev container in background (keeps deps inside Docker)
-pnpm dev:local:start     # Run Vite dev server inside the running container (http://localhost:5173)
-pnpm dev:local:shell     # Open an interactive bash shell inside the container
-pnpm dev:local:exec ...  # Run any command inside the container (e.g. pnpm dev:local:exec pnpm test)
-pnpm dev:local:down      # Stop & remove local dev container
-
-# Dev-server preview & deployment
-pnpm deploy:dev:test     # Build & run dev-server image locally on http://localhost:4173
-pnpm deploy:dev          # Build & deploy container to remote dev server over SSH
-nix run .#deploy-status  # Check container status & HTTP health on dev server
-nix run .#deploy-logs    # Tail container logs from dev server
+pnpm dev:local                      # Build & start container in background
+pnpm dev:local:start portal         # Start portal inside Docker (also: invites, walks, makes, competes, invests, innovates, accounts)
+pnpm dev:local:shell                # Open bash inside container
+pnpm dev:local:exec pnpm test       # Run any command inside container
+pnpm dev:local:down                 # Stop container
 ```
 
-### Dev Server Deployment Setup
+## Vercel Deployment (Build Commands)
 
-1. Copy `.env.example` to `.env` and fill in `DEV_SERVER_HOST`, `DEV_SERVER_USER`, `DEV_SERVER_DIR`, and any runtime secrets (`ENTITLEMENT_SECRET`, Stripe/Resend keys).
-2. Place a matching `.env` in `DEV_SERVER_DIR` on the remote dev server for runtime secrets.
-3. Run `nix run .#deploy-dev`.
-   - `DEPLOY_MODE=image` (default): builds the `dev-server` Docker image locally (`DOCKER_PLATFORM=linux/amd64`), streams it over SSH via `docker save | gzip | ssh ... docker load` (no external container registry required), and restarts `docker-compose.dev-server.yml`.
-   - `DEPLOY_MODE=sync`: `rsync`s the workspace to `DEV_SERVER_DIR` and builds/restarts remotely.
+Each app deploys as its own Vercel project from this repo with its **Root Directory** set to `apps/<name>`:
+
+- `apps/portal` → `cd ../.. && pnpm --filter @nepal-in-motion/portal... build` (`nepalinmotion.com`)
+- `apps/invites` → `cd ../.. && pnpm --filter @nepal-in-motion/invites... build` (`invites.nepalinmotion.com`)
+- `apps/walks` → `cd ../.. && pnpm --filter @nepal-in-motion/walks... build` (`walks.nepalinmotion.com`)
+- `apps/makes` → `cd ../.. && pnpm --filter @nepal-in-motion/makes... build` (`makes.nepalinmotion.com`)
+- `apps/competes` → `cd ../.. && pnpm --filter @nepal-in-motion/competes... build` (`competes.nepalinmotion.com`)
+- `apps/invests` → `cd ../.. && pnpm --filter @nepal-in-motion/invests... build` (`invests.nepalinmotion.com`)
+- `apps/innovates` → `cd ../.. && pnpm --filter @nepal-in-motion/innovates... build` (`innovates.nepalinmotion.com`)
+- `apps/accounts` → `cd ../.. && pnpm --filter @nepal-in-motion/accounts... build` (`accounts.nepalinmotion.com`)

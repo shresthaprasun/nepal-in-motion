@@ -14,10 +14,18 @@ export interface AuthUserSummary {
 }
 
 const ALLOWED_REDIRECT_HOSTS = new Set([
+  "nepalinmotion.com",
+  "www.nepalinmotion.com",
+  "accounts.nepalinmotion.com",
+  "invites.nepalinmotion.com",
+  "walks.nepalinmotion.com",
+  "makes.nepalinmotion.com",
+  "competes.nepalinmotion.com",
+  "invests.nepalinmotion.com",
+  "innovates.nepalinmotion.com",
   "nepalinvites.com",
   "www.nepalinvites.com",
   "walk.nepalinvites.com",
-  "accounts.nepalinvites.com",
   "localhost",
   "127.0.0.1"
 ]);
@@ -37,12 +45,12 @@ export function isSupabaseConfigured(config: AuthConfig = readAuthConfig()): boo
 }
 
 /**
- * Validates `?next=` redirect URLs so accounts.nepalinvites.com only redirects
- * back to trusted Nepal Invites subdomains or localhost (prevents open redirects).
+ * Validates `?next=` redirect URLs so accounts.nepalinmotion.com only redirects
+ * back to trusted Nepal in Motion subdomains or localhost (prevents open redirects).
  */
 export function resolveSafeRedirectUrl(
   rawNext: string | null | undefined,
-  fallback = "https://www.nepalinvites.com"
+  fallback = "https://nepalinmotion.com"
 ): string {
   if (!rawNext?.trim()) return fallback;
   const trimmed = rawNext.trim();

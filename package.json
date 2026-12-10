@@ -1,5 +1,5 @@
 {
-  "name": "nepal-invites",
+  "name": "nepal-in-motion",
   "private": true,
   "packageManager": "pnpm@11.9.0",
   "engines": {
@@ -7,9 +7,15 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @nepal-invites/walk dev",
-    "dev:web": "pnpm --filter @nepal-invites/web dev",
-    "dev:accounts": "pnpm --filter @nepal-invites/accounts dev",
+    "dev": "pnpm --filter @nepal-in-motion/portal dev",
+    "dev:portal": "pnpm --filter @nepal-in-motion/portal dev",
+    "dev:invites": "pnpm --filter @nepal-in-motion/invites dev",
+    "dev:walks": "pnpm --filter @nepal-in-motion/walks dev",
+    "dev:makes": "pnpm --filter @nepal-in-motion/makes dev",
+    "dev:competes": "pnpm --filter @nepal-in-motion/competes dev",
+    "dev:invests": "pnpm --filter @nepal-in-motion/invests dev",
+    "dev:innovates": "pnpm --filter @nepal-in-motion/innovates dev",
+    "dev:accounts": "pnpm --filter @nepal-in-motion/accounts dev",
     "dev:local": "scripts/nix-run.sh docker-dev",
     "dev:local:start": "scripts/nix-run.sh docker-dev-start",
     "dev:local:shell": "scripts/nix-run.sh docker-shell",
@@ -21,8 +27,9 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "biome lint .",
     "test": "pnpm -r --if-present test",
-    "test:e2e": "pnpm --filter @nepal-invites/walk test:e2e",
-    "test:e2e:web": "pnpm --filter @nepal-invites/web test:e2e"
+    "test:e2e": "pnpm --filter @nepal-in-motion/walks test:e2e",
+    "test:e2e:walks": "pnpm --filter @nepal-in-motion/walks test:e2e",
+    "test:e2e:invites": "pnpm --filter @nepal-in-motion/invites test:e2e"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10"

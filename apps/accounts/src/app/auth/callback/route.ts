@@ -2,7 +2,7 @@ import {
   createServerSupabaseClient,
   type EmailOtpType,
   resolveSafeRedirectUrl
-} from "@nepal-invites/auth/server";
+} from "@nepal-in-motion/auth/server";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const type = url.searchParams.get("type") as EmailOtpType | null;
   const safeNext = resolveSafeRedirectUrl(
     url.searchParams.get("next"),
-    process.env.NEXT_PUBLIC_WEB_APP_URL || "https://www.nepalinvites.com"
+    process.env.NEXT_PUBLIC_PORTAL_URL || "https://nepalinmotion.com"
   );
 
   const cookieStore = await cookies();

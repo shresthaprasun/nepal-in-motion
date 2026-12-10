@@ -14,10 +14,10 @@ importers:
 
   apps/accounts:
     dependencies:
-      '@nepal-invites/auth':
+      '@nepal-in-motion/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@nepal-invites/shared':
+      '@nepal-in-motion/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       next:
@@ -46,12 +46,216 @@ importers:
         specifier: ^4.1.0
         version: 4.1.12(@types/node@24.19.4)
 
-  apps/walk:
+  apps/competes:
     dependencies:
-      '@nepal-invites/auth':
+      '@nepal-in-motion/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@nepal-invites/shared':
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/innovates:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/invests:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/invites:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/makes:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/portal:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      next:
+        specifier: ^16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.0
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.2.0
+        version: 19.3.0(@types/react@19.3.3)
+      typescript:
+        specifier: ^5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.0
+        version: 4.1.12(@types/node@24.19.4)
+
+  apps/walks:
+    dependencies:
+      '@nepal-in-motion/auth':
+        specifier: workspace:*
+        version: link:../../packages/auth
+      '@nepal-in-motion/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       next:
@@ -76,40 +280,6 @@ importers:
       sharp:
         specifier: ^0.34.5
         version: 0.34.5
-      typescript:
-        specifier: ^5.9.0
-        version: 5.9.3
-      vitest:
-        specifier: ^4.1.0
-        version: 4.1.12(@types/node@24.19.4)
-
-  apps/web:
-    dependencies:
-      '@nepal-invites/auth':
-        specifier: workspace:*
-        version: link:../../packages/auth
-      '@nepal-invites/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
-      next:
-        specifier: ^16.5.1
-        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: ^19.2.0
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.4
-      '@types/react':
-        specifier: ^19.2.0
-        version: 19.3.3
-      '@types/react-dom':
-        specifier: ^19.2.0
-        version: 19.3.0(@types/react@19.3.3)
       typescript:
         specifier: ^5.9.0
         version: 5.9.3

@@ -1,5 +1,5 @@
 {
-  description = "Nepal Invites — Nix-managed scripts, devShell, Docker containerization, and dev-server deployment";
+  description = "Nepal in Motion — Nix-managed scripts, devShell, Docker containerization, and dev-server deployment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -60,8 +60,8 @@
             }
 
             ensure_dev_container() {
-              if ! run_compose -f docker-compose.yml ps --status running --services 2>/dev/null | grep -qx "walk-dev"; then
-                echo "Dev container 'walk-dev' is not running — starting it now..."
+              if ! run_compose -f docker-compose.yml ps --status running --services 2>/dev/null | grep -qx "nim-dev"; then
+                echo "Dev container 'nim-dev' is not running — starting it now..."
                 run_compose -f docker-compose.yml up -d --build
               fi
             }
@@ -115,7 +115,8 @@
               text = ''
                 ${loadEnvSnippet}
                 pnpm install --frozen-lockfile
-                pnpm --filter @nepal-invites/shared build
+                pnpm --filter @nepal-in-motion/shared build
+                pnpm --filter @nepal-in-motion/auth build
                 exec pnpm dev "$@"
               '';
             };
@@ -174,16 +175,28 @@
                 ${loadEnvSnippet}
                 ${composeHelperSnippet}
                 ensure_dev_container
-                TARGET_APP="''${1:-walk}"
-                if [[ "$TARGET_APP" == "web" ]]; then
-                  echo "Starting @nepal-invites/web Next.js dev server inside container on http://localhost:''${WEB_DEV_PORT:-5174} ..."
-                  run_compose -f docker-compose.yml exec walk-dev \
-                    sh -c 'pnpm install --frozen-lockfile && pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/web exec next dev -H 0.0.0.0 -p 5174'
-                else
-                  echo "Starting @nepal-invites/walk Next.js dev server inside container on http://localhost:''${DEV_PORT:-5173} ..."
-                  run_compose -f docker-compose.yml exec walk-dev \
-                    sh -c 'pnpm install --frozen-lockfile && pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/walk exec next dev -H 0.0.0.0 -p 5173'
-                fi
+                TARGET_APP="''${1:-portal}"
+                case "$TARGET_APP" in
+                  invites|web)
+                    PKG="@nepal-in-motion/invites"; PORT="5174" ;;
+                  walks|walk)
+                    PKG="@nepal-in-motion/walks"; PORT="5173" ;;
+                  makes)
+                    PKG="@nepal-in-motion/makes"; PORT="5176" ;;
+                  competes)
+                    PKG="@nepal-in-motion/competes"; PORT="5177" ;;
+                  invests)
+                    PKG="@nepal-in-motion/invests"; PORT="5178" ;;
+                  innovates)
+                    PKG="@nepal-in-motion/innovates"; PORT="5179" ;;
+                  accounts)
+                    PKG="@nepal-in-motion/accounts"; PORT="5175" ;;
+                  *)
+                    PKG="@nepal-in-motion/portal"; PORT="5170" ;;
+                esac
+                echo "Starting $PKG Next.js dev server inside container on http://localhost:$PORT ..."
+                run_compose -f docker-compose.yml exec nim-dev \
+                  sh -c "pnpm install --frozen-lockfile && pnpm --filter @nepal-in-motion/shared build && pnpm --filter @nepal-in-motion/auth build && pnpm --filter $PKG exec next dev -H 0.0.0.0 -p $PORT"
               '';
             };
 
@@ -194,7 +207,7 @@
                 ${loadEnvSnippet}
                 ${composeHelperSnippet}
                 ensure_dev_container
-                run_compose -f docker-compose.yml exec walk-dev bash
+                run_compose -f docker-compose.yml exec nim-dev bash
               '';
             };
 
@@ -209,7 +222,7 @@
                   exit 1
                 fi
                 ensure_dev_container
-                run_compose -f docker-compose.yml exec walk-dev "$@"
+                run_compose -f docker-compose.yml exec nim-dev "$@"
               '';
             };
 
@@ -228,7 +241,7 @@
               runtimeInputs = [ pkgs.docker-client pkgs.git ];
               text = ''
                 ${loadEnvSnippet}
-                IMAGE_NAME="''${IMAGE_NAME:-nepal-invites-walk}"
+                IMAGE_NAME="''${IMAGE_NAME:-nepal-in-motion-walks}"
                 IMAGE_TAG="''${IMAGE_TAG:-dev}"
                 DOCKER_PLATFORM="''${DOCKER_PLATFORM:-}"
 
@@ -272,8 +285,8 @@
                 : "''${DEV_SERVER_HOST:?Set DEV_SERVER_HOST in .env or environment before deploying}"
                 DEV_SERVER_USER="''${DEV_SERVER_USER:-deploy}"
                 DEV_SERVER_PORT="''${DEV_SERVER_PORT:-22}"
-                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-invites}"
-                IMAGE_NAME="''${IMAGE_NAME:-nepal-invites-walk}"
+                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-in-motion}"
+                IMAGE_NAME="''${IMAGE_NAME:-nepal-in-motion-walks}"
                 IMAGE_TAG="''${IMAGE_TAG:-dev}"
                 DOCKER_PLATFORM="''${DOCKER_PLATFORM:-linux/amd64}"
                 HOST_PORT="''${HOST_PORT:-4173}"
@@ -352,7 +365,7 @@ REMOTE_EOF
                 : "''${DEV_SERVER_HOST:?Set DEV_SERVER_HOST in .env or environment}"
                 DEV_SERVER_USER="''${DEV_SERVER_USER:-deploy}"
                 DEV_SERVER_PORT="''${DEV_SERVER_PORT:-22}"
-                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-invites}"
+                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-in-motion}"
                 HOST_PORT="''${HOST_PORT:-4173}"
 
                 SSH_TARGET="$DEV_SERVER_USER@$DEV_SERVER_HOST"
@@ -374,7 +387,7 @@ REMOTE_EOF
                 : "''${DEV_SERVER_HOST:?Set DEV_SERVER_HOST in .env or environment}"
                 DEV_SERVER_USER="''${DEV_SERVER_USER:-deploy}"
                 DEV_SERVER_PORT="''${DEV_SERVER_PORT:-22}"
-                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-invites}"
+                DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-in-motion}"
 
                 SSH_TARGET="$DEV_SERVER_USER@$DEV_SERVER_HOST"
                 exec ssh -p "$DEV_SERVER_PORT" "$SSH_TARGET" sh -s -- "$DEV_SERVER_DIR" <<'REMOTE_EOF'
@@ -406,7 +419,7 @@ REMOTE_EOF
         in
         {
           default = pkgs.mkShell {
-            name = "nepal-invites-dev";
+            name = "nepal-in-motion-dev";
             packages = [
               pkgs.nodejs_24
               pkgs.pnpm
@@ -420,7 +433,7 @@ REMOTE_EOF
             ] ++ scriptPackages;
 
             shellHook = ''
-              echo "Nepal Invites devShell ready (Node $(node --version), pnpm $(pnpm --version))."
+              echo "Nepal in Motion devShell ready (Node $(node --version), pnpm $(pnpm --version))."
               echo "Run 'ni-help' to list all Nix-managed dev, Docker, and deploy commands."
             '';
           };

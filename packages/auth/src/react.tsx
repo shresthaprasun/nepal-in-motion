@@ -99,7 +99,7 @@ export interface AccountBadgeProps {
 export function AccountBadge({ compact = false, returnPath }: AccountBadgeProps) {
   const { user, loading, signOut } = useAuthSession();
   const cfg = readAuthConfig();
-  const [returnUrl, setReturnUrl] = useState("https://www.nepalinvites.com");
+  const [returnUrl, setReturnUrl] = useState("https://nepalinmotion.com");
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
