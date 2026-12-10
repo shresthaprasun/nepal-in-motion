@@ -15,7 +15,7 @@ import {
   readStorageJson,
   removeStorageKey,
   writeStorageJson
-} from "./storage.js";
+} from "./storage";
 
 const EDITOR_STORAGE_PREFIX = "nepal_walk_editor_v1:";
 const CUSTOM_SITES_INDEX_KEY = "nepal_walk_custom_sites_index_v1";
@@ -96,24 +96,6 @@ export function applyEditorDraft(
     stops: draft.stops,
     routes: draft.routes
   };
-}
-
-export function exportBundleJson(bundle: SiteBundle): string {
-  return JSON.stringify(
-    {
-      siteId: bundle.config.siteId,
-      exportedAt: new Date().toISOString(),
-      siteConfig: bundle.config,
-      restrictedZones: bundle.config.restrictedZones,
-      shapes: bundle.config.shapes ?? [],
-      mapIcons: bundle.config.mapIcons ?? [],
-      elevationPoints: bundle.config.elevationPoints ?? [],
-      stops: bundle.stops,
-      routes: bundle.routes
-    },
-    null,
-    2
-  );
 }
 
 export function listCustomSiteEntries(): SiteRegistryEntry[] {
@@ -206,7 +188,7 @@ export function createNewSiteBundle(input: {
     defaultCenter: [centerLat, centerLng],
     defaultZoom: 2,
     minZoom: 0,
-    maxZoom: 5,
+    maxZoom: 9,
     maxNativeZoom: 3,
     mapSize: 256,
     geoBounds: {

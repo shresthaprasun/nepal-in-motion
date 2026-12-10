@@ -42,7 +42,6 @@ export interface EditorPanelProps {
   restrictedZones: RestrictedZone[];
   shapes: MapShape[];
   draftShapePoints: [number, number][];
-  draftZonePoints: [number, number][];
   relocatingStopId: string | null;
   onUpdateStop: (stopId: string, patch: Partial<Stop>) => void;
   onDeleteStop: (stopId: string) => void;
@@ -57,10 +56,6 @@ export interface EditorPanelProps {
   onReverseRoute: () => void;
   onSyncRouteFromStops: () => void;
   onClearRoute: () => void;
-  onUndoZonePoint: () => void;
-  onQuickBoxZone: () => void;
-  onFinishZone: () => void;
-  onClearZoneDraft: () => void;
   onSelectZone: (zone: RestrictedZone | null) => void;
   onUpdateZone: (zoneId: string, patch: Partial<RestrictedZone>) => void;
   onDeleteZone: (zoneId: string) => void;
@@ -199,14 +194,8 @@ export function EditorPanel(props: EditorPanelProps) {
 
       {showRestrictedEditor ? (
         <RestrictedZoneForm
-          tool={tool}
           selectedZone={props.selectedZone}
           restrictedZones={props.restrictedZones}
-          draftZonePoints={props.draftZonePoints}
-          onUndoZonePoint={props.onUndoZonePoint}
-          onQuickBoxZone={props.onQuickBoxZone}
-          onFinishZone={props.onFinishZone}
-          onClearZoneDraft={props.onClearZoneDraft}
           onSelectZone={props.onSelectZone}
           onUpdateZone={props.onUpdateZone}
           onDeleteZone={props.onDeleteZone}

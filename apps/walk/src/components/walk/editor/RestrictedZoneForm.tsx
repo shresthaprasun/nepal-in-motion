@@ -1,16 +1,10 @@
 import type { RestrictedZone } from "@nepal-invites/shared";
 import { TrashIcon } from "../../icons";
-import { fieldLabelStyle, inputStyle, type EditorTool } from "./styles";
+import { fieldLabelStyle, inputStyle } from "./styles";
 
 export interface RestrictedZoneFormProps {
-  tool: EditorTool;
   selectedZone: RestrictedZone | null;
   restrictedZones: RestrictedZone[];
-  draftZonePoints: [number, number][];
-  onUndoZonePoint: () => void;
-  onQuickBoxZone: () => void;
-  onFinishZone: () => void;
-  onClearZoneDraft: () => void;
   onSelectZone: (zone: RestrictedZone | null) => void;
   onUpdateZone: (zoneId: string, patch: Partial<RestrictedZone>) => void;
   onDeleteZone: (zoneId: string) => void;
@@ -19,82 +13,12 @@ export interface RestrictedZoneFormProps {
 export function RestrictedZoneForm({
   selectedZone,
   restrictedZones,
-  draftZonePoints,
-  onUndoZonePoint,
-  onQuickBoxZone,
-  onFinishZone,
-  onClearZoneDraft,
   onSelectZone,
   onUpdateZone,
   onDeleteZone
 }: RestrictedZoneFormProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-      {draftZonePoints.length > 0 ? (
-        <div
-          style={{
-            padding: "10px",
-            borderRadius: "var(--radius-sm)",
-            backgroundColor: "var(--color-crimson-soft)",
-            border: "1px solid rgba(158, 42, 43, 0.25)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "8px"
-          }}
-        >
-          <span
-            style={{
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              color: "var(--color-crimson-dark)"
-            }}
-          >
-            New Restrictive Zone ({draftZonePoints.length} point
-            {draftZonePoints.length === 1 ? "" : "s"} placed)
-          </span>
-          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-            <button
-              type="button"
-              className="btn btn-primary"
-              data-testid="editor-zone-quick-box"
-              disabled={draftZonePoints.length < 1}
-              onClick={onQuickBoxZone}
-              style={{ fontSize: "0.78rem", padding: "7px 10px" }}
-            >
-              Quick Box at Point
-            </button>
-            <button
-              type="button"
-              className="btn btn-teal"
-              data-testid="editor-zone-finish"
-              disabled={draftZonePoints.length < 3}
-              onClick={onFinishZone}
-              style={{ fontSize: "0.78rem", padding: "7px 10px" }}
-            >
-              Finish Polygon ({draftZonePoints.length})
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={draftZonePoints.length === 0}
-              onClick={onUndoZonePoint}
-              style={{ fontSize: "0.78rem", padding: "7px 10px" }}
-            >
-              Undo
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={draftZonePoints.length === 0}
-              onClick={onClearZoneDraft}
-              style={{ fontSize: "0.78rem", padding: "7px 10px" }}
-            >
-              Clear
-            </button>
-          </div>
-        </div>
-      ) : null}
-
       {selectedZone ? (
         <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           <label style={fieldLabelStyle}>

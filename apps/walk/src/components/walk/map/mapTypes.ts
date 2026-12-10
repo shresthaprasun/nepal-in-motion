@@ -72,7 +72,6 @@ export interface HeritageMapProps {
   selectedIconId?: string | null;
   radialTarget?: RadialTarget | null;
   draftShapePoints?: [number, number][];
-  draftZonePoints?: [number, number][];
   onChangeMode?: (mode: WalkMode) => void;
   onToggleAmenityCategory?: (category: AmenityCategory) => void;
   onSelectStop: (stop: Stop) => void;

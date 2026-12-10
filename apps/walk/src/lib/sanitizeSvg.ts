@@ -11,7 +11,11 @@ const DISALLOWED_SVG_TAGS = new Set([
 ]);
 
 function isUnsafeUri(value: string): boolean {
-  const normalized = value.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  // Strip ASCII control characters and whitespace before scheme inspection
+  const normalized = Array.from(value)
+    .filter((ch) => ch.charCodeAt(0) > 0x20)
+    .join("")
+    .toLowerCase();
   return (
     normalized.startsWith("javascript:") ||
     normalized.startsWith("vbscript:") ||

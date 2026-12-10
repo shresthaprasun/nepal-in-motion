@@ -6,7 +6,7 @@ import {
   startCheckout,
   verifyManualToken
 } from "../../lib/entitlementClient";
-import { useNavigate } from "../../lib/router";
+import { useRouter } from "next/navigation";
 import { CheckCircleIcon, CloseIcon, LockIcon } from "../icons";
 
 export interface PaywallModalProps {
@@ -24,7 +24,7 @@ export function PaywallModal({
   onUnlocked,
   onClose
 }: PaywallModalProps) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -69,7 +69,7 @@ export function PaywallModal({
       }
 
       onClose();
-      navigate(res.checkoutUrl);
+      router.push(res.checkoutUrl);
     } catch (err) {
       setCheckoutError(
         err instanceof Error

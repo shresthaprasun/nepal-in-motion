@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1.7
-
 FROM node:24-bookworm-slim AS base
 
 ENV PNPM_HOME="/pnpm"
@@ -34,7 +32,7 @@ COPY . .
 
 RUN pnpm --filter @nepal-invites/shared build
 
-EXPOSE 5173
+EXPOSE 5173 5174
 
 CMD ["sleep", "infinity"]
 
@@ -62,13 +60,13 @@ COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/walk/package.json ./apps/walk/package.json
 COPY --from=builder /app/apps/walk/node_modules ./apps/walk/node_modules
-COPY --from=builder /app/apps/walk/vite.config.ts ./apps/walk/vite.config.ts
-COPY --from=builder /app/apps/walk/server ./apps/walk/server
-COPY --from=builder /app/apps/walk/dist ./apps/walk/dist
+COPY --from=builder /app/apps/walk/next.config.ts ./apps/walk/next.config.ts
+COPY --from=builder /app/apps/walk/public ./apps/walk/public
+COPY --from=builder /app/apps/walk/.next ./apps/walk/.next
 
 EXPOSE 4173
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:4173/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
-CMD ["pnpm", "--filter", "@nepal-invites/walk", "exec", "vite", "preview", "--host", "0.0.0.0", "--port", "4173", "--strictPort"]
+CMD ["pnpm", "--filter", "@nepal-invites/walk", "exec", "next", "start", "-H", "0.0.0.0", "-p", "4173"]

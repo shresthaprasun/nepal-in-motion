@@ -1,7 +1,10 @@
 import { useEffect } from "react";
-import type { SiteConfig } from "@nepal-invites/shared";
+import {
+  NEPAL_EMERGENCY_NUMBERS,
+  type SiteConfig
+} from "@nepal-invites/shared";
 import { TRAVEL_GUIDES } from "../../content/guides";
-import { Link } from "../../lib/router";
+import Link from "next/link";
 import { BookOpenIcon, CloseIcon, FlameIcon, WarningIcon } from "../icons";
 
 export interface EtiquetteModalProps {
@@ -165,7 +168,7 @@ export function EtiquetteModal({
                 (guide) => (
                   <Link
                     key={guide.slug}
-                    to={`/guides/${guide.slug}`}
+                    href={`/guides/${guide.slug}`}
                     onClick={onClose}
                     style={{
                       display: "flex",
@@ -210,6 +213,54 @@ export function EtiquetteModal({
             </div>
           </section>
         ) : null}
+
+        {/* Offline Nepal Invites Emergency Info Card (shared platform safety) */}
+        <section
+          style={{
+            marginBottom: "16px",
+            padding: "12px",
+            borderRadius: "var(--radius-sm)",
+            backgroundColor: "var(--color-crimson-soft)",
+            border: "1px solid rgba(158, 42, 43, 0.3)"
+          }}
+          data-testid="walk-offline-emergency-card"
+        >
+          <h3
+            style={{
+              fontSize: "0.9rem",
+              marginBottom: "6px",
+              color: "var(--color-crimson-dark)"
+            }}
+          >
+            Nepal Invites · Offline Emergency Contacts
+          </h3>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+            {NEPAL_EMERGENCY_NUMBERS.map((em) => (
+              <a
+                key={em.id}
+                href={`tel:${em.number}`}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  padding: "4px 9px",
+                  borderRadius: "9999px",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid rgba(158, 42, 43, 0.25)",
+                  color: "var(--color-ink)",
+                  fontSize: "0.76rem",
+                  fontWeight: 700,
+                  textDecoration: "none"
+                }}
+              >
+                <span>{em.label.en}:</span>
+                <strong style={{ color: "var(--color-crimson-dark)" }}>
+                  {em.number}
+                </strong>
+              </a>
+            ))}
+          </div>
+        </section>
 
         {/* Relevant Companion Apps & Services */}
         {config.relevantApps && config.relevantApps.length > 0 ? (

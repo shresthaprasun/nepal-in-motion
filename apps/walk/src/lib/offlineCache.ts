@@ -1,6 +1,6 @@
-import { loadCustomSiteBundle } from "./editorStorage.js";
-import type { SiteBundle } from "./siteLoader.js";
-import { readStorageJson, writeStorageJson } from "./storage.js";
+import { loadCustomSiteBundle } from "./editorStorage";
+import type { SiteBundle } from "./siteLoader";
+import { readStorageJson, writeStorageJson } from "./storage";
 
 function isCacheableHttpUrl(url: string): boolean {
   const trimmed = url.trim();

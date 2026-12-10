@@ -10,7 +10,7 @@
   "defaultCenter": [27.71065, 85.35035],
   "defaultZoom": 3,
   "minZoom": 0,
-  "maxZoom": 5,
+  "maxZoom": 9,
   "maxNativeZoom": 3,
   "mapSize": 256,
   "geoBounds": {

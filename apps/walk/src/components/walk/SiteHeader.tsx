@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { OfflineSiteMetadata } from "../../lib/offlineCache";
-import { Link } from "../../lib/router";
+import Link from "next/link";
 import type { SiteBundle } from "../../lib/siteLoader";
 import { EditIcon, InfoIcon, MoreVerticalIcon } from "../icons";
 import { OfflineButton } from "./OfflineButton";
@@ -61,7 +61,7 @@ export function SiteHeader({
           }}
         >
           <Link
-            to="/"
+            href="/"
             className="btn btn-ghost"
             style={{
               width: "36px",

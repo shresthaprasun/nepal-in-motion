@@ -58,6 +58,13 @@
                 docker-compose "$@"
               fi
             }
+
+            ensure_dev_container() {
+              if ! run_compose -f docker-compose.yml ps --status running --services 2>/dev/null | grep -qx "walk-dev"; then
+                echo "Dev container 'walk-dev' is not running — starting it now..."
+                run_compose -f docker-compose.yml up -d --build
+              fi
+            }
           '';
 
           mkScript = { name, runtimeInputs ? [ ], text }:
@@ -166,9 +173,17 @@
               text = ''
                 ${loadEnvSnippet}
                 ${composeHelperSnippet}
-                echo "Starting Vite dev server inside container on http://localhost:''${DEV_PORT:-5173} ..."
-                run_compose -f docker-compose.yml exec walk-dev \
-                  sh -c 'pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/walk dev -- --host 0.0.0.0 --port 5173 --strictPort'
+                ensure_dev_container
+                TARGET_APP="''${1:-walk}"
+                if [[ "$TARGET_APP" == "web" ]]; then
+                  echo "Starting @nepal-invites/web Next.js dev server inside container on http://localhost:''${WEB_DEV_PORT:-5174} ..."
+                  run_compose -f docker-compose.yml exec walk-dev \
+                    sh -c 'pnpm install --frozen-lockfile && pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/web exec next dev -H 0.0.0.0 -p 5174'
+                else
+                  echo "Starting @nepal-invites/walk Next.js dev server inside container on http://localhost:''${DEV_PORT:-5173} ..."
+                  run_compose -f docker-compose.yml exec walk-dev \
+                    sh -c 'pnpm install --frozen-lockfile && pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/walk exec next dev -H 0.0.0.0 -p 5173'
+                fi
               '';
             };
 
@@ -178,6 +193,7 @@
               text = ''
                 ${loadEnvSnippet}
                 ${composeHelperSnippet}
+                ensure_dev_container
                 run_compose -f docker-compose.yml exec walk-dev bash
               '';
             };
@@ -192,6 +208,7 @@
                   echo "Usage: pnpm dev:local:exec <command> [args...]" >&2
                   exit 1
                 fi
+                ensure_dev_container
                 run_compose -f docker-compose.yml exec walk-dev "$@"
               '';
             };

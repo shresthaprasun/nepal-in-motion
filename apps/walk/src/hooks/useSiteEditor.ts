@@ -1,7 +1,5 @@
 import {
   useCallback,
-  useEffect,
-  useRef,
   useState,
   type Dispatch,
   type MutableRefObject,
@@ -10,8 +8,6 @@ import {
 import {
   resolveRouteNodes,
   type MapIconStamp,
-  type MapShape,
-  type RestrictedZone,
   type RouteDefinition,
   type RouteNode,
   type Stop,
@@ -20,15 +16,12 @@ import {
 } from "@nepal-invites/shared";
 import type { EditorTool } from "../components/walk/EditorPanel";
 import type { RadialTarget } from "../components/walk/HeritageMap";
-import { computeCoordsCentroid } from "../components/walk/map/mapMath";
 import { STAMP_ICON_OPTIONS } from "../components/walk/mapIconRegistry";
 import type { StoredEditorCapability } from "../lib/editorAuth";
-import {
-  clearEditorDraft,
-  exportBundleJson,
-  saveEditorDraft
-} from "../lib/editorStorage";
+import { saveEditorDraft } from "../lib/editorStorage";
 import type { SiteBundle } from "../lib/siteLoader";
+import { useEditorHistory } from "./useEditorHistory";
+import { useGeometryEditor } from "./useGeometryEditor";
 
 export type EditorFormMode =
   | "stop"
@@ -72,7 +65,6 @@ export function useSiteEditor({
 }: UseSiteEditorOptions) {
   const [editorCapability, setEditorCapability] =
     useState<StoredEditorCapability | null>(null);
-  const [studioModalOpen, setStudioModalOpen] = useState(false);
   const [editorMode, setEditorMode] = useState(false);
   const [editorTool, setEditorTool] = useState<EditorTool>("select");
   const [activeStampIcon, setActiveStampIcon] = useState<StopIconType>("tree");
@@ -87,110 +79,42 @@ export function useSiteEditor({
     []
   );
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
-  const [draftZonePoints, setDraftZonePoints] = useState<[number, number][]>(
-    []
-  );
   const [relocatingStopId, setRelocatingStopId] = useState<string | null>(null);
-  const [hasEditorDraft, setHasEditorDraft] = useState(false);
-  const [draftPersistSeq, setDraftPersistSeq] = useState(0);
-  const [undoStack, setUndoStack] = useState<SiteBundle[]>([]);
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
-  const bundleRef = useRef<SiteBundle | null>(bundle);
-  useEffect(() => {
-    bundleRef.current = bundle;
-  }, [bundle]);
+  const resetSelectionState = useCallback(() => {
+    setDraftShapePoints([]);
+    setSelectedZoneId(null);
+    setSelectedShapeId(null);
+    setSelectedIconId(null);
+    setRadialTarget(null);
+    setEditorFormMode(null);
+    setRelocatingStopId(null);
+  }, []);
 
-  useEffect(() => {
-    if (!saveNotice) return;
-    const timer = window.setTimeout(() => setSaveNotice(null), 3200);
-    return () => window.clearTimeout(timer);
-  }, [saveNotice]);
-
-  // Persist editor drafts outside React state updaters
-  useEffect(() => {
-    if (draftPersistSeq === 0 || !bundle) return;
-    saveEditorDraft(bundle);
-    setHasEditorDraft(true);
-  }, [bundle, draftPersistSeq]);
-
-  const mutateBundle = useCallback(
-    (updater: (prev: SiteBundle) => SiteBundle) => {
-      const snapshot = bundleRef.current;
-      if (snapshot) {
-        setUndoStack((stack) => [...stack.slice(-49), snapshot]);
-      }
-      setBundle((prev) => (prev ? updater(prev) : prev));
-      setDraftPersistSeq((seq) => seq + 1);
-    },
-    [setBundle]
-  );
+  const {
+    hasEditorDraft,
+    setHasEditorDraft,
+    undoCount,
+    isSaving,
+    saveNotice,
+    mutateBundle,
+    popUndoSnapshot,
+    handleSaveToServer,
+    handleResetEditorDefaults
+  } = useEditorHistory({
+    bundle,
+    setBundle,
+    baseBundleRef,
+    onResetSelection: resetSelectionState
+  });
 
   const handleUndo = useCallback(() => {
     if (draftShapePoints.length > 0) {
       setDraftShapePoints((prev) => prev.slice(0, -1));
       return;
     }
-    if (draftZonePoints.length > 0) {
-      setDraftZonePoints((prev) => prev.slice(0, -1));
-      return;
-    }
-    if (undoStack.length === 0) return;
-
-    const previous = undoStack[undoStack.length - 1];
-    const nextStack = undoStack.slice(0, -1);
-    setUndoStack(nextStack);
-    setBundle(previous);
-    setRadialTarget(null);
-    setEditorFormMode(null);
-    setRelocatingStopId(null);
-
-    if (nextStack.length === 0 && previous === baseBundleRef.current) {
-      clearEditorDraft(previous.config.siteId);
-      setHasEditorDraft(false);
-    } else {
-      saveEditorDraft(previous);
-      setHasEditorDraft(true);
-    }
-  }, [
-    baseBundleRef,
-    draftShapePoints.length,
-    draftZonePoints.length,
-    setBundle,
-    undoStack
-  ]);
-
-  const handleSaveToServer = useCallback(async () => {
-    const current = bundleRef.current;
-    if (!current || isSaving) return;
-    setIsSaving(true);
-    try {
-      const response = await fetch("/api/site-save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          siteId: current.config.siteId,
-          config: current.config,
-          stops: current.stops,
-          routes: current.routes,
-          amenities: current.amenities
-        })
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      baseBundleRef.current = current;
-      clearEditorDraft(current.config.siteId);
-      setUndoStack([]);
-      setHasEditorDraft(false);
-      setSaveNotice("Saved to server");
-    } catch {
-      setSaveNotice("Failed to save to server");
-    } finally {
-      setIsSaving(false);
-    }
-  }, [baseBundleRef, isSaving]);
+    popUndoSnapshot();
+  }, [draftShapePoints.length, popUndoSnapshot]);
 
   const handleToggleEditorMode = useCallback(() => {
     setEditorMode((prev) => {
@@ -204,7 +128,6 @@ export function useSiteEditor({
         setEditorFormMode(null);
         setRadialTarget(null);
         setRelocatingStopId(null);
-        setDraftZonePoints([]);
         setDraftShapePoints([]);
         setSelectedZoneId(null);
         setSelectedShapeId(null);
@@ -226,7 +149,6 @@ export function useSiteEditor({
       setRelocatingStopId(null);
       setRadialTarget(null);
       setEditorFormMode(null);
-      setDraftZonePoints([]);
       setSelectedZoneId(null);
       if (nextTool !== "draw_polyline" && nextTool !== "draw_polygon") {
         setDraftShapePoints([]);
@@ -268,32 +190,38 @@ export function useSiteEditor({
 
   const handleUpdateStop = useCallback(
     (stopId: string, patch: Partial<Stop>) => {
-      mutateBundle((prev) => {
-        const nextStops = prev.stops.map((s) =>
-          s.id === stopId ? { ...s, ...patch } : s
-        );
-        if (!patch.coords) {
-          return { ...prev, stops: nextStops };
-        }
-        const sightNodes = resolveRouteNodes(prev.routes.sightseeing, prev.stops);
-        const worshipNodes = resolveRouteNodes(prev.routes.worship, prev.stops);
-        return {
-          ...prev,
-          stops: nextStops,
-          routes: {
-            sightseeing: syncRouteWithNodes(
-              prev.routes.sightseeing,
-              sightNodes,
-              nextStops
-            ),
-            worship: syncRouteWithNodes(
-              prev.routes.worship,
-              worshipNodes,
-              nextStops
-            )
+      mutateBundle(
+        (prev) => {
+          const nextStops = prev.stops.map((s) =>
+            s.id === stopId ? { ...s, ...patch } : s
+          );
+          if (!patch.coords) {
+            return { ...prev, stops: nextStops };
           }
-        };
-      });
+          const sightNodes = resolveRouteNodes(
+            prev.routes.sightseeing,
+            prev.stops
+          );
+          const worshipNodes = resolveRouteNodes(prev.routes.worship, prev.stops);
+          return {
+            ...prev,
+            stops: nextStops,
+            routes: {
+              sightseeing: syncRouteWithNodes(
+                prev.routes.sightseeing,
+                sightNodes,
+                nextStops
+              ),
+              worship: syncRouteWithNodes(
+                prev.routes.worship,
+                worshipNodes,
+                nextStops
+              )
+            }
+          };
+        },
+        patch.coords ? { coalesceKey: `stop-move-${stopId}` } : undefined
+      );
     },
     [mutateBundle]
   );
@@ -396,205 +324,54 @@ export function useSiteEditor({
     setRadialTarget(null);
   }, []);
 
-  const createShapeFromDraft = useCallback(
-    (geometry: "linestrip" | "polygon", polygonKind: "zone" | "border" = "zone") => {
-      const minPts = geometry === "polygon" ? 3 : 2;
-      if (draftShapePoints.length < minPts) return;
-      const newId = `shape-${Date.now()}`;
-      const isBorder = geometry === "polygon" && polygonKind === "border";
-      const newShape: MapShape = {
-        id: newId,
-        geometry,
-        polygonKind: geometry === "polygon" ? polygonKind : undefined,
-        role: geometry === "polygon" ? (isBorder ? "border" : "zone") : "other",
-        label:
-          geometry === "polygon"
-            ? isBorder
-              ? "New Border"
-              : "New Area"
-            : "New Polyline",
-        description: "",
-        color:
-          geometry === "polygon"
-            ? isBorder
-              ? "#9E2A2B"
-              : "#7B2CBF"
-            : "#1F6E78",
-        strokeWidth: 3,
-        dashed: false,
-        points: draftShapePoints
-      };
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: [...(prev.config.shapes ?? []), newShape]
-        }
-      }));
-      setDraftShapePoints([]);
-      setSelectedShapeId(newId);
-      setSelectedZoneId(null);
-      setEditorTool("select");
-      setRadialTarget({
-        kind: "shape",
-        id: newId,
-        coords: computeCoordsCentroid(draftShapePoints, [0, 0])
-      });
-    },
-    [draftShapePoints, mutateBundle]
-  );
-
-  const handleInsertShapeVertex = useCallback(
-    (shapeId: string, afterIndex: number, coords: [number, number]) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: (prev.config.shapes ?? []).map((sh) =>
-            sh.id === shapeId
-              ? {
-                  ...sh,
-                  points: [
-                    ...sh.points.slice(0, afterIndex + 1),
-                    coords,
-                    ...sh.points.slice(afterIndex + 1)
-                  ]
-                }
-              : sh
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleToggleShapePolygonKind = useCallback(
-    (shapeId: string) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: (prev.config.shapes ?? []).map((sh) =>
-            sh.id === shapeId
-              ? {
-                  ...sh,
-                  polygonKind: sh.polygonKind === "border" ? "zone" : "border",
-                  role: sh.polygonKind === "border" ? "zone" : "border"
-                }
-              : sh
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleUpdateIconStamp = useCallback(
-    (iconId: string, patch: Partial<MapIconStamp>) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          mapIcons: (prev.config.mapIcons ?? []).map((ic) =>
-            ic.id === iconId ? { ...ic, ...patch } : ic
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleRotateIconStamp = useCallback(
-    (iconId: string, deltaDeg: number) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          mapIcons: (prev.config.mapIcons ?? []).map((ic) =>
-            ic.id === iconId
-              ? { ...ic, rotationDeg: (ic.rotationDeg + deltaDeg + 360) % 360 }
-              : ic
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleDeleteIconStamp = useCallback(
-    (iconId: string) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          mapIcons: (prev.config.mapIcons ?? []).filter((ic) => ic.id !== iconId)
-        }
-      }));
-      if (selectedIconId === iconId) setSelectedIconId(null);
-    },
-    [mutateBundle, selectedIconId]
-  );
-
-  const handleUpdateShape = useCallback(
-    (shapeId: string, patch: Partial<MapShape>) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: (prev.config.shapes ?? []).map((sh) =>
-            sh.id === shapeId ? { ...sh, ...patch } : sh
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleMoveShapeVertex = useCallback(
-    (shapeId: string, vertexIndex: number, coords: [number, number]) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: (prev.config.shapes ?? []).map((sh) =>
-            sh.id === shapeId
-              ? {
-                  ...sh,
-                  points: sh.points.map((pt, idx) =>
-                    idx === vertexIndex ? coords : pt
-                  )
-                }
-              : sh
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleDeleteShape = useCallback(
-    (shapeId: string) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          shapes: (prev.config.shapes ?? []).filter((sh) => sh.id !== shapeId)
-        }
-      }));
-      if (selectedShapeId === shapeId) {
-        setSelectedShapeId(null);
-      }
-    },
-    [mutateBundle, selectedShapeId]
-  );
+  const {
+    createShapeFromDraft,
+    handleInsertShapeVertex,
+    handleToggleShapePolygonKind,
+    handleUpdateIconStamp,
+    handleRotateIconStamp,
+    handleDeleteIconStamp,
+    handleUpdateShape,
+    handleMoveShapeVertex,
+    handleDeleteShape,
+    handleUpdateZone,
+    handleDeleteZone,
+    handleDeleteElevationPoint
+  } = useGeometryEditor({
+    draftShapePoints,
+    setDraftShapePoints,
+    selectedShapeId,
+    setSelectedShapeId,
+    selectedIconId,
+    setSelectedIconId,
+    selectedZoneId,
+    setSelectedZoneId,
+    setEditorTool,
+    setRadialTarget,
+    mutateBundle
+  });
 
   const handleMoveRouteNode = useCallback(
     (index: number, coords: [number, number]) => {
-      mutateActiveRouteNodes((nodes) =>
-        nodes.map((n, i) => (i === index ? { ...n, coords } : n))
+      mutateBundle(
+        (prev) => {
+          const currentRoute = prev.routes[mode];
+          const existing = resolveRouteNodes(currentRoute, prev.stops);
+          const nextNodes = existing.map((n, i) =>
+            i === index ? { ...n, coords } : n
+          );
+          return {
+            ...prev,
+            routes: {
+              ...prev.routes,
+              [mode]: syncRouteWithNodes(currentRoute, nextNodes, prev.stops)
+            }
+          };
+        },
+        { coalesceKey: `route-node-${mode}-${index}` }
       );
     },
-    [mutateActiveRouteNodes]
+    [mode, mutateBundle]
   );
 
   const handleInsertRouteNode = useCallback(
@@ -685,100 +462,6 @@ export function useSiteEditor({
     mutateActiveRouteNodes(() => []);
     setSelectedRouteNodeIndex(null);
   }, [mutateActiveRouteNodes]);
-
-  const createZoneFromPolygon = useCallback(
-    (polygon: [number, number][]) => {
-      const newId = `zone-${Date.now()}`;
-      const newZone: RestrictedZone = {
-        id: newId,
-        label: "New Restricted Spot",
-        badgeText: "Restricted Area",
-        description: "Please observe local access and photography restrictions.",
-        polygon
-      };
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          restrictedZones: [...prev.config.restrictedZones, newZone]
-        }
-      }));
-      setDraftZonePoints([]);
-      setSelectedZoneId(newId);
-      setRadialTarget({
-        kind: "restricted_zone",
-        id: newId,
-        coords: polygon[0] ?? [0, 0]
-      });
-    },
-    [mutateBundle]
-  );
-
-  const handleQuickBoxZone = useCallback(() => {
-    const center = draftZonePoints[draftZonePoints.length - 1];
-    if (!center) return;
-    const dLat = 0.00028;
-    const dLng = 0.00032;
-    createZoneFromPolygon([
-      [Number((center[0] + dLat).toFixed(5)), Number((center[1] - dLng).toFixed(5))],
-      [Number((center[0] + dLat).toFixed(5)), Number((center[1] + dLng).toFixed(5))],
-      [Number((center[0] - dLat).toFixed(5)), Number((center[1] + dLng).toFixed(5))],
-      [Number((center[0] - dLat).toFixed(5)), Number((center[1] - dLng).toFixed(5))]
-    ]);
-  }, [createZoneFromPolygon, draftZonePoints]);
-
-  const handleFinishZone = useCallback(() => {
-    if (draftZonePoints.length < 3) return;
-    createZoneFromPolygon(draftZonePoints);
-  }, [createZoneFromPolygon, draftZonePoints]);
-
-  const handleUpdateZone = useCallback(
-    (zoneId: string, patch: Partial<RestrictedZone>) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          restrictedZones: prev.config.restrictedZones.map((z) =>
-            z.id === zoneId ? { ...z, ...patch } : z
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
-
-  const handleDeleteZone = useCallback(
-    (zoneId: string) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          restrictedZones: prev.config.restrictedZones.filter(
-            (z) => z.id !== zoneId
-          )
-        }
-      }));
-      if (selectedZoneId === zoneId) {
-        setSelectedZoneId(null);
-      }
-    },
-    [mutateBundle, selectedZoneId]
-  );
-
-  const handleDeleteElevationPoint = useCallback(
-    (elevId: string) => {
-      mutateBundle((prev) => ({
-        ...prev,
-        config: {
-          ...prev.config,
-          elevationPoints: (prev.config.elevationPoints ?? []).filter(
-            (ep) => ep.id !== elevId
-          )
-        }
-      }));
-    },
-    [mutateBundle]
-  );
 
   const handleEditorMapClick = useCallback(
     (coords: [number, number]) => {
@@ -904,35 +587,6 @@ export function useSiteEditor({
     ]
   );
 
-  const handleExportEditorJson = useCallback(() => {
-    if (!bundle) return;
-    const json = exportBundleJson(bundle);
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${bundle.config.siteId}-walk-edits.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [bundle]);
-
-  const handleResetEditorDefaults = useCallback(() => {
-    if (!baseBundleRef.current) return;
-    clearEditorDraft(baseBundleRef.current.config.siteId);
-    setBundle(baseBundleRef.current);
-    setUndoStack([]);
-    setHasEditorDraft(false);
-    setDraftZonePoints([]);
-    setDraftShapePoints([]);
-    setSelectedZoneId(null);
-    setSelectedShapeId(null);
-    setSelectedIconId(null);
-    setRadialTarget(null);
-    setEditorFormMode(null);
-    setRelocatingStopId(null);
-    setSaveNotice("All unsaved changes cleared");
-  }, [baseBundleRef, setBundle]);
-
   const handleSaveAndCloseForm = useCallback(() => {
     if (bundle) {
       saveEditorDraft(bundle);
@@ -949,8 +603,6 @@ export function useSiteEditor({
   return {
     editorCapability,
     setEditorCapability,
-    studioModalOpen,
-    setStudioModalOpen,
     editorMode,
     setEditorMode,
     editorTool,
@@ -971,17 +623,12 @@ export function useSiteEditor({
     setDraftShapePoints,
     selectedZoneId,
     setSelectedZoneId,
-    draftZonePoints,
-    setDraftZonePoints,
     relocatingStopId,
     setRelocatingStopId,
     hasEditorDraft,
     setHasEditorDraft,
-    undoCount: undoStack.length,
-    canUndo:
-      undoStack.length > 0 ||
-      draftShapePoints.length > 0 ||
-      draftZonePoints.length > 0,
+    undoCount,
+    canUndo: undoCount > 0 || draftShapePoints.length > 0,
     isSaving,
     saveNotice,
     handleUndo,
@@ -1012,13 +659,10 @@ export function useSiteEditor({
     handleReverseRoute,
     handleSyncRouteFromStops,
     handleClearRoute,
-    handleQuickBoxZone,
-    handleFinishZone,
     handleUpdateZone,
     handleDeleteZone,
     handleDeleteElevationPoint,
     handleEditorMapClick,
-    handleExportEditorJson,
     handleResetEditorDefaults,
     handleSaveAndCloseForm,
     handleCloseForm

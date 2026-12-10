@@ -1,0 +1,30 @@
+{
+  "name": "nepal-invites/walks — Living Heritage Audio Walks",
+  "short_name": "Nepal Walks",
+  "description": "Self-guided 2.5D illustrated maps, etiquette guidance, and offline audio walks for Nepal's living heritage sites.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#9E2A2B",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

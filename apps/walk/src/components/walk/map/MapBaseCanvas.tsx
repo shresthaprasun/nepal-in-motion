@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { SiteConfig } from "@nepal-invites/shared";
 
 export interface VisibleTile {
@@ -24,6 +25,7 @@ export interface MapBaseCanvasProps {
   } | null;
   overlayVisible: boolean;
   overlayOpacity: number;
+  vectorLabelOpacity?: number;
 }
 
 export function MapBaseCanvas({
@@ -37,7 +39,8 @@ export function MapBaseCanvas({
   vectorMap,
   overlayRect,
   overlayVisible,
-  overlayOpacity
+  overlayOpacity,
+  vectorLabelOpacity = 1
 }: MapBaseCanvasProps) {
   return (
     <>
@@ -78,21 +81,25 @@ export function MapBaseCanvas({
       {vectorMap ? (
         <svg
           data-testid="vector-heritage-map"
+          className="vector-heritage-map"
           aria-hidden="true"
           width={viewport.width}
           height={viewport.height}
           viewBox={`${((-offsetX / worldSize) * vectorMap.size).toFixed(3)} ${((-offsetY / worldSize) * vectorMap.size).toFixed(3)} ${((viewport.width / worldSize) * vectorMap.size).toFixed(3)} ${((viewport.height / worldSize) * vectorMap.size).toFixed(3)}`}
           preserveAspectRatio="none"
           shapeRendering="geometricPrecision"
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            pointerEvents: "none",
-            display: "block",
-            zIndex: 2
-          }}
+          style={
+            {
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              pointerEvents: "none",
+              display: "block",
+              zIndex: 2,
+              "--vector-label-opacity": String(vectorLabelOpacity)
+            } as CSSProperties
+          }
           dangerouslySetInnerHTML={{ __html: vectorMap.innerHtml }}
         />
       ) : null}

@@ -63,7 +63,7 @@ export async function handleApiRequest(
   }
 
   if (pathname === "/api/site-save" && method === "POST") {
-    return handleSaveSite(request);
+    return handleSaveSite(request, env);
   }
 
   if (pathname === "/api/votes" && method === "GET") {

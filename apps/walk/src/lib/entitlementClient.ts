@@ -4,8 +4,8 @@ import {
   readStorageString,
   writeStorageJson,
   writeStorageString
-} from "./storage.js";
-import { stripQueryParams } from "./urlUtils.js";
+} from "./storage";
+import { stripQueryParams } from "./urlUtils";
 
 const AFFILIATE_REF_KEY = "nepal_walk_affiliate_ref";
 const ENTITLEMENT_KEY_PREFIX = "nepal_walk_entitlement:";

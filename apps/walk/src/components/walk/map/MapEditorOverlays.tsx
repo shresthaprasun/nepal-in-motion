@@ -2,6 +2,7 @@ import type { MutableRefObject, PointerEvent as ReactPointerEvent } from "react"
 import type { MapShape, RouteNode } from "@nepal-invites/shared";
 import type { EditorTool } from "../EditorPanel";
 import { renderHeritageIcon } from "../mapIconRegistry";
+import type { ZoomLabelAttenuation } from "./mapMath";
 import type { NodeDragState, RadialTarget } from "./mapTypes";
 
 export interface ProjectedRoutePoint {
@@ -22,6 +23,7 @@ export interface ProjectedShapeEntry {
 export interface MapEditorOverlaysProps {
   editorMode: boolean;
   editorTool: EditorTool;
+  labelAttenuation: ZoomLabelAttenuation;
   routeStrokeColor: string;
   routeDirectionArrows: Array<{ u: number; v: number; angleDeg: number }>;
   routeMidpointInserts: Array<{
@@ -35,7 +37,6 @@ export interface MapEditorOverlaysProps {
   shapesProjected: ProjectedShapeEntry[];
   selectedShapeId: string | null;
   draftShapeProjected: Array<{ u: number; v: number }>;
-  draftZoneProjected: Array<{ u: number; v: number }>;
   nodeDragRef: MutableRefObject<NodeDragState | null>;
   clientToGeoCoords: (
     clientX: number,
@@ -60,6 +61,7 @@ export interface MapEditorOverlaysProps {
 export function MapEditorOverlays({
   editorMode,
   editorTool,
+  labelAttenuation,
   routeStrokeColor,
   routeDirectionArrows,
   routeMidpointInserts,
@@ -68,7 +70,6 @@ export function MapEditorOverlays({
   shapesProjected,
   selectedShapeId,
   draftShapeProjected,
-  draftZoneProjected,
   nodeDragRef,
   clientToGeoCoords,
   startLongPress,
@@ -304,9 +305,12 @@ export function MapEditorOverlays({
           })
         : null}
 
-      {/* Shape Icon / Label Badges (rendered at centroid when shape has an icon) */}
+      {/* Shape Icon / Label Badges (rendered at centroid when shape has an icon, attenuated by zoom) */}
       {shapesProjected.map(({ shape, centroidU, centroidV }) => {
         if (!shape.icon) return null;
+        const isSelected = selectedShapeId === shape.id;
+        const badgeOpacity = isSelected ? 1 : labelAttenuation.zoneBadgeOpacity;
+        if (badgeOpacity <= 0.02) return null;
         const isBorder =
           shape.geometry === "polygon" && shape.polygonKind === "border";
         return (
@@ -323,7 +327,9 @@ export function MapEditorOverlays({
               position: "absolute",
               left: `${centroidU * 100}%`,
               top: `${centroidV * 100}%`,
-              transform: "translate(-50%, -50%)",
+              transform: `translate(-50%, -50%) scale(${isSelected ? 1 : labelAttenuation.zoneBadgeScale})`,
+              opacity: badgeOpacity,
+              transition: "opacity 160ms ease, transform 160ms ease",
               zIndex: 7,
               display: "inline-flex",
               alignItems: "center",
@@ -504,29 +510,6 @@ export function MapEditorOverlays({
                 </button>
               ))
             )
-        : null}
-
-      {/* Draft Restricted Zone Corner Dots */}
-      {editorMode && draftZoneProjected.length > 0
-        ? draftZoneProjected.map((pt, idx) => (
-            <span
-              key={`draft-zone-pt-${idx}`}
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: `${pt.u * 100}%`,
-                top: `${pt.v * 100}%`,
-                transform: "translate(-50%, -50%)",
-                zIndex: 16,
-                width: "12px",
-                height: "12px",
-                borderRadius: "9999px",
-                backgroundColor: "#9E2A2B",
-                border: "2px solid #ffffff",
-                pointerEvents: "none"
-              }}
-            />
-          ))
         : null}
     </>
   );

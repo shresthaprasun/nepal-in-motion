@@ -233,6 +233,11 @@ a {
   user-select: none;
 }
 
+.vector-heritage-map text {
+  opacity: var(--vector-label-opacity, 1);
+  transition: opacity 160ms ease;
+}
+
 /* Stop Inspector Sheet */
 .stop-inspector {
   position: fixed;

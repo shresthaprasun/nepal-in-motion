@@ -4,8 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type PointerEvent as ReactPointerEvent,
-  type WheelEvent as ReactWheelEvent
+  type PointerEvent as ReactPointerEvent
 } from "react";
 import {
   resolveRouteNodes,
@@ -22,11 +21,14 @@ import {
   renderAmenityCategoryIcon,
   type ActiveMapDrawer
 } from "./map/MapControlsAndDrawers";
-import { clamp, clampCamera, coordsToUV } from "./map/mapMath";
+import {
+  computeZoomLabelAttenuation,
+  coordsToUV
+} from "./map/mapMath";
+import { useMapCamera } from "./map/useMapCamera";
 import { MapEditorOverlays } from "./map/MapEditorOverlays";
 import { MapRadialMenu } from "./map/MapRadialMenu";
 import type {
-  CameraState,
   HeritageMapProps,
   NodeDragState,
   RadialTarget
@@ -63,7 +65,6 @@ export function HeritageMap({
   selectedIconId = null,
   radialTarget = null,
   draftShapePoints = [],
-  draftZonePoints = [],
   onChangeMode,
   onToggleAmenityCategory,
   onSelectStop,
@@ -93,22 +94,29 @@ export function HeritageMap({
   onActivateRadial,
   onOpenDetailsForm
 }: HeritageMapProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [viewport, setViewport] = useState<{ width: number; height: number }>({
-    width: 375,
-    height: 460
+  const {
+    containerRef,
+    viewport,
+    camera,
+    worldSize,
+    offsetX,
+    offsetY,
+    tileRenderedSize,
+    visibleTiles,
+    isDragging,
+    clientToGeoCoords,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerEnd,
+    handleWheel,
+    zoomBy,
+    resetView,
+    centerOnUserCoords
+  } = useMapCamera({
+    config,
+    focusRequest,
+    onMapClick
   });
-
-  const defaultUV = useMemo(
-    () => coordsToUV(config.defaultCenter, config),
-    [config]
-  );
-
-  const [camera, setCamera] = useState<CameraState>(() => ({
-    centerU: defaultUV.u,
-    centerV: defaultUV.v,
-    zoom: clamp(config.defaultZoom, config.minZoom, config.maxZoom)
-  }));
 
   const [overlayVisible, setOverlayVisible] = useState<boolean>(
     () => Boolean(config.officialMapOverlay?.defaultVisible)
@@ -164,110 +172,10 @@ export function HeritageMap({
     };
   }, [config.vectorMapUrl]);
 
-  useEffect(() => {
-    setCamera(
-      clampCamera(
-        {
-          centerU: defaultUV.u,
-          centerV: defaultUV.v,
-          zoom: config.defaultZoom
-        },
-        viewport.width,
-        viewport.height,
-        config
-      )
-    );
-  }, [config.siteId]); // Reset camera when site changes
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const updateSize = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setViewport({ width: rect.width, height: rect.height });
-        setCamera((prev) => clampCamera(prev, rect.width, rect.height, config));
-      }
-    };
-
-    updateSize();
-
-    if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(() => updateSize());
-      observer.observe(el);
-      return () => observer.disconnect();
-    }
-
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
-  }, [config]);
-
-  const dragRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startY: number;
-    startU: number;
-    startV: number;
-    moved: boolean;
-  } | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const worldSize = config.mapSize * Math.pow(2, camera.zoom);
-  const offsetX = viewport.width / 2 - camera.centerU * worldSize;
-  const offsetY = viewport.height / 2 - camera.centerV * worldSize;
-
-  const tileZ = Math.min(
-    Math.max(Math.round(camera.zoom), config.minZoom),
-    config.maxNativeZoom
+  const labelAttenuation = useMemo(
+    () => computeZoomLabelAttenuation(camera.zoom),
+    [camera.zoom]
   );
-  const tileGridCount = Math.pow(2, tileZ);
-  const tileRenderedSize = worldSize / tileGridCount;
-
-  const visibleTiles = useMemo(() => {
-    if (!config.tileUrlTemplate) return [];
-    const minTileX = clamp(
-      Math.floor(-offsetX / tileRenderedSize),
-      0,
-      tileGridCount - 1
-    );
-    const maxTileX = clamp(
-      Math.floor((viewport.width - offsetX) / tileRenderedSize),
-      0,
-      tileGridCount - 1
-    );
-    const minTileY = clamp(
-      Math.floor(-offsetY / tileRenderedSize),
-      0,
-      tileGridCount - 1
-    );
-    const maxTileY = clamp(
-      Math.floor((viewport.height - offsetY) / tileRenderedSize),
-      0,
-      tileGridCount - 1
-    );
-
-    const list: Array<{ x: number; y: number; z: number; url: string }> = [];
-    for (let x = minTileX; x <= maxTileX; x += 1) {
-      for (let y = minTileY; y <= maxTileY; y += 1) {
-        const url = config.tileUrlTemplate
-          .replace("{z}", String(tileZ))
-          .replace("{x}", String(x))
-          .replace("{y}", String(y));
-        list.push({ x, y, z: tileZ, url });
-      }
-    }
-    return list;
-  }, [
-    config.tileUrlTemplate,
-    offsetX,
-    offsetY,
-    tileGridCount,
-    tileRenderedSize,
-    tileZ,
-    viewport.height,
-    viewport.width
-  ]);
 
   const nodeDragRef = useRef<NodeDragState | null>(null);
 
@@ -309,168 +217,7 @@ export function HeritageMap({
     [clearLongPress]
   );
 
-  const clientToGeoCoords = useCallback(
-    (clientX: number, clientY: number): [number, number] | null => {
-      if (!containerRef.current) return null;
-      const rect = containerRef.current.getBoundingClientRect();
-      const localX = clientX - rect.left;
-      const localY = clientY - rect.top;
-      const u = clamp((localX - offsetX) / worldSize, 0, 1);
-      const v = clamp((localY - offsetY) / worldSize, 0, 1);
-      const { north, south, west, east } = config.geoBounds;
-      const lat = Number((north - v * (north - south)).toFixed(5));
-      const lng = Number((west + u * (east - west)).toFixed(5));
-      return [lat, lng];
-    },
-    [config.geoBounds, offsetX, offsetY, worldSize]
-  );
-
-  const handlePointerDown = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("button, input, label, [data-map-control], [data-route-hit], [data-shape-hit]")) return;
-
-      e.currentTarget.setPointerCapture(e.pointerId);
-      dragRef.current = {
-        pointerId: e.pointerId,
-        startX: e.clientX,
-        startY: e.clientY,
-        startU: camera.centerU,
-        startV: camera.centerV,
-        moved: false
-      };
-      setIsDragging(true);
-    },
-    [camera.centerU, camera.centerV]
-  );
-
-  const handlePointerMove = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (!drag || drag.pointerId !== e.pointerId) return;
-      const dx = e.clientX - drag.startX;
-      const dy = e.clientY - drag.startY;
-      if (Math.hypot(dx, dy) > 5) {
-        drag.moved = true;
-      }
-      setCamera((prev) =>
-        clampCamera(
-          {
-            ...prev,
-            centerU: drag.startU - dx / worldSize,
-            centerV: drag.startV - dy / worldSize
-          },
-          viewport.width,
-          viewport.height,
-          config
-        )
-      );
-    },
-    [config, viewport.height, viewport.width, worldSize]
-  );
-
-  const handlePointerEnd = useCallback(
-    (e: ReactPointerEvent<HTMLDivElement>) => {
-      const drag = dragRef.current;
-      if (drag && drag.pointerId === e.pointerId) {
-        const wasClick = !drag.moved && e.type === "pointerup";
-        dragRef.current = null;
-        setIsDragging(false);
-        try {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
-          }
-        } catch {
-          // Ignore pointer capture errors
-        }
-
-        if (wasClick && onMapClick && containerRef.current) {
-          const rect = containerRef.current.getBoundingClientRect();
-          const localX = e.clientX - rect.left;
-          const localY = e.clientY - rect.top;
-          const u = clamp((localX - offsetX) / worldSize, 0, 1);
-          const v = clamp((localY - offsetY) / worldSize, 0, 1);
-          const { north, south, west, east } = config.geoBounds;
-          const lat = Number((north - v * (north - south)).toFixed(5));
-          const lng = Number((west + u * (east - west)).toFixed(5));
-          onMapClick([lat, lng]);
-        }
-      }
-    },
-    [config.geoBounds, offsetX, offsetY, onMapClick, worldSize]
-  );
-
-  const handleWheel = useCallback(
-    (e: ReactWheelEvent<HTMLDivElement>) => {
-      const delta = e.deltaY < 0 ? 0.35 : -0.35;
-      setCamera((prev) =>
-        clampCamera(
-          { ...prev, zoom: prev.zoom + delta },
-          viewport.width,
-          viewport.height,
-          config
-        )
-      );
-    },
-    [config, viewport.height, viewport.width]
-  );
-
-  const zoomBy = useCallback(
-    (delta: number) => {
-      setCamera((prev) =>
-        clampCamera(
-          { ...prev, zoom: prev.zoom + delta },
-          viewport.width,
-          viewport.height,
-          config
-        )
-      );
-    },
-    [config, viewport.height, viewport.width]
-  );
-
-  const resetView = useCallback(() => {
-    setCamera(
-      clampCamera(
-        {
-          centerU: defaultUV.u,
-          centerV: defaultUV.v,
-          zoom: config.defaultZoom
-        },
-        viewport.width,
-        viewport.height,
-        config
-      )
-    );
-  }, [config, defaultUV.u, defaultUV.v, viewport.height, viewport.width]);
-
   const pendingLocateRef = useRef(false);
-
-  const centerOnUserCoords = useCallback(
-    (coords: [number, number]) => {
-      const pos = coordsToUV(coords, config);
-      setCamera((prev) =>
-        clampCamera(
-          {
-            centerU: pos.u,
-            centerV: pos.v,
-            zoom: Math.max(prev.zoom, 2.5)
-          },
-          viewport.width,
-          viewport.height,
-          config
-        )
-      );
-    },
-    [config, viewport.height, viewport.width]
-  );
-
-  useEffect(() => {
-    if (focusRequest) {
-      centerOnUserCoords(focusRequest.coords);
-    }
-  }, [centerOnUserCoords, focusRequest]);
 
   useEffect(() => {
     if (
@@ -557,11 +304,6 @@ export function HeritageMap({
     }
     return items;
   }, [editorMode, editorTool, routeProjectedPoints, worldSize]);
-
-  const draftZoneProjected = useMemo(
-    () => draftZonePoints.map((c) => coordsToUV(c, config)),
-    [config, draftZonePoints]
-  );
 
   const draftShapeProjected = useMemo(
     () => draftShapePoints.map((c) => coordsToUV(c, config)),
@@ -703,6 +445,7 @@ export function HeritageMap({
         overlayRect={overlayRect}
         overlayVisible={overlayVisible}
         overlayOpacity={overlayOpacity}
+        vectorLabelOpacity={labelAttenuation.vectorLabelOpacity}
       />
 
       {/* Transformed Interactive Overlay World (borders, routes, badges, pins, geolocation) */}
@@ -1149,25 +892,12 @@ export function HeritageMap({
               ) : null}
             </>
           ) : null}
-
-          {draftZoneProjected.length >= 2 ? (
-            <polygon
-              data-testid="editor-draft-zone-polygon"
-              points={draftZoneProjected
-                .map((p) => `${p.svgX.toFixed(2)},${p.svgY.toFixed(2)}`)
-                .join(" ")}
-              fill="rgba(158, 42, 43, 0.22)"
-              stroke="#9E2A2B"
-              strokeWidth={2.5}
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-            />
-          ) : null}
         </svg>
 
         <MapEditorOverlays
           editorMode={editorMode}
           editorTool={editorTool}
+          labelAttenuation={labelAttenuation}
           routeStrokeColor={routeStrokeColor}
           routeDirectionArrows={routeDirectionArrows}
           routeMidpointInserts={routeMidpointInserts}
@@ -1176,7 +906,6 @@ export function HeritageMap({
           shapesProjected={shapesProjected}
           selectedShapeId={selectedShapeId}
           draftShapeProjected={draftShapeProjected}
-          draftZoneProjected={draftZoneProjected}
           nodeDragRef={nodeDragRef}
           clientToGeoCoords={clientToGeoCoords}
           startLongPress={startLongPress}
@@ -1235,7 +964,11 @@ export function HeritageMap({
               position: "absolute",
               left: `${centroidU * 100}%`,
               top: `${centroidV * 100}%`,
-              transform: "translate(-50%, 6px)",
+              transform: `translate(-50%, 6px) scale(${labelAttenuation.zoneBadgeScale})`,
+              opacity: labelAttenuation.zoneBadgeOpacity,
+              pointerEvents:
+                labelAttenuation.zoneBadgeOpacity <= 0.05 ? "none" : "auto",
+              transition: "opacity 160ms ease, transform 160ms ease",
               zIndex: 5,
               backgroundColor: "rgba(158, 42, 43, 0.92)",
               color: "#ffffff",
@@ -1301,7 +1034,8 @@ export function HeritageMap({
               >
                 {renderAmenityCategoryIcon(amenity.category)}
               </span>
-              {isPartner ? (
+              {isPartner &&
+              (isSelected || labelAttenuation.partnerBadgeOpacity > 0.02) ? (
                 <span
                   style={{
                     marginTop: "2px",
@@ -1313,7 +1047,11 @@ export function HeritageMap({
                     fontSize: "0.625rem",
                     fontWeight: 700,
                     lineHeight: 1.2,
-                    whiteSpace: "nowrap"
+                    whiteSpace: "nowrap",
+                    opacity: isSelected
+                      ? 1
+                      : labelAttenuation.partnerBadgeOpacity,
+                    transition: "opacity 160ms ease"
                   }}
                 >
                   Recommended
@@ -1542,6 +1280,34 @@ export function HeritageMap({
                   </span>
                 ) : null}
               </span>
+              {isSelected || labelAttenuation.detailLabelOpacity > 0.02 ? (
+                <span
+                  data-testid={`stop-pin-label-${stop.id}`}
+                  style={{
+                    marginTop: "3px",
+                    padding: "2px 6px",
+                    borderRadius: "9999px",
+                    backgroundColor: "rgba(255, 253, 249, 0.92)",
+                    color: "#2b211a",
+                    border: "1px solid rgba(92, 64, 51, 0.28)",
+                    fontSize: "0.64rem",
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    whiteSpace: "nowrap",
+                    maxWidth: "150px",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    boxShadow: "0 1px 4px rgba(30,27,24,0.2)",
+                    opacity: isSelected
+                      ? 1
+                      : labelAttenuation.detailLabelOpacity,
+                    transition: "opacity 160ms ease",
+                    pointerEvents: "none"
+                  }}
+                >
+                  {stop.title}
+                </span>
+              ) : null}
             </button>
           );
         })}
@@ -1673,6 +1439,35 @@ export function HeritageMap({
               }}
             >
               {renderHeritageIcon(stamp.icon, 18)}
+              {stamp.label &&
+              (isSelected || labelAttenuation.detailLabelOpacity > 0.02) ? (
+                <span
+                  data-testid={`map-icon-label-${stamp.id}`}
+                  style={{
+                    position: "absolute",
+                    top: "100%",
+                    left: "50%",
+                    transform: `translate(-50%, 3px) rotate(${-stamp.rotationDeg}deg)`,
+                    padding: "1px 5px",
+                    borderRadius: "9999px",
+                    backgroundColor: "rgba(255, 253, 249, 0.92)",
+                    color: "#2b211a",
+                    border: "1px solid rgba(92, 64, 51, 0.25)",
+                    fontSize: "0.62rem",
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    whiteSpace: "nowrap",
+                    boxShadow: "0 1px 3px rgba(30,27,24,0.2)",
+                    opacity: isSelected
+                      ? 1
+                      : labelAttenuation.detailLabelOpacity,
+                    transition: "opacity 160ms ease",
+                    pointerEvents: "none"
+                  }}
+                >
+                  {stamp.label}
+                </span>
+              ) : null}
             </button>
           );
         })}

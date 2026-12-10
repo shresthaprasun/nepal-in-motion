@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @nepal-invites/walk dev",
+    "dev:web": "pnpm --filter @nepal-invites/web dev",
     "dev:local": "scripts/nix-run.sh docker-dev",
     "dev:local:start": "scripts/nix-run.sh docker-dev-start",
     "dev:local:shell": "scripts/nix-run.sh docker-shell",
@@ -17,8 +18,12 @@
     "deploy:dev": "scripts/nix-run.sh deploy-dev",
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
-    "lint": "pnpm -r --if-present lint",
+    "lint": "biome lint .",
     "test": "pnpm -r --if-present test",
-    "test:e2e": "pnpm --filter @nepal-invites/walk test:e2e"
+    "test:e2e": "pnpm --filter @nepal-invites/walk test:e2e",
+    "test:e2e:web": "pnpm --filter @nepal-invites/web test:e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10"
   }
 }

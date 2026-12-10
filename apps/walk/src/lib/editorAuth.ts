@@ -3,11 +3,10 @@ import {
   readStorageJson,
   removeStorageKey,
   writeStorageJson
-} from "./storage.js";
-import { stripQueryParams } from "./urlUtils.js";
+} from "./storage";
+import { stripQueryParams } from "./urlUtils";
 
 const EDITOR_CAP_STORAGE_KEY = "nepal_walk_editor_capability_v1";
-export const DEV_SUPER_ADMIN_KEY = "nepal-walk-super-admin-2026";
 
 export interface StoredEditorCapability {
   token: string;

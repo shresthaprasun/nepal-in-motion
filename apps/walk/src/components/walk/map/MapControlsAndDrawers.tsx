@@ -29,6 +29,7 @@ import {
 } from "../../icons";
 import { MapFloatingDrawer } from "./MapFloatingDrawer";
 import { MapItemsDirectoryDrawer } from "./MapItemsDirectoryDrawer";
+import { getEffectiveMaxZoom } from "./mapMath";
 import type { RadialTarget } from "./mapTypes";
 
 export function renderAmenityCategoryIcon(category: AmenityCategory) {
@@ -203,7 +204,7 @@ export function MapControlsAndDrawers({
           className="icon-btn"
           data-testid="map-zoom-in"
           onClick={() => onZoomBy(1)}
-          disabled={zoom >= config.maxZoom}
+          disabled={zoom >= getEffectiveMaxZoom(config)}
           aria-label="Zoom in"
           title="Zoom in"
         >

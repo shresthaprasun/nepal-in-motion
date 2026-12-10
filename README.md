@@ -1,13 +1,13 @@
 # Nepal Invites Monorepo
 
-A `pnpm` workspace monorepo for the `nepal-invites` platform, featuring the mobile-first heritage audio walk PWA in `apps/walk`, shared geospatial/domain types in `packages/shared`, and the portal placeholder in `apps/web`.
+A `pnpm` workspace monorepo for the **Nepal Invites** platform (Next.js 16 App Router), featuring the main experience & safety web platform in `apps/web`, the mobile-first heritage audio walk PWA in `apps/walk`, and shared domain/geospatial/UI token utilities in `packages/shared`.
 
 ## Workspace Structure
 
-- `apps/walk` (`@nepal-invites/walk`) — Mobile-first heritage audio walk PWA (Pashupatinath & Kathmandu Valley)
-- `packages/shared` (`@nepal-invites/shared`) — Shared TypeScript domain types and Leaflet `CRS.Simple` geo projection utilities
-- `apps/web` (`@nepal-invites/web`) — Broader `nepal-invites` portal placeholder
-- `docs/` — Product, technical architecture, execution plan, and GTM documentation
+- `apps/web` (`@nepal-invites/web`) — Main Nepal Invites platform web app (Discovery Portal, Host KYC/KYB Onboarding & Dashboard, Admin KYC & Geofence Safety Panel)
+- `apps/walk` (`@nepal-invites/walk`) — Mobile-first self-guided heritage audio walk PWA (Pashupatinath & Kathmandu Valley)
+- `packages/shared` (`@nepal-invites/shared`) — Shared TypeScript domain types, Nepal Invites platform constants/safety/refund helpers, and Leaflet `CRS.Simple` geo projection utilities
+- `docs/` — WalkLikeLocals specs (`docs/walk/*.md`) and Nepal Invites platform specs (`docs/platform/*.md`)
 
 ## Quick Commands
 

@@ -6,6 +6,11 @@ import {
   haversineMeters,
   resolveRouteNodes,
   snapPointToPolyline,
+  EVENT_CATEGORIES,
+  NEPAL_EMERGENCY_NUMBERS,
+  calculateRefundQuote,
+  isPointInsideGeofence,
+  getSeatsRemaining,
 } from "../dist/index.js";
 
 const PASHUPATI_BOUNDS = {
@@ -214,5 +219,37 @@ describe("resolveRouteNodes & snapPointToPolyline", () => {
     const far = snapPointToPolyline([27.7120, 85.3490], polyline, 45);
     assert.equal(far.snapped, false);
     assert.deepEqual(far.coords, [27.7120, 85.3490]);
+  });
+});
+
+describe("Nepal Invites platform domain helpers", () => {
+  it("defines all 11 event categories and Nepal emergency numbers", () => {
+    assert.equal(EVENT_CATEGORIES.length, 11);
+    assert.ok(NEPAL_EMERGENCY_NUMBERS.some((n) => n.number === "100"));
+    assert.ok(NEPAL_EMERGENCY_NUMBERS.some((n) => n.number === "1144"));
+  });
+
+  it("computes refund quotes according to cancellation matrix", () => {
+    assert.equal(calculateRefundQuote(72, "participant").netRefundPercent, 97);
+    assert.equal(calculateRefundQuote(36, "participant").netRefundPercent, 50);
+    assert.equal(calculateRefundQuote(12, "participant").netRefundPercent, 0);
+    assert.equal(calculateRefundQuote(2, "host").netRefundPercent, 100);
+    assert.equal(calculateRefundQuote(1, "weather").netRefundPercent, 100);
+  });
+
+  it("checks geofence hazard containment and remaining seats", () => {
+    const alert = {
+      center: [27.71065, 85.35035],
+      radiusMeters: 500,
+      active: true,
+    };
+    assert.equal(isPointInsideGeofence([27.7108, 85.3504], alert), true);
+    assert.equal(isPointInsideGeofence([27.75, 85.4], alert), false);
+    assert.equal(
+      isPointInsideGeofence([27.7108, 85.3504], { ...alert, active: false }),
+      false
+    );
+    assert.equal(getSeatsRemaining({ capacity: 12, seatsBooked: 9 }), 3);
+    assert.equal(getSeatsRemaining({ capacity: 10, seatsBooked: 12 }), 0);
   });
 });

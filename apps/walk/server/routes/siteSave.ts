@@ -1,8 +1,11 @@
 import {
+  getEnvVar,
   jsonResponse,
   readJsonBody,
-  SITE_ID_PATTERN
+  SITE_ID_PATTERN,
+  type ApiEnv
 } from "../http.ts";
+import { getEntitlementSecret, verifyEditorToken } from "../entitlements.ts";
 
 interface SavedSiteRecord {
   siteId: string;
@@ -102,7 +105,10 @@ async function persistSiteToDisk(record: SavedSiteRecord): Promise<boolean> {
   }
 }
 
-export async function handleSaveSite(request: Request): Promise<Response> {
+export async function handleSaveSite(
+  request: Request,
+  env?: ApiEnv
+): Promise<Response> {
   const body = await readJsonBody(request);
   if (!body) {
     return jsonResponse({ error: "Invalid JSON payload" }, 400);
@@ -111,6 +117,26 @@ export async function handleSaveSite(request: Request): Promise<Response> {
   const rawSiteId = typeof body.siteId === "string" ? body.siteId.trim() : "";
   if (!rawSiteId || !SITE_ID_PATTERN.test(rawSiteId)) {
     return jsonResponse({ error: "Invalid or missing siteId" }, 400);
+  }
+
+  // Enforce editor token or admin key in production when configured
+  const adminKey = getEnvVar(env, "EDITOR_ADMIN_KEY");
+  const isProd =
+    (getEnvVar(env, "NODE_ENV") ?? "").toLowerCase() === "production";
+  if (isProd && adminKey) {
+    const providedAdminKey = request.headers.get("x-admin-key")?.trim();
+    const providedToken = request.headers.get("x-editor-token")?.trim();
+    const tokenResult = providedToken
+      ? await verifyEditorToken(providedToken, getEntitlementSecret(env))
+      : null;
+    const tokenOk = Boolean(
+      tokenResult?.valid &&
+        (tokenResult.payload.siteId === "*" ||
+          tokenResult.payload.siteId === rawSiteId)
+    );
+    if (providedAdminKey !== adminKey && !tokenOk) {
+      return jsonResponse({ error: "Unauthorized site save" }, 401);
+    }
   }
 
   if (

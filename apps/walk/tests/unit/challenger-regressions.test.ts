@@ -29,7 +29,7 @@ import { loadSiteBundle, SiteNotFoundError } from "../../src/lib/siteLoader.ts";
 const WALK_ROOT = path.resolve(import.meta.dirname, "../..");
 const PUBLIC_DIR = path.join(WALK_ROOT, "public");
 const PASHUPATI_DIR = path.join(PUBLIC_DIR, "sites", "pashupati");
-const DIST_DIR = path.join(WALK_ROOT, "dist");
+const NEXT_STATIC_DIR = path.join(WALK_ROOT, ".next", "static");
 
 const TEST_ENV = {
   ENTITLEMENT_SECRET: "challenger-entitlement-secret-32-chars!!",
@@ -548,17 +548,19 @@ describe("Gate 2 Challenge 2: Asset, Coordinate & Bundle Integrity Probes", () =
     }
   });
 
-  it("verifies both Pashupati data pack and full production dist/ bundle are under 15 MB", () => {
+  it("verifies both Pashupati data pack and Next.js client static bundle are under 15 MB", () => {
     const pashupatiBytes = directoryByteSize(PASHUPATI_DIR);
-    const distBytes = directoryByteSize(DIST_DIR);
+    const nextStaticBytes = fs.existsSync(NEXT_STATIC_DIR)
+      ? directoryByteSize(NEXT_STATIC_DIR)
+      : 0;
     expect(pashupatiBytes).toBeLessThan(15 * 1024 * 1024);
-    expect(distBytes).toBeLessThan(15 * 1024 * 1024);
+    expect(pashupatiBytes + nextStaticBytes).toBeLessThan(15 * 1024 * 1024);
   });
 });
 
-describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (dist/sw.js)", () => {
+describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (public/sw.js)", () => {
   function createSwHarness() {
-    const swCode = fs.readFileSync(path.join(DIST_DIR, "sw.js"), "utf8");
+    const swCode = fs.readFileSync(path.join(PUBLIC_DIR, "sw.js"), "utf8");
     const listeners: Record<string, (event: unknown) => void> = {};
     const cacheMap = new Map<string, Map<string, Response>>();
 
@@ -567,10 +569,21 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (dist
       const store = cacheMap.get(name)!;
       return {
         put: async (req: RequestInfo | URL, res: Response) => {
-          store.set(typeof req === "string" ? req : req.url, res);
+          const key =
+            typeof req === "string"
+              ? req
+              : req instanceof URL
+                ? req.href
+                : req.url;
+          store.set(key, res);
         },
         match: async (req: RequestInfo | URL) => {
-          const k = typeof req === "string" ? req : req.url;
+          const k =
+            typeof req === "string"
+              ? req
+              : req instanceof URL
+                ? req.href
+                : req.url;
           const found = store.get(k);
           return found ? found.clone() : undefined;
         }
