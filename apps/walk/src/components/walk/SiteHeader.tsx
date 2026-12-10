@@ -1,3 +1,4 @@
+import { AccountBadge } from "@nepal-invites/auth";
 import { useEffect, useRef, useState } from "react";
 import type { OfflineSiteMetadata } from "../../lib/offlineCache";
 import Link from "next/link";
@@ -102,6 +103,8 @@ export function SiteHeader({
             flexShrink: 0
           }}
         >
+          <AccountBadge compact />
+
           <button
             type="button"
             className="btn btn-secondary"
