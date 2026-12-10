@@ -15,6 +15,7 @@
     "generate:assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
+    "@nepal-invites/auth": "workspace:*",
     "@nepal-invites/shared": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.2.0",

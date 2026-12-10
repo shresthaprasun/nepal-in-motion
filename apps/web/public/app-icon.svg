@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#B83536" />
+      <stop offset="55%" stop-color="#9E2A2B" />
+      <stop offset="100%" stop-color="#6F1B1C" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2B84B" />
+      <stop offset="100%" stop-color="#D98A16" />
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6EE" />
+      <stop offset="100%" stop-color="#E7DEC9" />
+    </linearGradient>
+    <clipPath id="medallionClip">
+      <circle cx="512" cy="512" r="364" />
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)" />
+
+  <!-- Subtle outer heritage ring -->
+  <circle cx="512" cy="512" r="398" fill="none" stroke="#D98A16" stroke-opacity="0.35" stroke-width="6" />
+  <circle cx="512" cy="512" r="376" fill="none" stroke="url(#goldGrad)" stroke-width="10" />
+
+  <!-- Medallion interior -->
+  <g clip-path="url(#medallionClip)">
+    <!-- Deep Himalayan twilight sky inside medallion -->
+    <circle cx="512" cy="512" r="364" fill="#184F57" />
+
+    <!-- Warm rising sun behind peaks -->
+    <circle cx="512" cy="400" r="142" fill="url(#goldGrad)" opacity="0.92" />
+
+    <!-- Far Himalayan ridge -->
+    <polygon points="120,610 295,410 420,515 560,365 715,505 815,435 920,610" fill="#2A7B85" opacity="0.7" />
+
+    <!-- Main snow-capped Himalayan peaks -->
+    <polygon points="110,665 320,425 465,555 570,415 735,570 925,665" fill="url(#peakGrad)" />
+    <!-- Mountain shadow facets -->
+    <polygon points="320,425 362,538 465,555" fill="#D5C8AE" opacity="0.65" />
+    <polygon points="570,415 612,542 735,570" fill="#D5C8AE" opacity="0.65" />
+
+    <!-- Lower valley terrace -->
+    <rect x="120" y="640" width="784" height="260" fill="#7E2022" />
+    <rect x="120" y="640" width="784" height="12" fill="url(#goldGrad)" />
+
+    <!-- Stylized Nepali Pagoda Temple -->
+    <g transform="translate(512, 0)">
+      <!-- Golden Gajur (pinnacle spire) -->
+      <path d="M 0 264 L 14 316 L -14 316 Z" fill="url(#goldGrad)" />
+      <circle cx="0" cy="316" r="16" fill="url(#goldGrad)" />
+
+      <!-- Upper tiered roof -->
+      <path d="M -112 396 Q -48 372 0 326 Q 48 372 112 396 L 94 414 L -94 414 Z" fill="#FAF6EE" />
+      <path d="M -112 396 Q -48 372 0 326 Q 48 372 112 396" fill="none" stroke="url(#goldGrad)" stroke-width="8" stroke-linejoin="round" />
+
+      <!-- Upper sanctuary wall -->
+      <rect x="-66" y="414" width="132" height="58" fill="#8D2324" />
+      <rect x="-54" y="424" width="108" height="38" fill="#6F1B1C" />
+      <!-- Three tiny carved lattice windows -->
+      <rect x="-38" y="432" width="16" height="22" rx="3" fill="url(#goldGrad)" />
+      <rect x="-8" y="432" width="16" height="22" rx="3" fill="url(#goldGrad)" />
+      <rect x="22" y="432" width="16" height="22" rx="3" fill="url(#goldGrad)" />
+
+      <!-- Lower wide pagoda roof -->
+      <path d="M -178 532 Q -96 504 0 456 Q 96 504 178 532 L 154 554 L -154 554 Z" fill="#FAF6EE" />
+      <path d="M -178 532 Q -96 504 0 456 Q 96 504 178 532" fill="none" stroke="url(#goldGrad)" stroke-width="9" stroke-linejoin="round" />
+
+      <!-- Main temple ground body -->
+      <rect x="-112" y="554" width="224" height="96" fill="#6F1B1C" />
+      <!-- Central golden archway doorway -->
+      <path d="M -36 650 L -36 594 A 36 36 0 0 1 36 594 L 36 650 Z" fill="url(#goldGrad)" />
+      <path d="M -22 650 L -22 600 A 22 22 0 0 1 22 600 L 22 650 Z" fill="#184F57" />
+
+      <!-- Side pillars -->
+      <rect x="-88" y="562" width="14" height="88" fill="#FAF6EE" opacity="0.9" />
+      <rect x="74" y="562" width="14" height="88" fill="#FAF6EE" opacity="0.9" />
+
+      <!-- Stepped stone plinth -->
+      <rect x="-152" y="650" width="304" height="26" rx="4" fill="#FAF6EE" />
+      <rect x="-184" y="676" width="368" height="28" rx="4" fill="#E7DEC9" />
+      <rect x="-214" y="704" width="428" height="32" rx="4" fill="#D5C8AE" />
+    </g>
+  </g>
+</svg>

@@ -15,8 +15,10 @@ FROM base AS deps
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/walk/package.json ./apps/walk/package.json
-COPY packages/shared/package.json ./packages/shared/package.json
 COPY apps/web/package.json ./apps/web/package.json
+COPY apps/accounts/package.json ./apps/accounts/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/auth/package.json ./packages/auth/package.json
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile
@@ -30,9 +32,9 @@ ENV NODE_ENV=development
 
 COPY . .
 
-RUN pnpm --filter @nepal-invites/shared build
+RUN pnpm --filter @nepal-invites/shared build && pnpm --filter @nepal-invites/auth build
 
-EXPOSE 5173 5174
+EXPOSE 5173 5174 5175
 
 CMD ["sleep", "infinity"]
 
@@ -58,6 +60,8 @@ COPY --from=builder /app/package.json /app/pnpm-lock.yaml /app/pnpm-workspace.ya
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.json
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
+COPY --from=builder /app/packages/auth/package.json ./packages/auth/package.json
+COPY --from=builder /app/packages/auth/dist ./packages/auth/dist
 COPY --from=builder /app/apps/walk/package.json ./apps/walk/package.json
 COPY --from=builder /app/apps/walk/node_modules ./apps/walk/node_modules
 COPY --from=builder /app/apps/walk/next.config.ts ./apps/walk/next.config.ts

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type JSX } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AccountBadge } from "@nepal-invites/auth";
 import type { SiteRegistryEntry, SiteRegistryFile } from "@nepal-invites/shared";
 import {
   ArrowRightIcon,
@@ -303,6 +304,7 @@ export function HubPage(): JSX.Element {
             </span>
             <span>nepal-invites/walks</span>
           </Link>
+          <AccountBadge compact />
         </div>
       </header>
 

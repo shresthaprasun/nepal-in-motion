@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --filter @nepal-invites/walk dev",
     "dev:web": "pnpm --filter @nepal-invites/web dev",
+    "dev:accounts": "pnpm --filter @nepal-invites/accounts dev",
     "dev:local": "scripts/nix-run.sh docker-dev",
     "dev:local:start": "scripts/nix-run.sh docker-dev-start",
     "dev:local:shell": "scripts/nix-run.sh docker-shell",

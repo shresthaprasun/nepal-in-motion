@@ -13,6 +13,7 @@
     "test:e2e": "node tests/e2e/run-e2e.mjs"
   },
   "dependencies": {
+    "@nepal-invites/auth": "workspace:*",
     "@nepal-invites/shared": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.2.0",

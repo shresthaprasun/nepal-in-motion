@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AccountBadge } from "@nepal-invites/auth";
 import {
   NEPAL_EMERGENCY_NUMBERS,
   type EmergencyContact,
@@ -207,6 +208,7 @@ export function App() {
             >
               {locale === "en" ? "नेपाली" : "English"}
             </button>
+            <AccountBadge />
           </nav>
         </div>
       </header>
