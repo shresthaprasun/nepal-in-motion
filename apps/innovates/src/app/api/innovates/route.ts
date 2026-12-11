@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   const openContributorsOnly =
     searchParams.get("openContributorsOnly") === "true";
 
-  const { labs, projects } = listInnovatesCatalog();
+  const { labs, projects } = await listInnovatesCatalog();
   const labsById = new Map(labs.map((l) => [l.id, l]));
   const filteredProjects = filterProjects(projects, labsById, {
     domain,
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       ...lab,
       id: lab.id || `lab-${Date.now()}`
     };
-    addLab(created);
+    await addLab(created);
     return NextResponse.json({ ok: true, lab: created }, { status: 201 });
   }
 
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       ...project,
       id: project.id || `proj-${Date.now()}`
     };
-    addProject(created);
+    await addProject(created);
     return NextResponse.json({ ok: true, project: created }, { status: 201 });
   }
 

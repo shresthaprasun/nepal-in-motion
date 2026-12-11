@@ -45,7 +45,11 @@ export function useMapCamera({
     zoom: clamp(config.defaultZoom, config.minZoom, getEffectiveMaxZoom(config))
   }));
 
+  const lastResetSiteIdRef = useRef(config.siteId);
+
   useEffect(() => {
+    if (lastResetSiteIdRef.current === config.siteId) return;
+    lastResetSiteIdRef.current = config.siteId;
     setCamera(
       clampCamera(
         {
@@ -58,7 +62,7 @@ export function useMapCamera({
         config
       )
     );
-  }, [config.siteId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [config, defaultUV.u, defaultUV.v, viewport.height, viewport.width]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -94,7 +98,7 @@ export function useMapCamera({
   } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const worldSize = config.mapSize * Math.pow(2, camera.zoom);
+  const worldSize = config.mapSize * 2 ** camera.zoom;
   const offsetX = viewport.width / 2 - camera.centerU * worldSize;
   const offsetY = viewport.height / 2 - camera.centerV * worldSize;
 
@@ -102,7 +106,7 @@ export function useMapCamera({
     Math.max(Math.round(camera.zoom), config.minZoom),
     config.maxNativeZoom
   );
-  const tileGridCount = Math.pow(2, tileZ);
+  const tileGridCount = 2 ** tileZ;
   const tileRenderedSize = worldSize / tileGridCount;
 
   const visibleTiles: VisibleTile[] = useMemo(() => {

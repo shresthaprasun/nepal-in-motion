@@ -1,3 +1,5 @@
+import { getEcosystemUrls, type LocalizedLabel } from "@nepal-in-motion/shared";
+
 export type InitiativeSlug =
   | "invites"
   | "walks"
@@ -8,29 +10,25 @@ export type InitiativeSlug =
 
 export interface InitiativePillar {
   slug: InitiativeSlug;
-  name: { en: string; ne: string };
+  name: LocalizedLabel;
   subdomain: string;
   status: "live" | "upcoming";
-  tagline: { en: string; ne: string };
-  description: { en: string; ne: string };
+  tagline: LocalizedLabel;
+  description: LocalizedLabel;
   highlights: string[];
   accentColor: string;
   href: string;
 }
 
 export function getInitiatives(): InitiativePillar[] {
-  const invitesUrl =
-    process.env.NEXT_PUBLIC_INVITES_APP_URL ?? "http://localhost:5174";
-  const walksUrl =
-    process.env.NEXT_PUBLIC_WALKS_APP_URL ?? "http://localhost:5173";
-  const makesUrl =
-    process.env.NEXT_PUBLIC_MAKES_APP_URL ?? "http://localhost:5176";
-  const competesUrl =
-    process.env.NEXT_PUBLIC_COMPETES_APP_URL ?? "http://localhost:5177";
-  const investsUrl =
-    process.env.NEXT_PUBLIC_INVESTS_APP_URL ?? "http://localhost:5178";
-  const innovatesUrl =
-    process.env.NEXT_PUBLIC_INNOVATES_APP_URL ?? "http://localhost:5179";
+  const {
+    invites: invitesUrl,
+    walks: walksUrl,
+    makes: makesUrl,
+    competes: competesUrl,
+    invests: investsUrl,
+    innovates: innovatesUrl
+  } = getEcosystemUrls();
 
   return [
     {

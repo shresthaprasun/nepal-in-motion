@@ -152,7 +152,7 @@ export function SubmitCompetitionForm({
   };
 
   return (
-    <section className="nc-form-card" data-testid="submit-competition-form">
+    <section className="pillar-form-card" data-testid="submit-competition-form">
       <h2 style={{ fontFamily: "var(--font-serif)", marginTop: 0 }}>
         Host a Competition or Register an Organizer
       </h2>
@@ -170,14 +170,14 @@ export function SubmitCompetitionForm({
       <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
         <button
           type="button"
-          className={`nc-nav-btn ${kind === "competition" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "competition" ? "active" : ""}`}
           onClick={() => setKind("competition")}
         >
           List a Competition
         </button>
         <button
           type="button"
-          className={`nc-nav-btn ${kind === "organizer" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "organizer" ? "active" : ""}`}
           onClick={() => setKind("organizer")}
         >
           Register an Organizer
@@ -221,23 +221,23 @@ export function SubmitCompetitionForm({
       <form onSubmit={handleSubmit}>
         {kind === "competition" ? (
           <>
-            <div className="nc-form-grid">
-              <div className="nc-field">
-                <label htmlFor="nc-title">Competition name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-title">Competition name</label>
                 <input
-                  id="nc-title"
-                  className="nc-input"
+                  id="pillar-title"
+                  className="pillar-input"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Pokhara Mountain Bike Challenge"
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-organizer">Organizer</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-organizer">Organizer</label>
                 <select
-                  id="nc-organizer"
-                  className="nc-select"
+                  id="pillar-organizer"
+                  className="pillar-select"
                   value={organizerId}
                   onChange={(e) => setOrganizerId(e.target.value)}
                 >
@@ -248,11 +248,11 @@ export function SubmitCompetitionForm({
                   ))}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-category">Category</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-category">Category</label>
                 <select
-                  id="nc-category"
-                  className="nc-select"
+                  id="pillar-category"
+                  className="pillar-select"
                   value={category}
                   onChange={(e) =>
                     setCategory(e.target.value as CompetitionCategory)
@@ -267,11 +267,11 @@ export function SubmitCompetitionForm({
                   )}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-province">Province</label>
                 <select
-                  id="nc-province"
-                  className="nc-select"
+                  id="pillar-province"
+                  className="pillar-select"
                   value={province}
                   onChange={(e) =>
                     setProvince(e.target.value as NepalProvince)
@@ -284,22 +284,22 @@ export function SubmitCompetitionForm({
                   ))}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-district">District</label>
                 <input
-                  id="nc-district"
-                  className="nc-input"
+                  id="pillar-district"
+                  className="pillar-input"
                   required
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
                   placeholder="e.g. Kaski"
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-format">Format</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-format">Format</label>
                 <select
-                  id="nc-format"
-                  className="nc-select"
+                  id="pillar-format"
+                  className="pillar-select"
                   value={format}
                   onChange={(e) =>
                     setFormat(e.target.value as CompetitionFormat)
@@ -312,32 +312,32 @@ export function SubmitCompetitionForm({
                   ))}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-date">Event date</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-date">Event date</label>
                 <input
-                  id="nc-date"
-                  className="nc-input"
+                  id="pillar-date"
+                  className="pillar-input"
                   value={dateLabel}
                   onChange={(e) => setDateLabel(e.target.value)}
                   placeholder="e.g. Oct 2026"
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-fee">Entry fee (NPR)</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-fee">Entry fee (NPR)</label>
                 <input
-                  id="nc-fee"
-                  className="nc-input"
+                  id="pillar-fee"
+                  className="pillar-input"
                   type="number"
                   min={0}
                   value={entryFeeNpr}
                   onChange={(e) => setEntryFeeNpr(e.target.value)}
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-prize">Prize pool (NPR)</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-prize">Prize pool (NPR)</label>
                 <input
-                  id="nc-prize"
-                  className="nc-input"
+                  id="pillar-prize"
+                  className="pillar-input"
                   type="number"
                   min={0}
                   value={prizePoolNpr}
@@ -346,23 +346,23 @@ export function SubmitCompetitionForm({
               </div>
             </div>
 
-            <div className="nc-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="nc-highlights">
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-highlights">
                 Highlights (comma-separated)
               </label>
               <input
-                id="nc-highlights"
-                className="nc-input"
+                id="pillar-highlights"
+                className="pillar-input"
                 value={highlights}
                 onChange={(e) => setHighlights(e.target.value)}
                 placeholder="e.g. RFID Chip Timing, Student Track, Live Splits"
               />
             </div>
 
-            <div className="nc-field" style={{ marginBottom: "16px" }}>
-              <label htmlFor="nc-summary">Overview &amp; rules</label>
+            <div className="pillar-field" style={{ marginBottom: "16px" }}>
+              <label htmlFor="pillar-summary">Overview &amp; rules</label>
               <textarea
-                id="nc-summary"
+                id="pillar-summary"
                 required
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
@@ -372,23 +372,23 @@ export function SubmitCompetitionForm({
           </>
         ) : (
           <>
-            <div className="nc-form-grid">
-              <div className="nc-field">
-                <label htmlFor="nc-org-name">Organizer / League name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-name">Organizer / League name</label>
                 <input
-                  id="nc-org-name"
-                  className="nc-input"
+                  id="pillar-org-name"
+                  className="pillar-input"
                   required
                   value={orgName}
                   onChange={(e) => setOrgName(e.target.value)}
                   placeholder="e.g. Mustang Trail Athletics"
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-org-type">Organizer type</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-type">Organizer type</label>
                 <select
-                  id="nc-org-type"
-                  className="nc-select"
+                  id="pillar-org-type"
+                  className="pillar-select"
                   value={orgType}
                   onChange={(e) => setOrgType(e.target.value as OrganizerType)}
                 >
@@ -399,11 +399,11 @@ export function SubmitCompetitionForm({
                   ))}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-org-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-province">Province</label>
                 <select
-                  id="nc-org-province"
-                  className="nc-select"
+                  id="pillar-org-province"
+                  className="pillar-select"
                   value={orgProvince}
                   onChange={(e) =>
                     setOrgProvince(e.target.value as NepalProvince)
@@ -416,22 +416,22 @@ export function SubmitCompetitionForm({
                   ))}
                 </select>
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-org-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-district">District</label>
                 <input
-                  id="nc-org-district"
-                  className="nc-input"
+                  id="pillar-org-district"
+                  className="pillar-input"
                   required
                   value={orgDistrict}
                   onChange={(e) => setOrgDistrict(e.target.value)}
                   placeholder="e.g. Mustang"
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-org-founded">Founded year</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-founded">Founded year</label>
                 <input
-                  id="nc-org-founded"
-                  className="nc-input"
+                  id="pillar-org-founded"
+                  className="pillar-input"
                   type="number"
                   min={1950}
                   max={2030}
@@ -439,11 +439,11 @@ export function SubmitCompetitionForm({
                   onChange={(e) => setOrgFounded(e.target.value)}
                 />
               </div>
-              <div className="nc-field">
-                <label htmlFor="nc-org-events">Events hosted</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-org-events">Events hosted</label>
                 <input
-                  id="nc-org-events"
-                  className="nc-input"
+                  id="pillar-org-events"
+                  className="pillar-input"
                   type="number"
                   min={0}
                   value={orgEventsHosted}
@@ -452,10 +452,10 @@ export function SubmitCompetitionForm({
               </div>
             </div>
 
-            <div className="nc-field" style={{ marginBottom: "16px" }}>
-              <label htmlFor="nc-org-story">About this organizer</label>
+            <div className="pillar-field" style={{ marginBottom: "16px" }}>
+              <label htmlFor="pillar-org-story">About this organizer</label>
               <textarea
-                id="nc-org-story"
+                id="pillar-org-story"
                 required
                 value={orgStory}
                 onChange={(e) => setOrgStory(e.target.value)}
@@ -468,7 +468,7 @@ export function SubmitCompetitionForm({
         <div>
           <button
             type="submit"
-            className="nc-btn nc-btn--primary"
+            className="pillar-btn pillar-btn--primary"
             disabled={busy}
           >
             {busy ? "Submitting..." : "Publish to Nepal Competes"}

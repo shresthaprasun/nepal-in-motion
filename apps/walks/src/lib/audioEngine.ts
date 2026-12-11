@@ -146,13 +146,13 @@ export function useAudioEngine(
 
   const play = useCallback(async () => {
     const audio = ensureAudio();
-    if (!audio || !audio.src) return;
+    if (!audio?.src) return;
     await safePlay(audio);
   }, [ensureAudio, safePlay]);
 
   const togglePlay = useCallback(async () => {
     const audio = ensureAudio();
-    if (!audio || !audio.src) return;
+    if (!audio?.src) return;
     if (audio.paused) {
       await safePlay(audio);
     } else {

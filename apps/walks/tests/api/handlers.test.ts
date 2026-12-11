@@ -40,14 +40,14 @@ describe("server/handlers API integration", () => {
 
   it("GET /api/health reports mode=sandbox without STRIPE_SECRET_KEY and mode=stripe with key", async () => {
     const sandboxRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/health"),
+      new Request("https://walk.nepalinmotion.test/api/health"),
       TEST_ENV
     );
     expect(sandboxRes.status).toBe(200);
     expect(await sandboxRes.json()).toEqual({ ok: true, mode: "sandbox" });
 
     const liveRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/health"),
+      new Request("https://walk.nepalinmotion.test/api/health"),
       { ...TEST_ENV, STRIPE_SECRET_KEY: "sk_test_12345" }
     );
     expect(liveRes.status).toBe(200);
@@ -56,7 +56,7 @@ describe("server/handlers API integration", () => {
 
   it("POST /api/checkout derives safe origin (never client-supplied body.origin) and verifies sandbox session", async () => {
     const checkoutRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/checkout", {
+      new Request("https://walk.nepalinmotion.test/api/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -95,7 +95,7 @@ describe("server/handlers API integration", () => {
       })
     );
     const liveCheckoutRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/checkout", {
+      new Request("https://walk.nepalinmotion.test/api/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -111,14 +111,14 @@ describe("server/handlers API integration", () => {
     );
     expect(liveCheckoutRes.status).toBe(200);
     expect(capturedFormBodies[0]).toContain(
-      encodeURIComponent("https://walk.nepalinvites.test/pashupati?session_id={CHECKOUT_SESSION_ID}")
+      encodeURIComponent("https://walk.nepalinmotion.test/pashupati?session_id={CHECKOUT_SESSION_ID}")
     );
     expect(capturedFormBodies[0]).not.toContain("evil.attacker.example");
     vi.unstubAllGlobals();
 
     // Verify sandbox session rejects client-supplied siteId override and derives from signed session
     const verifyRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-session", {
+      new Request("https://walk.nepalinmotion.test/api/verify-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -145,7 +145,7 @@ describe("server/handlers API integration", () => {
 
     // Reject forged sessionId
     const forgedRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-session", {
+      new Request("https://walk.nepalinmotion.test/api/verify-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: "cs_demo_forged.sig" })
@@ -158,7 +158,7 @@ describe("server/handlers API integration", () => {
 
   it("POST/GET /api/verify-token validates tokens, enforces siteId scope, and allows valley pass", async () => {
     const checkout = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/checkout", {
+      new Request("https://walk.nepalinmotion.test/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ siteId: "pashupati" })
@@ -167,7 +167,7 @@ describe("server/handlers API integration", () => {
     );
     const { sessionId } = (await checkout.json()) as { sessionId: string };
     const verifySess = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-session", {
+      new Request("https://walk.nepalinmotion.test/api/verify-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId })
@@ -178,7 +178,7 @@ describe("server/handlers API integration", () => {
 
     // Valid for pashupati via POST and GET
     const postOk = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-token", {
+      new Request("https://walk.nepalinmotion.test/api/verify-token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, siteId: "pashupati" })
@@ -190,7 +190,7 @@ describe("server/handlers API integration", () => {
 
     const getOk = await handleApiRequest(
       new Request(
-        `https://walk.nepalinvites.test/api/verify-token?token=${encodeURIComponent(token)}&siteId=pashupati`
+        `https://walk.nepalinmotion.test/api/verify-token?token=${encodeURIComponent(token)}&siteId=pashupati`
       ),
       TEST_ENV
     );
@@ -198,7 +198,7 @@ describe("server/handlers API integration", () => {
 
     // Rejected for wrong site
     const wrongSite = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-token", {
+      new Request("https://walk.nepalinmotion.test/api/verify-token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, siteId: "boudhanath" })
@@ -209,7 +209,7 @@ describe("server/handlers API integration", () => {
 
     // Valley pass works for any site
     const valleyCheckout = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/checkout", {
+      new Request("https://walk.nepalinmotion.test/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ siteId: "valley" })
@@ -218,7 +218,7 @@ describe("server/handlers API integration", () => {
     );
     const valleySession = (await valleyCheckout.json()) as { sessionId: string };
     const valleyVerify = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-session", {
+      new Request("https://walk.nepalinmotion.test/api/verify-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: valleySession.sessionId })
@@ -227,7 +227,7 @@ describe("server/handlers API integration", () => {
     );
     const { token: valleyToken } = (await valleyVerify.json()) as { token: string };
     const valleyForBoudha = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-token", {
+      new Request("https://walk.nepalinmotion.test/api/verify-token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token: valleyToken, siteId: "boudhanath" })
@@ -252,7 +252,7 @@ describe("server/handlers API integration", () => {
     const sig = await signWebhook(rawBody, nowSec, TEST_ENV.STRIPE_WEBHOOK_SECRET);
 
     const okRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/webhook/stripe", {
+      new Request("https://walk.nepalinmotion.test/api/webhook/stripe", {
         method: "POST",
         headers: { "Stripe-Signature": sig },
         body: rawBody
@@ -265,7 +265,7 @@ describe("server/handlers API integration", () => {
     expect(okJson.magicLink).toContain("/pashupati?token=");
 
     const badSigRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/webhook/stripe", {
+      new Request("https://walk.nepalinmotion.test/api/webhook/stripe", {
         method: "POST",
         headers: { "Stripe-Signature": `t=${nowSec},v1=deadbeef` },
         body: rawBody
@@ -277,7 +277,7 @@ describe("server/handlers API integration", () => {
 
   it("GET /api/votes and POST /api/vote return seeded counts and increment votes", async () => {
     const initialRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/votes"),
+      new Request("https://walk.nepalinmotion.test/api/votes"),
       TEST_ENV
     );
     expect(initialRes.status).toBe(200);
@@ -285,7 +285,7 @@ describe("server/handlers API integration", () => {
     expect(initial.counts.boudhanath).toBe(142);
 
     const voteRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/vote", {
+      new Request("https://walk.nepalinmotion.test/api/vote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ siteId: "boudhanath" })
@@ -300,7 +300,7 @@ describe("server/handlers API integration", () => {
     });
 
     const invalidVote = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/vote", {
+      new Request("https://walk.nepalinmotion.test/api/vote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ siteId: "../bad" })
@@ -314,7 +314,7 @@ describe("server/handlers API integration", () => {
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
 
     const okRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/event", {
+      new Request("https://walk.nepalinmotion.test/api/event", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -337,7 +337,7 @@ describe("server/handlers API integration", () => {
     infoSpy.mockRestore();
 
     const badEvent = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/event", {
+      new Request("https://walk.nepalinmotion.test/api/event", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ event: "arbitrary_event", siteId: "pashupati" })
@@ -349,7 +349,7 @@ describe("server/handlers API integration", () => {
 
   it("POST /api/editor-link and GET /api/verify-editor-token allow editing for anyone without authorization", async () => {
     const linkRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/editor-link", {
+      new Request("https://walk.nepalinmotion.test/api/editor-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ siteId: "pashupati" })
@@ -362,11 +362,11 @@ describe("server/handlers API integration", () => {
       shareUrl: string;
       payload: { siteId: string; role: string };
     };
-    expect(linkJson.shareUrl).toBe("https://walk.nepalinvites.test/pashupati?edit=1");
+    expect(linkJson.shareUrl).toBe("https://walk.nepalinmotion.test/pashupati?edit=1");
     expect(linkJson.payload.siteId).toBe("pashupati");
 
     const verifyNoToken = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/verify-editor-token?siteId=pashupati"),
+      new Request("https://walk.nepalinmotion.test/api/verify-editor-token?siteId=pashupati"),
       TEST_ENV
     );
     expect(verifyNoToken.status).toBe(200);
@@ -380,7 +380,7 @@ describe("server/handlers API integration", () => {
 
   it("returns 404 for unknown API routes", async () => {
     const res = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/nonexistent"),
+      new Request("https://walk.nepalinmotion.test/api/nonexistent"),
       TEST_ENV
     );
     expect(res.status).toBe(404);

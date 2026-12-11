@@ -1,6 +1,7 @@
 "use client";
 
 import type { PlatformLocale } from "@nepal-in-motion/shared";
+import { useEffect } from "react";
 import { CATEGORY_LABELS, type MadeGood, type NepaliEntity } from "../lib/types";
 
 export interface GoodDetailModalProps {
@@ -18,15 +19,26 @@ export function GoodDetailModal({
   onClose,
   onSelectEntity
 }: GoodDetailModalProps) {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
     <div
-      className="nm-modal-backdrop"
+      className="pillar-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="nm-modal-title"
+      aria-labelledby="pillar-modal-title"
       data-testid="good-detail-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="nm-modal">
+      <div className="pillar-modal">
         <div
           style={{
             display: "flex",
@@ -37,12 +49,12 @@ export function GoodDetailModal({
           }}
         >
           <div>
-            <span className="nm-badge nm-badge--amber">
+            <span className="pillar-badge pillar-badge--amber">
               {CATEGORY_LABELS[good.category][locale]} · {good.district},{" "}
               {good.province}
             </span>
             <h2
-              id="nm-modal-title"
+              id="pillar-modal-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 margin: "8px 0 4px",
@@ -54,7 +66,7 @@ export function GoodDetailModal({
           </div>
           <button
             type="button"
-            className="nm-btn"
+            className="pillar-btn"
             aria-label="Close detail dialog"
             onClick={onClose}
           >
@@ -77,14 +89,14 @@ export function GoodDetailModal({
           <strong style={{ display: "block", fontSize: "0.84rem", marginBottom: "6px" }}>
             Materials &amp; Origin Badges
           </strong>
-          <div className="nm-badges">
+          <div className="pillar-badges">
             {good.materials.map((mat) => (
-              <span key={mat} className="nm-badge">
+              <span key={mat} className="pillar-badge">
                 {mat}
               </span>
             ))}
             {good.originBadges.map((badge) => (
-              <span key={badge} className="nm-badge nm-badge--amber">
+              <span key={badge} className="pillar-badge pillar-badge--amber">
                 {badge}
               </span>
             ))}
@@ -113,7 +125,7 @@ export function GoodDetailModal({
             {onSelectEntity ? (
               <button
                 type="button"
-                className="nm-btn"
+                className="pillar-btn"
                 onClick={() => {
                   onClose();
                   onSelectEntity(entity.id);
@@ -136,7 +148,7 @@ export function GoodDetailModal({
           }}
         >
           <div>
-            <div className="nm-price">
+            <div className="pillar-price">
               NPR {good.priceNpr.toLocaleString("en-US")}
             </div>
             <div style={{ fontSize: "0.76rem", color: "var(--color-ink-muted)" }}>
@@ -147,7 +159,7 @@ export function GoodDetailModal({
           </div>
           <button
             type="button"
-            className="nm-btn nm-btn--primary"
+            className="pillar-btn pillar-btn--primary"
             onClick={onClose}
           >
             Done

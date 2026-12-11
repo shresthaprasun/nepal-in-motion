@@ -11,12 +11,13 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./styles/tokens.css": "./styles/tokens.css"
+    "./styles/tokens.css": "./styles/tokens.css",
+    "./styles/pillar-shell.css": "./styles/pillar-shell.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit",
+    "lint": "biome lint .",
     "test": "node --test tests/shared.test.mjs"
   },
   "devDependencies": {

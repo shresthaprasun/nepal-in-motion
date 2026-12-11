@@ -1,7 +1,7 @@
 "use client";
 
 import type { PlatformLocale } from "@nepal-in-motion/shared";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   DOMAIN_LABELS,
   type InnovationProject,
@@ -25,15 +25,26 @@ export function ProjectDetailModal({
 }: ProjectDetailModalProps) {
   const [joined, setJoined] = useState(false);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
     <div
-      className="ni-modal-backdrop"
+      className="pillar-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="ni-modal-title"
+      aria-labelledby="pillar-modal-title"
       data-testid="project-detail-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="ni-modal">
+      <div className="pillar-modal">
         <div
           style={{
             display: "flex",
@@ -44,12 +55,12 @@ export function ProjectDetailModal({
           }}
         >
           <div>
-            <span className="ni-badge ni-badge--amber">
+            <span className="pillar-badge pillar-badge--amber">
               {DOMAIN_LABELS[project.domain][locale]} · {project.district},{" "}
               {project.province}
             </span>
             <h2
-              id="ni-modal-title"
+              id="pillar-modal-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 margin: "8px 0 4px",
@@ -61,7 +72,7 @@ export function ProjectDetailModal({
           </div>
           <button
             type="button"
-            className="ni-btn"
+            className="pillar-btn"
             aria-label="Close detail dialog"
             onClick={onClose}
           >
@@ -92,14 +103,14 @@ export function ProjectDetailModal({
           >
             Open Tech Stack
           </strong>
-          <div className="ni-badges">
+          <div className="pillar-badges">
             {project.techStack.map((tech) => (
-              <span key={tech} className="ni-badge">
+              <span key={tech} className="pillar-badge">
                 {tech}
               </span>
             ))}
             {project.openForContributors ? (
-              <span className="ni-badge ni-badge--amber">
+              <span className="pillar-badge pillar-badge--amber">
                 Seeking Contributors
               </span>
             ) : null}
@@ -136,7 +147,7 @@ export function ProjectDetailModal({
             {onSelectLab ? (
               <button
                 type="button"
-                className="ni-btn"
+                className="pillar-btn"
                 onClick={() => {
                   onClose();
                   onSelectLab(lab.id);
@@ -159,7 +170,7 @@ export function ProjectDetailModal({
           }}
         >
           <div>
-            <div className="ni-meta-strong">{project.license} Open Source</div>
+            <div className="pillar-meta-strong">{project.license} Open Source</div>
             <div style={{ fontSize: "0.76rem", color: "var(--color-ink-muted)" }}>
               {project.openForContributors
                 ? "Open for engineers, researchers & field fellows"
@@ -170,13 +181,13 @@ export function ProjectDetailModal({
             {project.openForContributors ? (
               <button
                 type="button"
-                className="ni-btn ni-btn--primary"
+                className="pillar-btn pillar-btn--primary"
                 onClick={() => setJoined(true)}
               >
                 {joined ? "✓ Fellowship Requested" : "Join as Contributor"}
               </button>
             ) : null}
-            <button type="button" className="ni-btn" onClick={onClose}>
+            <button type="button" className="pillar-btn" onClick={onClose}>
               Done
             </button>
           </div>

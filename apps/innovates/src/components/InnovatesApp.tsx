@@ -1,7 +1,7 @@
 "use client";
 
 import { AccountBadge } from "@nepal-in-motion/auth";
-import type { PlatformLocale } from "@nepal-in-motion/shared";
+import { getEcosystemUrls, type PlatformLocale } from "@nepal-in-motion/shared";
 import { useEffect, useMemo, useState } from "react";
 import { INITIAL_LABS, INITIAL_PROJECTS } from "../data/seedCatalog";
 import {
@@ -19,14 +19,12 @@ import { SubmitProjectForm } from "./SubmitProjectForm";
 
 type ActiveTab = "projects" | "labs" | "submit";
 
-const PORTAL_APP_URL =
-  process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:5170";
-const INVITES_APP_URL =
-  process.env.NEXT_PUBLIC_INVITES_APP_URL ?? "http://localhost:5174";
-const WALKS_APP_URL =
-  process.env.NEXT_PUBLIC_WALKS_APP_URL ?? "http://localhost:5173";
-const MAKES_APP_URL =
-  process.env.NEXT_PUBLIC_MAKES_APP_URL ?? "http://localhost:5176";
+const {
+  portal: PORTAL_APP_URL,
+  invites: INVITES_APP_URL,
+  walks: WALKS_APP_URL,
+  makes: MAKES_APP_URL
+} = getEcosystemUrls();
 
 export function InnovatesApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("projects");
@@ -89,15 +87,15 @@ export function InnovatesApp() {
   );
 
   return (
-    <div className="ni-shell">
-      <header className="ni-topbar">
-        <div className="ni-topbar-inner">
+    <div className="pillar-shell">
+      <header className="pillar-topbar">
+        <div className="pillar-topbar-inner">
           <button
             type="button"
-            className="ni-brand"
+            className="pillar-brand"
             onClick={() => setActiveTab("projects")}
           >
-            <span className="ni-brand-mark" aria-hidden="true">
+            <span className="pillar-brand-mark" aria-hidden="true">
               NI
             </span>
             <span>
@@ -114,43 +112,43 @@ export function InnovatesApp() {
             </span>
           </button>
 
-          <nav className="ni-nav" aria-label="Nepal Innovates navigation">
+          <nav className="pillar-nav" aria-label="Nepal Innovates navigation">
             <button
               type="button"
-              className={`ni-nav-btn ${activeTab === "projects" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "projects" ? "active" : ""}`}
               onClick={() => setActiveTab("projects")}
             >
               {locale === "ne" ? "खुला परियोजनाहरू" : "Open Projects"}
             </button>
             <button
               type="button"
-              className={`ni-nav-btn ${activeTab === "labs" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "labs" ? "active" : ""}`}
               onClick={() => setActiveTab("labs")}
             >
               {locale === "ne" ? "अनुसन्धान ल्याबहरू" : "Research Labs"}
             </button>
             <button
               type="button"
-              className={`ni-nav-btn ${activeTab === "submit" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "submit" ? "active" : ""}`}
               onClick={() => setActiveTab("submit")}
             >
               {locale === "ne" ? "+ परियोजना थप्नुहोस्" : "+ Publish Project"}
             </button>
-            <a className="ni-nav-btn" href={PORTAL_APP_URL}>
+            <a className="pillar-nav-btn" href={PORTAL_APP_URL}>
               Nepal in Motion
             </a>
-            <a className="ni-nav-btn" href={INVITES_APP_URL}>
+            <a className="pillar-nav-btn" href={INVITES_APP_URL}>
               Invites
             </a>
-            <a className="ni-nav-btn" href={WALKS_APP_URL}>
+            <a className="pillar-nav-btn" href={WALKS_APP_URL}>
               Walks
             </a>
-            <a className="ni-nav-btn" href={MAKES_APP_URL}>
+            <a className="pillar-nav-btn" href={MAKES_APP_URL}>
               Makes
             </a>
             <button
               type="button"
-              className="ni-nav-btn"
+              className="pillar-nav-btn"
               onClick={() => setLocale((prev) => (prev === "en" ? "ne" : "en"))}
             >
               {locale === "en" ? "नेपाली" : "English"}
@@ -160,10 +158,10 @@ export function InnovatesApp() {
         </div>
       </header>
 
-      <main className="ni-main">
-        <section className="ni-hero">
+      <main className="pillar-main">
+        <section className="pillar-hero">
           <div>
-            <span className="ni-hero-kicker">
+            <span className="pillar-hero-kicker">
               Open-Source Hardware &amp; Civic R&amp;D · All 7 Provinces
             </span>
             <h1>
@@ -177,16 +175,16 @@ export function InnovatesApp() {
                 : "Collaborative hub for open-source Nepali tooling, low-power mountain telemetry, flood early-warning pilots, and builder fellowships."}
             </p>
           </div>
-          <div className="ni-stats" aria-label="Innovation highlights">
-            <div className="ni-stat">
+          <div className="pillar-stats" aria-label="Innovation highlights">
+            <div className="pillar-stat">
               <strong>{projects.length}</strong>
               <span>Open Projects</span>
             </div>
-            <div className="ni-stat">
+            <div className="pillar-stat">
               <strong>{labs.length}</strong>
               <span>Field Labs</span>
             </div>
-            <div className="ni-stat">
+            <div className="pillar-stat">
               <strong>{totalActivePilots}</strong>
               <span>Active Pilots</span>
             </div>
@@ -194,10 +192,10 @@ export function InnovatesApp() {
         </section>
 
         {activeTab !== "submit" ? (
-          <div className="ni-controls" role="search">
+          <div className="pillar-controls" role="search">
             <input
               type="search"
-              className="ni-input"
+              className="pillar-input"
               aria-label="Search Nepali R&D projects and labs"
               placeholder="Search LoRa, Nepali ASR, flood gauge, landslide, solar cold-room..."
               value={query}
@@ -205,7 +203,7 @@ export function InnovatesApp() {
             />
             {activeTab === "projects" ? (
               <select
-                className="ni-select"
+                className="pillar-select"
                 aria-label="Filter by domain"
                 value={domain}
                 onChange={(e) =>
@@ -223,7 +221,7 @@ export function InnovatesApp() {
               </select>
             ) : null}
             <select
-              className="ni-select"
+              className="pillar-select"
               aria-label="Filter by province"
               value={province}
               onChange={(e) =>
@@ -238,7 +236,7 @@ export function InnovatesApp() {
               ))}
             </select>
             {activeTab === "projects" ? (
-              <label className="ni-checkbox">
+              <label className="pillar-checkbox">
                 <input
                   type="checkbox"
                   checked={openContributorsOnly}
@@ -252,24 +250,24 @@ export function InnovatesApp() {
 
         {activeTab === "projects" ? (
           filteredProjects.length > 0 ? (
-            <section className="ni-grid" data-testid="projects-grid">
+            <section className="pillar-grid" data-testid="projects-grid">
               {filteredProjects.map((project) => {
                 const lab = labsById.get(project.labId);
                 return (
-                  <article key={project.id} className="ni-card">
+                  <article key={project.id} className="pillar-card">
                     <div
-                      className="ni-card-accent"
+                      className="pillar-card-accent"
                       style={{ backgroundColor: project.accentColor }}
                     />
-                    <div className="ni-card-body">
-                      <div className="ni-card-meta">
+                    <div className="pillar-card-body">
+                      <div className="pillar-card-meta">
                         <span>{DOMAIN_LABELS[project.domain][locale]}</span>
                         <span>
                           {project.district}, {project.province}
                         </span>
                       </div>
-                      <h2 className="ni-card-title">{project.title[locale]}</h2>
-                      <p className="ni-card-summary">
+                      <h2 className="pillar-card-title">{project.title[locale]}</h2>
+                      <p className="pillar-card-summary">
                         {project.summary[locale]}
                       </p>
                       {lab ? (
@@ -283,23 +281,23 @@ export function InnovatesApp() {
                           {lab.name[locale]}
                         </div>
                       ) : null}
-                      <div className="ni-badges">
-                        <span className="ni-badge ni-badge--amber">
+                      <div className="pillar-badges">
+                        <span className="pillar-badge pillar-badge--amber">
                           {project.maturity}
                         </span>
                         {project.techStack.slice(0, 3).map((tech) => (
-                          <span key={tech} className="ni-badge">
+                          <span key={tech} className="pillar-badge">
                             {tech}
                           </span>
                         ))}
                       </div>
-                      <div className="ni-card-footer">
-                        <span className="ni-meta-strong">
+                      <div className="pillar-card-footer">
+                        <span className="pillar-meta-strong">
                           {project.license} · {project.activePilots} pilots
                         </span>
                         <button
                           type="button"
-                          className="ni-btn ni-btn--primary"
+                          className="pillar-btn pillar-btn--primary"
                           onClick={() => setSelectedProject(project)}
                         >
                           Inspect Lab
@@ -311,7 +309,7 @@ export function InnovatesApp() {
               })}
             </section>
           ) : (
-            <div className="ni-form-card">
+            <div className="pillar-form-card">
               <p style={{ margin: 0 }}>
                 No projects match your current filters. Try clearing search or
                 selecting all provinces.
@@ -321,14 +319,14 @@ export function InnovatesApp() {
         ) : null}
 
         {activeTab === "labs" ? (
-          <section className="ni-grid" data-testid="labs-grid">
+          <section className="pillar-grid" data-testid="labs-grid">
             {filteredLabs.map((lab) => {
               const count = projects.filter((p) => p.labId === lab.id).length;
               const isHighlighted = highlightedLabId === lab.id;
               return (
                 <article
                   key={lab.id}
-                  className="ni-card"
+                  className="pillar-card"
                   style={
                     isHighlighted
                       ? { outline: "2px solid var(--pillar-accent)" }
@@ -336,32 +334,32 @@ export function InnovatesApp() {
                   }
                 >
                   <div
-                    className="ni-card-accent"
+                    className="pillar-card-accent"
                     style={{ backgroundColor: "var(--pillar-accent)" }}
                   />
-                  <div className="ni-card-body">
-                    <div className="ni-card-meta">
+                  <div className="pillar-card-body">
+                    <div className="pillar-card-meta">
                       <span>{lab.type}</span>
                       <span>
                         {lab.district}, {lab.province}
                       </span>
                     </div>
-                    <h2 className="ni-card-title">{lab.name[locale]}</h2>
-                    <p className="ni-card-summary">{lab.mission[locale]}</p>
-                    <div className="ni-badges">
-                      <span className="ni-badge ni-badge--amber">
+                    <h2 className="pillar-card-title">{lab.name[locale]}</h2>
+                    <p className="pillar-card-summary">{lab.mission[locale]}</p>
+                    <div className="pillar-badges">
+                      <span className="pillar-badge pillar-badge--amber">
                         Est. {lab.foundedYear}
                       </span>
-                      <span className="ni-badge">
+                      <span className="pillar-badge">
                         {lab.contributors} contributors
                       </span>
                       {lab.focusTags.map((tag) => (
-                        <span key={tag} className="ni-badge">
+                        <span key={tag} className="pillar-badge">
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <div className="ni-card-footer">
+                    <div className="pillar-card-footer">
                       <span
                         style={{
                           fontSize: "0.82rem",
@@ -373,7 +371,7 @@ export function InnovatesApp() {
                       </span>
                       <button
                         type="button"
-                        className="ni-btn ni-btn--primary"
+                        className="pillar-btn pillar-btn--primary"
                         onClick={() => {
                           setQuery(lab.district);
                           setActiveTab("projects");
@@ -405,7 +403,7 @@ export function InnovatesApp() {
         ) : null}
       </main>
 
-      <footer className="ni-footer">
+      <footer className="pillar-footer">
         Nepal Innovates · Part of the Nepal in Motion (nepalinmotion.com)
         ecosystem — open-source civic tech, mountain telemetry, and R&amp;D
         fellowships across Nepal.

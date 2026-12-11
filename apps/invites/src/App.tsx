@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AccountBadge } from "@nepal-in-motion/auth";
 import {
+  getEcosystemUrls,
   NEPAL_EMERGENCY_NUMBERS,
   type EmergencyContact,
   type EventListing,
@@ -23,14 +24,11 @@ import {
 
 type ActiveTab = "discover" | "host" | "admin";
 
-const PORTAL_APP_URL =
-  process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:5170";
-const WALKS_APP_URL =
-  process.env.NEXT_PUBLIC_WALKS_APP_URL ??
-  process.env.NEXT_PUBLIC_WALK_APP_URL ??
-  "http://localhost:5173";
-const MAKES_APP_URL =
-  process.env.NEXT_PUBLIC_MAKES_APP_URL ?? "http://localhost:5176";
+const {
+  portal: PORTAL_APP_URL,
+  walks: WALKS_APP_URL,
+  makes: MAKES_APP_URL
+} = getEcosystemUrls();
 
 export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("discover");

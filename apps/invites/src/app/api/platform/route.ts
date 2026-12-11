@@ -3,6 +3,6 @@ import { getPlatformSnapshot } from "../../../server/platformStore";
 
 export const dynamic = "force-dynamic";
 
-export function GET() {
-  return NextResponse.json(getPlatformSnapshot());
+export async function GET() {
+  return NextResponse.json(await getPlatformSnapshot());
 }

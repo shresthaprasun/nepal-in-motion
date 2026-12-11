@@ -1,3 +1,12 @@
+import {
+  type LocalizedLabel,
+  matchesSearchQuery,
+  NEPAL_PROVINCES,
+  type NepalProvince
+} from "@nepal-in-motion/shared";
+
+export { NEPAL_PROVINCES, type LocalizedLabel, type NepalProvince };
+
 export type InnovationDomain =
   | "climate-telemetry"
   | "civic-tech"
@@ -5,15 +14,6 @@ export type InnovationDomain =
   | "agri-iot"
   | "open-hardware"
   | "disaster-resilience";
-
-export type NepalProvince =
-  | "Koshi"
-  | "Madhesh"
-  | "Bagmati"
-  | "Gandaki"
-  | "Lumbini"
-  | "Karnali"
-  | "Sudurpashchim";
 
 export type LabType =
   | "Climate Field Lab"
@@ -26,11 +26,6 @@ export type ProjectMaturity =
   | "Prototype"
   | "Field Pilot"
   | "Production Open-Source";
-
-export interface LocalizedLabel {
-  en: string;
-  ne: string;
-}
 
 export interface ResearchLab {
   id: string;
@@ -74,7 +69,6 @@ export function filterProjects(
   labsById: Map<string, ResearchLab>,
   filter: ProjectsFilter
 ): InnovationProject[] {
-  const q = filter.query?.trim().toLowerCase() ?? "";
   return projects.filter((item) => {
     if (filter.domain && filter.domain !== "all" && item.domain !== filter.domain) {
       return false;
@@ -85,9 +79,8 @@ export function filterProjects(
     if (filter.openContributorsOnly && !item.openForContributors) {
       return false;
     }
-    if (!q) return true;
     const lab = labsById.get(item.labId);
-    const haystack = [
+    return matchesSearchQuery(filter.query, [
       item.title.en,
       item.title.ne,
       item.district,
@@ -97,12 +90,9 @@ export function filterProjects(
       item.summary.en,
       item.fieldNotes,
       ...item.techStack,
-      lab?.name.en ?? "",
-      lab?.name.ne ?? ""
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+      lab?.name.en,
+      lab?.name.ne
+    ]);
   });
 }
 
@@ -111,11 +101,9 @@ export function filterLabs(
   query: string,
   province: NepalProvince | "all"
 ): ResearchLab[] {
-  const q = query.trim().toLowerCase();
   return labs.filter((lab) => {
     if (province !== "all" && lab.province !== province) return false;
-    if (!q) return true;
-    const haystack = [
+    return matchesSearchQuery(query, [
       lab.name.en,
       lab.name.ne,
       lab.type,
@@ -123,10 +111,7 @@ export function filterLabs(
       lab.province,
       lab.mission.en,
       ...lab.focusTags
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+    ]);
   });
 }
 
@@ -138,13 +123,3 @@ export const DOMAIN_LABELS: Record<InnovationDomain, LocalizedLabel> = {
   "open-hardware": { en: "Open Hardware & Solar", ne: "खुला हार्डवेयर र सौर्य" },
   "disaster-resilience": { en: "Early Warning & Resilience", ne: "विपद् पूर्वसूचना" }
 };
-
-export const NEPAL_PROVINCES: NepalProvince[] = [
-  "Koshi",
-  "Madhesh",
-  "Bagmati",
-  "Gandaki",
-  "Lumbini",
-  "Karnali",
-  "Sudurpashchim"
-];

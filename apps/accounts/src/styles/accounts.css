@@ -165,13 +165,13 @@ body {
   text-decoration: none;
 }
 
-.accounts-btn:hover:not(:disabled) {
-  background: var(--color-bg-elevated);
-}
-
 .accounts-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.accounts-btn:hover:not(:disabled) {
+  background: var(--color-bg-elevated);
 }
 
 .accounts-btn--primary {

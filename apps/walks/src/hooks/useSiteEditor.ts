@@ -593,7 +593,7 @@ export function useSiteEditor({
       setHasEditorDraft(true);
     }
     setEditorFormMode(null);
-  }, [bundle]);
+  }, [bundle, setHasEditorDraft]);
 
   const handleCloseForm = useCallback(() => {
     setEditorFormMode(null);

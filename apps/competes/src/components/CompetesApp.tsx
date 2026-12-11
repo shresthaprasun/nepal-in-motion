@@ -1,7 +1,7 @@
 "use client";
 
 import { AccountBadge } from "@nepal-in-motion/auth";
-import type { PlatformLocale } from "@nepal-in-motion/shared";
+import { getEcosystemUrls, type PlatformLocale } from "@nepal-in-motion/shared";
 import { useEffect, useMemo, useState } from "react";
 import { INITIAL_COMPETITIONS, INITIAL_ORGANIZERS } from "../data/seedCatalog";
 import {
@@ -19,14 +19,12 @@ import { SubmitCompetitionForm } from "./SubmitCompetitionForm";
 
 type ActiveTab = "competitions" | "organizers" | "submit";
 
-const PORTAL_APP_URL =
-  process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:5170";
-const INVITES_APP_URL =
-  process.env.NEXT_PUBLIC_INVITES_APP_URL ?? "http://localhost:5174";
-const WALKS_APP_URL =
-  process.env.NEXT_PUBLIC_WALKS_APP_URL ?? "http://localhost:5173";
-const MAKES_APP_URL =
-  process.env.NEXT_PUBLIC_MAKES_APP_URL ?? "http://localhost:5176";
+const {
+  portal: PORTAL_APP_URL,
+  invites: INVITES_APP_URL,
+  walks: WALKS_APP_URL,
+  makes: MAKES_APP_URL
+} = getEcosystemUrls();
 
 export function CompetesApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("competitions");
@@ -92,15 +90,15 @@ export function CompetesApp() {
   }, [competitions]);
 
   return (
-    <div className="nc-shell">
-      <header className="nc-topbar">
-        <div className="nc-topbar-inner">
+    <div className="pillar-shell">
+      <header className="pillar-topbar">
+        <div className="pillar-topbar-inner">
           <button
             type="button"
-            className="nc-brand"
+            className="pillar-brand"
             onClick={() => setActiveTab("competitions")}
           >
-            <span className="nc-brand-mark" aria-hidden="true">
+            <span className="pillar-brand-mark" aria-hidden="true">
               NC
             </span>
             <span>
@@ -117,43 +115,43 @@ export function CompetesApp() {
             </span>
           </button>
 
-          <nav className="nc-nav" aria-label="Nepal Competes navigation">
+          <nav className="pillar-nav" aria-label="Nepal Competes navigation">
             <button
               type="button"
-              className={`nc-nav-btn ${activeTab === "competitions" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "competitions" ? "active" : ""}`}
               onClick={() => setActiveTab("competitions")}
             >
               {locale === "ne" ? "प्रतियोगिताहरू" : "Competitions"}
             </button>
             <button
               type="button"
-              className={`nc-nav-btn ${activeTab === "organizers" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "organizers" ? "active" : ""}`}
               onClick={() => setActiveTab("organizers")}
             >
               {locale === "ne" ? "आयोजक र लिग" : "Organizers & Leagues"}
             </button>
             <button
               type="button"
-              className={`nc-nav-btn ${activeTab === "submit" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "submit" ? "active" : ""}`}
               onClick={() => setActiveTab("submit")}
             >
               {locale === "ne" ? "+ प्रतियोगिता थप्नुहोस्" : "+ Host Event"}
             </button>
-            <a className="nc-nav-btn" href={PORTAL_APP_URL}>
+            <a className="pillar-nav-btn" href={PORTAL_APP_URL}>
               Nepal in Motion
             </a>
-            <a className="nc-nav-btn" href={INVITES_APP_URL}>
+            <a className="pillar-nav-btn" href={INVITES_APP_URL}>
               Invites
             </a>
-            <a className="nc-nav-btn" href={WALKS_APP_URL}>
+            <a className="pillar-nav-btn" href={WALKS_APP_URL}>
               Walks
             </a>
-            <a className="nc-nav-btn" href={MAKES_APP_URL}>
+            <a className="pillar-nav-btn" href={MAKES_APP_URL}>
               Makes
             </a>
             <button
               type="button"
-              className="nc-nav-btn"
+              className="pillar-nav-btn"
               onClick={() => setLocale((prev) => (prev === "en" ? "ne" : "en"))}
             >
               {locale === "en" ? "नेपाली" : "English"}
@@ -163,10 +161,10 @@ export function CompetesApp() {
         </div>
       </header>
 
-      <main className="nc-main">
-        <section className="nc-hero">
+      <main className="pillar-main">
+        <section className="pillar-hero">
           <div>
-            <span className="nc-hero-kicker">
+            <span className="pillar-hero-kicker">
               Verified Leaderboards · All 7 Provinces of Nepal
             </span>
             <h1>
@@ -180,16 +178,16 @@ export function CompetesApp() {
                 : "Unified registration, verified timing and leaderboards, and transparent sponsor prize pools for athletes, builders, and campus teams."}
             </p>
           </div>
-          <div className="nc-stats" aria-label="Competition highlights">
-            <div className="nc-stat">
+          <div className="pillar-stats" aria-label="Competition highlights">
+            <div className="pillar-stat">
               <strong>{competitions.length}</strong>
               <span>Active Events</span>
             </div>
-            <div className="nc-stat">
+            <div className="pillar-stat">
               <strong>{organizers.length}</strong>
               <span>Verified Leagues</span>
             </div>
-            <div className="nc-stat">
+            <div className="pillar-stat">
               <strong>NPR {totalPrizeLakhs}L</strong>
               <span>Prize Pools</span>
             </div>
@@ -197,10 +195,10 @@ export function CompetesApp() {
         </section>
 
         {activeTab !== "submit" ? (
-          <div className="nc-controls" role="search">
+          <div className="pillar-controls" role="search">
             <input
               type="search"
-              className="nc-input"
+              className="pillar-input"
               aria-label="Search Nepali competitions and organizers"
               placeholder="Search Khumbu SkyRace, hackathon, cycling, Rara, esports..."
               value={query}
@@ -208,7 +206,7 @@ export function CompetesApp() {
             />
             {activeTab === "competitions" ? (
               <select
-                className="nc-select"
+                className="pillar-select"
                 aria-label="Filter by category"
                 value={category}
                 onChange={(e) =>
@@ -226,7 +224,7 @@ export function CompetesApp() {
               </select>
             ) : null}
             <select
-              className="nc-select"
+              className="pillar-select"
               aria-label="Filter by province"
               value={province}
               onChange={(e) =>
@@ -241,7 +239,7 @@ export function CompetesApp() {
               ))}
             </select>
             {activeTab === "competitions" ? (
-              <label className="nc-checkbox">
+              <label className="pillar-checkbox">
                 <input
                   type="checkbox"
                   checked={openOnly}
@@ -255,24 +253,24 @@ export function CompetesApp() {
 
         {activeTab === "competitions" ? (
           filteredCompetitions.length > 0 ? (
-            <section className="nc-grid" data-testid="competitions-grid">
+            <section className="pillar-grid" data-testid="competitions-grid">
               {filteredCompetitions.map((comp) => {
                 const org = organizersById.get(comp.organizerId);
                 return (
-                  <article key={comp.id} className="nc-card">
+                  <article key={comp.id} className="pillar-card">
                     <div
-                      className="nc-card-accent"
+                      className="pillar-card-accent"
                       style={{ backgroundColor: comp.accentColor }}
                     />
-                    <div className="nc-card-body">
-                      <div className="nc-card-meta">
+                    <div className="pillar-card-body">
+                      <div className="pillar-card-meta">
                         <span>{CATEGORY_LABELS[comp.category][locale]}</span>
                         <span>
                           {comp.district}, {comp.province}
                         </span>
                       </div>
-                      <h2 className="nc-card-title">{comp.title[locale]}</h2>
-                      <p className="nc-card-summary">{comp.summary[locale]}</p>
+                      <h2 className="pillar-card-title">{comp.title[locale]}</h2>
+                      <p className="pillar-card-summary">{comp.summary[locale]}</p>
                       {org ? (
                         <div
                           style={{
@@ -284,23 +282,23 @@ export function CompetesApp() {
                           {comp.dateLabel} · {org.name[locale]}
                         </div>
                       ) : null}
-                      <div className="nc-badges">
-                        <span className="nc-badge nc-badge--amber">
+                      <div className="pillar-badges">
+                        <span className="pillar-badge pillar-badge--amber">
                           {comp.format}
                         </span>
                         {comp.highlights.map((h) => (
-                          <span key={h} className="nc-badge">
+                          <span key={h} className="pillar-badge">
                             {h}
                           </span>
                         ))}
                       </div>
-                      <div className="nc-card-footer">
-                        <span className="nc-price">
+                      <div className="pillar-card-footer">
+                        <span className="pillar-price">
                           Pool NPR {comp.prizePoolNpr.toLocaleString("en-US")}
                         </span>
                         <button
                           type="button"
-                          className="nc-btn nc-btn--primary"
+                          className="pillar-btn pillar-btn--primary"
                           onClick={() => setSelectedCompetition(comp)}
                         >
                           {comp.status === "open"
@@ -314,7 +312,7 @@ export function CompetesApp() {
               })}
             </section>
           ) : (
-            <div className="nc-form-card">
+            <div className="pillar-form-card">
               <p style={{ margin: 0 }}>
                 No competitions match your current filters. Try clearing search
                 or selecting all provinces.
@@ -324,7 +322,7 @@ export function CompetesApp() {
         ) : null}
 
         {activeTab === "organizers" ? (
-          <section className="nc-grid" data-testid="organizers-grid">
+          <section className="pillar-grid" data-testid="organizers-grid">
             {filteredOrganizers.map((org) => {
               const count = competitions.filter(
                 (c) => c.organizerId === org.id
@@ -333,7 +331,7 @@ export function CompetesApp() {
               return (
                 <article
                   key={org.id}
-                  className="nc-card"
+                  className="pillar-card"
                   style={
                     isHighlighted
                       ? { outline: "2px solid var(--pillar-accent)" }
@@ -341,32 +339,32 @@ export function CompetesApp() {
                   }
                 >
                   <div
-                    className="nc-card-accent"
+                    className="pillar-card-accent"
                     style={{ backgroundColor: "var(--pillar-accent)" }}
                   />
-                  <div className="nc-card-body">
-                    <div className="nc-card-meta">
+                  <div className="pillar-card-body">
+                    <div className="pillar-card-meta">
                       <span>{org.type}</span>
                       <span>
                         {org.district}, {org.province}
                       </span>
                     </div>
-                    <h2 className="nc-card-title">{org.name[locale]}</h2>
-                    <p className="nc-card-summary">{org.story[locale]}</p>
-                    <div className="nc-badges">
-                      <span className="nc-badge nc-badge--amber">
+                    <h2 className="pillar-card-title">{org.name[locale]}</h2>
+                    <p className="pillar-card-summary">{org.story[locale]}</p>
+                    <div className="pillar-badges">
+                      <span className="pillar-badge pillar-badge--amber">
                         Est. {org.foundedYear}
                       </span>
-                      <span className="nc-badge">
+                      <span className="pillar-badge">
                         {org.eventsHosted} events hosted
                       </span>
                       {org.certifications.map((cert) => (
-                        <span key={cert} className="nc-badge nc-badge--teal">
+                        <span key={cert} className="pillar-badge pillar-badge--teal">
                           {cert}
                         </span>
                       ))}
                     </div>
-                    <div className="nc-card-footer">
+                    <div className="pillar-card-footer">
                       <span
                         style={{
                           fontSize: "0.82rem",
@@ -378,7 +376,7 @@ export function CompetesApp() {
                       </span>
                       <button
                         type="button"
-                        className="nc-btn nc-btn--teal"
+                        className="pillar-btn pillar-btn--teal"
                         onClick={() => {
                           setQuery(org.district);
                           setActiveTab("competitions");
@@ -410,7 +408,7 @@ export function CompetesApp() {
         ) : null}
       </main>
 
-      <footer className="nc-footer">
+      <footer className="pillar-footer">
         Nepal Competes · Part of the Nepal in Motion (nepalinmotion.com)
         ecosystem — verified timing, leaderboards, and national challenges
         across Nepal.

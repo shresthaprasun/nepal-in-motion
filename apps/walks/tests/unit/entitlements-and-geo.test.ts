@@ -226,11 +226,11 @@ describe("open editor access without authorization", () => {
   it("allows editing any site without a stored capability and builds open edit URLs", () => {
     expect(canEditSite(null, "pashupati")).toBe(true);
     expect(canEditSite(null, "custom-site")).toBe(true);
-    expect(buildOpenEditUrl("pashupati", "https://walk.nepalinvites.test")).toBe(
-      "https://walk.nepalinvites.test/pashupati?edit=1"
+    expect(buildOpenEditUrl("pashupati", "https://walk.nepalinmotion.test")).toBe(
+      "https://walk.nepalinmotion.test/pashupati?edit=1"
     );
-    expect(buildOpenEditUrl("*", "https://walk.nepalinvites.test")).toBe(
-      "https://walk.nepalinvites.test/pashupati?edit=1"
+    expect(buildOpenEditUrl("*", "https://walk.nepalinmotion.test")).toBe(
+      "https://walk.nepalinmotion.test/pashupati?edit=1"
     );
   });
 });

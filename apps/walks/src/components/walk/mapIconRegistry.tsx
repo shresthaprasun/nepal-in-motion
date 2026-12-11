@@ -86,7 +86,6 @@ export function renderHeritageIcon(
       return <WarningIcon size={size} />;
     case "star":
       return <StarIcon size={size} />;
-    case "number":
     default:
       return <span>{orderFallback ?? "#"}</span>;
   }

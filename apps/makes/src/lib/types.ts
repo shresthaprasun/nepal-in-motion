@@ -1,3 +1,12 @@
+import {
+  type LocalizedLabel,
+  matchesSearchQuery,
+  NEPAL_PROVINCES,
+  type NepalProvince
+} from "@nepal-in-motion/shared";
+
+export { NEPAL_PROVINCES, type LocalizedLabel, type NepalProvince };
+
 export type GoodCategory =
   | "textiles"
   | "food-tea"
@@ -6,26 +15,12 @@ export type GoodCategory =
   | "tech-design"
   | "apparel";
 
-export type NepalProvince =
-  | "Koshi"
-  | "Madhesh"
-  | "Bagmati"
-  | "Gandaki"
-  | "Lumbini"
-  | "Karnali"
-  | "Sudurpashchim";
-
 export type EntityType =
   | "Artisan Cooperative"
   | "Family Workshop"
   | "Social Enterprise"
   | "Independent Brand"
   | "Tech Studio";
-
-export interface LocalizedLabel {
-  en: string;
-  ne: string;
-}
 
 export interface NepaliEntity {
   id: string;
@@ -69,7 +64,6 @@ export function filterGoods(
   entitiesById: Map<string, NepaliEntity>,
   filter: GoodsFilter
 ): MadeGood[] {
-  const q = filter.query?.trim().toLowerCase() ?? "";
   return goods.filter((item) => {
     if (filter.category && filter.category !== "all" && item.category !== filter.category) {
       return false;
@@ -80,9 +74,8 @@ export function filterGoods(
     if (filter.exportOnly && !item.exportReady) {
       return false;
     }
-    if (!q) return true;
     const entity = entitiesById.get(item.entityId);
-    const haystack = [
+    return matchesSearchQuery(filter.query, [
       item.title.en,
       item.title.ne,
       item.district,
@@ -91,12 +84,9 @@ export function filterGoods(
       item.craftStory,
       ...item.materials,
       ...item.originBadges,
-      entity?.name.en ?? "",
-      entity?.name.ne ?? ""
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+      entity?.name.en,
+      entity?.name.ne
+    ]);
   });
 }
 
@@ -105,11 +95,9 @@ export function filterEntities(
   query: string,
   province: NepalProvince | "all"
 ): NepaliEntity[] {
-  const q = query.trim().toLowerCase();
   return entities.filter((entity) => {
     if (province !== "all" && entity.province !== province) return false;
-    if (!q) return true;
-    const haystack = [
+    return matchesSearchQuery(query, [
       entity.name.en,
       entity.name.ne,
       entity.type,
@@ -117,10 +105,7 @@ export function filterEntities(
       entity.province,
       entity.story.en,
       ...entity.certifications
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+    ]);
   });
 }
 
@@ -132,13 +117,3 @@ export const CATEGORY_LABELS: Record<GoodCategory, LocalizedLabel> = {
   "tech-design": { en: "Tech & Design", ne: "प्रविधि र डिजाइन" },
   apparel: { en: "Apparel & Gear", ne: "पहिरन र गियर" }
 };
-
-export const NEPAL_PROVINCES: NepalProvince[] = [
-  "Koshi",
-  "Madhesh",
-  "Bagmati",
-  "Gandaki",
-  "Lumbini",
-  "Karnali",
-  "Sudurpashchim"
-];

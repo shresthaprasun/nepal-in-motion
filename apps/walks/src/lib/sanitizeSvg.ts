@@ -38,7 +38,7 @@ export function parseAndSanitizeSvg(
   const parser = new DOMParser();
   const doc = parser.parseFromString(rawSvg, "image/svg+xml");
   const svgEl = doc.documentElement;
-  if (!svgEl || svgEl.tagName.toLowerCase() !== "svg") {
+  if (svgEl?.tagName.toLowerCase() !== "svg") {
     return null;
   }
 

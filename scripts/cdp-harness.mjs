@@ -126,7 +126,7 @@ export class PipeCDPClient {
     const id = this.nextId++;
     const payload = { id, method, params };
     if (sessionId) payload.sessionId = sessionId;
-    this.cdpOut.write(JSON.stringify(payload) + "\0");
+    this.cdpOut.write(`${JSON.stringify(payload)}\0`);
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
     });

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   resolveRouteNodes,
@@ -14,7 +13,6 @@ import {
   CheckCircleIcon,
   CopyIcon,
   OfflineIcon,
-  TempleIcon,
   WarningIcon
 } from "../components/icons";
 import { AudioPlayerBar } from "../components/walk/AudioPlayerBar";
@@ -24,26 +22,21 @@ import { HeritageMap } from "../components/walk/HeritageMap";
 import { PaywallModal } from "../components/walk/PaywallModal";
 import { SiteHeader } from "../components/walk/SiteHeader";
 import { SiteSearchBar } from "../components/walk/SiteSearchBar";
+import {
+  SiteLoadingView,
+  SiteNotFoundView
+} from "../components/walk/SiteStatusViews";
 import { StopInspector } from "../components/walk/StopInspector";
 import { useSiteEditor } from "../hooks/useSiteEditor";
+import { useSiteRuntimeEffects } from "../hooks/useSiteRuntimeEffects";
 import { useSiteSearch } from "../hooks/useSiteSearch";
 import { trackEvent } from "../lib/analytics";
 import { useAudioEngine } from "../lib/audioEngine";
-import { canEditSite, resolveEditorCapability } from "../lib/editorAuth";
 import { applyEditorDraft, loadEditorDraft } from "../lib/editorStorage";
+import { getAffiliateRef } from "../lib/entitlementClient";
+import { requestCurrentPosition, type GeoState } from "../lib/geolocation";
 import {
-  getAffiliateRef,
-  processUrlEntitlement
-} from "../lib/entitlementClient";
-import {
-  requestCurrentPosition,
-  watchSitePosition,
-  type GeoState
-} from "../lib/geolocation";
-import {
-  cacheRemainingUnlockedAudio,
   getOfflineMetadata,
-  isOfflineSaved,
   type OfflineSiteMetadata
 } from "../lib/offlineCache";
 import {
@@ -103,7 +96,6 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
   } | null>(null);
 
   const baseBundleRef = useRef<SiteBundle | null>(null);
-  const unlockedTokenRef = useRef<string | null>(null);
 
   const handleEnterEditorMode = useCallback(() => {
     setInspectorOpen(false);
@@ -184,17 +176,20 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
     onEnterEditorMode: handleEnterEditorMode
   });
 
-  // Online / offline network status listener
-  useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-    return () => {
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-    };
-  }, []);
+  useSiteRuntimeEffects({
+    siteId,
+    searchString,
+    bundle,
+    isUnlocked,
+    setIsOnline,
+    setIsUnlocked,
+    setUnlockToastMagicLink,
+    setCopiedLink,
+    setEditorMode,
+    setEditorCapability,
+    setOfflineMeta,
+    setGeoState
+  });
 
   // Load site bundle from config pack
   useEffect(() => {
@@ -243,83 +238,7 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
     return () => {
       cancelled = true;
     };
-  }, [siteId]);
-
-  // Process URL ?session_id= / ?token= / stored entitlement (monetization disabled: all stops unlocked)
-  useEffect(() => {
-    let cancelled = false;
-    processUrlEntitlement(siteId, searchString).then((res) => {
-      if (cancelled) return;
-      setIsUnlocked(true);
-      if (
-        res.justUnlocked &&
-        res.magicLink &&
-        res.token &&
-        unlockedTokenRef.current !== res.token
-      ) {
-        unlockedTokenRef.current = res.token;
-        setUnlockToastMagicLink(res.magicLink);
-        setCopiedLink(false);
-        trackEvent("pass_unlock", {
-          siteId,
-          ref: getAffiliateRef()
-        });
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [siteId, searchString]);
-
-  // Process passwordless editor capability (?edit=1 / ?edit_token= / ?admin_key= / stored)
-  useEffect(() => {
-    let cancelled = false;
-    const params = new URLSearchParams(searchString);
-    if (params.get("edit") === "1") {
-      setEditorMode(true);
-    }
-    resolveEditorCapability(siteId, searchString).then((res) => {
-      if (cancelled) return;
-      setEditorCapability(res.capability);
-      if (res.justActivatedFromLink && canEditSite(res.capability, siteId)) {
-        setEditorMode(true);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [siteId, searchString]);
-
-  // Automatically download remaining audio when unlocked and offline mode is enabled
-  useEffect(() => {
-    if (!bundle || !isUnlocked) return;
-    if (!isOfflineSaved(bundle.config.siteId)) return;
-
-    let cancelled = false;
-    cacheRemainingUnlockedAudio(bundle)
-      .then((updated) => {
-        if (!cancelled && updated) {
-          setOfflineMeta(updated);
-        }
-      })
-      .catch(() => {
-        // Ignore background cache failures when offline
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [bundle, isUnlocked]);
-
-  // Geolocation watcher
-  useEffect(() => {
-    if (!bundle) return;
-    const stopWatch = watchSitePosition(bundle.config.geoBounds, (nextGeo) => {
-      setGeoState(nextGeo);
-    });
-    return stopWatch;
-  }, [bundle]);
+  }, [siteId, setHasEditorDraft]);
 
   const stopMap = useMemo(() => {
     const map = new Map<string, Stop>();
@@ -523,7 +442,14 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
         void audio.loadStop(stop, false);
       }
     },
-    [audio, editorMode, isUnlocked]
+    [
+      audio,
+      editorMode,
+      isUnlocked,
+      setSelectedIconId,
+      setSelectedShapeId,
+      setSelectedZoneId
+    ]
   );
 
   const handleSelectAmenity = useCallback((amenity: Amenity) => {
@@ -589,55 +515,11 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
   }, [unlockToastMagicLink]);
 
   if (loading) {
-    return (
-      <main
-        className="page-container"
-        style={{
-          minHeight: "100dvh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "12px",
-          textAlign: "center"
-        }}
-      >
-        <TempleIcon size={36} style={{ color: "var(--color-crimson)" }} />
-        <h1 style={{ fontSize: "1.35rem" }}>Loading Heritage Walk...</h1>
-        <p style={{ color: "var(--color-ink-muted)" }}>
-          Preparing map tiles, stops, and cultural notes.
-        </p>
-      </main>
-    );
+    return <SiteLoadingView />;
   }
 
   if (notFound || !bundle || !activeRoute) {
-    return (
-      <main className="page-container">
-        <div className="card" style={{ maxWidth: "560px", margin: "40px auto" }}>
-          <h1 style={{ fontSize: "1.5rem", marginBottom: "8px" }}>
-            Heritage Walk Not Found
-          </h1>
-          <p
-            style={{
-              color: "var(--color-ink-muted)",
-              marginBottom: "18px"
-            }}
-          >
-            {loadError ??
-              `We could not find an audio walk pack for "${siteId}".`}
-          </p>
-          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            <Link href="/pashupati" className="btn btn-primary">
-              Explore Pashupatinath Walk
-            </Link>
-            <Link href="/" className="btn btn-secondary">
-              Back to Heritage Hub
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
+    return <SiteNotFoundView siteId={siteId} loadError={loadError} />;
   }
 
   const inspectedStop =

@@ -1,7 +1,7 @@
 "use client";
 
 import type { PlatformLocale } from "@nepal-in-motion/shared";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CATEGORY_LABELS,
   type Competition,
@@ -25,15 +25,26 @@ export function CompetitionDetailModal({
 }: CompetitionDetailModalProps) {
   const [registered, setRegistered] = useState(false);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
     <div
-      className="nc-modal-backdrop"
+      className="pillar-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="nc-modal-title"
+      aria-labelledby="pillar-modal-title"
       data-testid="competition-detail-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="nc-modal">
+      <div className="pillar-modal">
         <div
           style={{
             display: "flex",
@@ -44,12 +55,12 @@ export function CompetitionDetailModal({
           }}
         >
           <div>
-            <span className="nc-badge nc-badge--amber">
+            <span className="pillar-badge pillar-badge--amber">
               {CATEGORY_LABELS[competition.category][locale]} ·{" "}
               {competition.district}, {competition.province}
             </span>
             <h2
-              id="nc-modal-title"
+              id="pillar-modal-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 margin: "8px 0 4px",
@@ -61,7 +72,7 @@ export function CompetitionDetailModal({
           </div>
           <button
             type="button"
-            className="nc-btn"
+            className="pillar-btn"
             aria-label="Close detail dialog"
             onClick={onClose}
           >
@@ -94,14 +105,14 @@ export function CompetitionDetailModal({
           >
             Event Highlights
           </strong>
-          <div className="nc-badges">
+          <div className="pillar-badges">
             {competition.highlights.map((item) => (
-              <span key={item} className="nc-badge">
+              <span key={item} className="pillar-badge">
                 {item}
               </span>
             ))}
             {competition.verifiedLeaderboard ? (
-              <span className="nc-badge nc-badge--teal">
+              <span className="pillar-badge pillar-badge--teal">
                 Verified Leaderboard
               </span>
             ) : null}
@@ -138,7 +149,7 @@ export function CompetitionDetailModal({
             {onSelectOrganizer ? (
               <button
                 type="button"
-                className="nc-btn"
+                className="pillar-btn"
                 onClick={() => {
                   onClose();
                   onSelectOrganizer(organizer.id);
@@ -161,7 +172,7 @@ export function CompetitionDetailModal({
           }}
         >
           <div>
-            <div className="nc-price">
+            <div className="pillar-price">
               Entry NPR {competition.entryFeeNpr.toLocaleString("en-US")}
             </div>
             <div style={{ fontSize: "0.76rem", color: "var(--color-ink-muted)" }}>
@@ -176,13 +187,13 @@ export function CompetitionDetailModal({
             {competition.status === "open" ? (
               <button
                 type="button"
-                className="nc-btn nc-btn--primary"
+                className="pillar-btn pillar-btn--primary"
                 onClick={() => setRegistered(true)}
               >
                 {registered ? "✓ Slot Reserved" : "Reserve Entry"}
               </button>
             ) : null}
-            <button type="button" className="nc-btn" onClick={onClose}>
+            <button type="button" className="pillar-btn" onClick={onClose}>
               Done
             </button>
           </div>

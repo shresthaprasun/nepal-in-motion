@@ -16,7 +16,7 @@ export interface StoredEditorCapability {
 
 export function getStoredEditorCapability(): StoredEditorCapability | null {
   const parsed = readStorageJson<StoredEditorCapability>(EDITOR_CAP_STORAGE_KEY);
-  if (parsed && parsed.token && parsed.payload) {
+  if (parsed?.token && parsed.payload) {
     if (
       typeof parsed.payload.exp === "number" &&
       Math.floor(Date.now() / 1000) > parsed.payload.exp

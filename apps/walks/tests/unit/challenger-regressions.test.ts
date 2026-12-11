@@ -142,7 +142,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(unitRes.valid).toBe(false);
 
       const apiRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/verify-session", {
+        new Request("https://walk.nepalinmotion.test/api/verify-session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ sessionId })
@@ -177,7 +177,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
     // Cross-site replay rejected on POST and GET
     for (const targetSite of ["boudhanath", "valley", "swayambhunath"]) {
       const postRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/verify-token", {
+        new Request("https://walk.nepalinmotion.test/api/verify-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: pashupatiToken, siteId: targetSite })
@@ -188,7 +188,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
 
       const getRes = await handleApiRequest(
         new Request(
-          `https://walk.nepalinvites.test/api/verify-token?token=${encodeURIComponent(pashupatiToken)}&siteId=${encodeURIComponent(targetSite)}`
+          `https://walk.nepalinmotion.test/api/verify-token?token=${encodeURIComponent(pashupatiToken)}&siteId=${encodeURIComponent(targetSite)}`
         ),
         TEST_ENV
       );
@@ -198,7 +198,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
     // Valley pass covers all sites
     for (const targetSite of ["pashupati", "boudhanath", "swayambhunath"]) {
       const res = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/verify-token", {
+        new Request("https://walk.nepalinmotion.test/api/verify-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: valleyToken, siteId: targetSite })
@@ -248,7 +248,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(verified.valid).toBe(false);
 
       const apiRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/verify-token", {
+        new Request("https://walk.nepalinmotion.test/api/verify-token", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: candidate, siteId: "pashupati" })
@@ -292,7 +292,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(check.valid).toBe(false);
 
       const apiRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/webhook/stripe", {
+        new Request("https://walk.nepalinmotion.test/api/webhook/stripe", {
           method: "POST",
           headers: { "Stripe-Signature": header },
           body: rawBody
@@ -328,7 +328,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
     const v1Part = validHeader.split(",")[1];
     const rotatedHeader = `t=${nowSec},v1=0000000000000000,${v1Part}`;
     const rotatedRes = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/webhook/stripe", {
+      new Request("https://walk.nepalinmotion.test/api/webhook/stripe", {
         method: "POST",
         headers: { "Stripe-Signature": rotatedHeader },
         body: rawBody
@@ -343,13 +343,13 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       "https://evil.attacker.example",
       "//evil.attacker.example",
       "javascript:alert(1)",
-      "https://walk.nepalinvites.test.evil.com",
+      "https://walk.nepalinmotion.test.evil.com",
       "null"
     ];
 
     for (const evil of evilOrigins) {
       const sandboxRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/checkout", {
+        new Request("https://walk.nepalinmotion.test/api/checkout", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -377,7 +377,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
         })
       );
       const stripeRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/checkout", {
+        new Request("https://walk.nepalinmotion.test/api/checkout", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -390,10 +390,10 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(stripeRes.status).toBe(200);
       const params = new URLSearchParams(capturedBody);
       expect(params.get("success_url")).toBe(
-        "https://walk.nepalinvites.test/pashupati?session_id={CHECKOUT_SESSION_ID}"
+        "https://walk.nepalinmotion.test/pashupati?session_id={CHECKOUT_SESSION_ID}"
       );
       expect(params.get("cancel_url")).toBe(
-        "https://walk.nepalinvites.test/pashupati?checkout=cancelled"
+        "https://walk.nepalinmotion.test/pashupati?checkout=cancelled"
       );
       vi.unstubAllGlobals();
     }
@@ -411,7 +411,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
 
     for (const badId of badSiteIds) {
       const checkoutRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/checkout", {
+        new Request("https://walk.nepalinmotion.test/api/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ siteId: badId })
@@ -421,7 +421,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(checkoutRes.status).toBe(400);
 
       const voteRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/vote", {
+        new Request("https://walk.nepalinmotion.test/api/vote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ siteId: badId })
@@ -431,7 +431,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
       expect(voteRes.status).toBe(400);
 
       const eventRes = await handleApiRequest(
-        new Request("https://walk.nepalinvites.test/api/event", {
+        new Request("https://walk.nepalinmotion.test/api/event", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ event: "map_view", siteId: badId })
@@ -451,7 +451,7 @@ describe("Gate 2 Challenge 1: Entitlement & Webhook Attack Probes", () => {
   it("strips PII fields and email-like ref/stopId values from /api/event logs", async () => {
     const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
     const res = await handleApiRequest(
-      new Request("https://walk.nepalinvites.test/api/event", {
+      new Request("https://walk.nepalinmotion.test/api/event", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -592,7 +592,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
 
     const sandbox = {
       self: {
-        location: { origin: "https://walk.nepalinvites.test" },
+        location: { origin: "https://walk.nepalinmotion.test" },
         addEventListener: (type: string, fn: (event: unknown) => void) => {
           listeners[type] = fn;
         },
@@ -679,14 +679,14 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
     // 1. /api/health navigation must NOT be intercepted or return index.html
     const apiNav = dispatchFetch({
       mode: "navigate",
-      url: "https://walk.nepalinvites.test/api/health"
+      url: "https://walk.nepalinmotion.test/api/health"
     });
     expect(apiNav).toBeNull();
 
     // 2. SPA offline navigation returns /index.html
     const spaNavPromise = dispatchFetch({
       mode: "navigate",
-      url: "https://walk.nepalinvites.test/pashupati"
+      url: "https://walk.nepalinmotion.test/pashupati"
     });
     expect(spaNavPromise).not.toBeNull();
     const spaNavRes = await spaNavPromise!;
@@ -695,7 +695,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
 
     // 3. Valid Range 206 byte slicing + suffix range
     const r206 = await dispatchFetch({
-      url: "https://walk.nepalinvites.test/sites/pashupati/audio/01-west-gate.wav",
+      url: "https://walk.nepalinmotion.test/sites/pashupati/audio/01-west-gate.wav",
       headers: { Range: "bytes=100-199" }
     })!;
     expect(r206.status).toBe(206);
@@ -706,7 +706,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
     expect(slice[99]).toBe(199);
 
     const rSuffix = await dispatchFetch({
-      url: "https://walk.nepalinvites.test/sites/pashupati/audio/01-west-gate.wav",
+      url: "https://walk.nepalinmotion.test/sites/pashupati/audio/01-west-gate.wav",
       headers: { Range: "bytes=-64" }
     })!;
     expect(rSuffix.status).toBe(206);
@@ -720,7 +720,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
       "bytes=-0"
     ]) {
       const r416 = await dispatchFetch({
-        url: "https://walk.nepalinvites.test/sites/pashupati/audio/01-west-gate.wav",
+        url: "https://walk.nepalinmotion.test/sites/pashupati/audio/01-west-gate.wav",
         headers: { Range: badRange }
       })!;
       expect(r416.status, `Expected 416 for ${badRange}`).toBe(416);
@@ -729,7 +729,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
 
     // 5. Query-string cache match on /sites/pashupati/stops.json?v=1
     const qsRes = await dispatchFetch({
-      url: "https://walk.nepalinvites.test/sites/pashupati/stops.json?v=1"
+      url: "https://walk.nepalinmotion.test/sites/pashupati/stops.json?v=1"
     })!;
     expect(qsRes.status).toBe(200);
     expect(await qsRes.json()).toEqual({ siteId: "pashupati" });
@@ -747,7 +747,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
     );
 
     const res = await dispatchFetch({
-      url: "https://walk.nepalinvites.test/sites/pashupati/audio/01-west-gate.wav",
+      url: "https://walk.nepalinmotion.test/sites/pashupati/audio/01-west-gate.wav",
       headers: { Range: "bytes=-" }
     })!;
     expect(res.status).toBe(416);
@@ -765,7 +765,7 @@ describe("Gate 2 Challenge 3: Service Worker Range 206 & Navigation Probes (publ
     );
 
     const encodedRes = await dispatchFetch({
-      url: "https://walk.nepalinvites.test/sites/%70ashupati/stops.json"
+      url: "https://walk.nepalinmotion.test/sites/%70ashupati/stops.json"
     })!;
     expect(encodedRes.status).toBe(200);
     expect(await encodedRes.json()).toEqual({ siteId: "pashupati" });

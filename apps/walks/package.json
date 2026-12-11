@@ -9,7 +9,7 @@
     "start": "next start -H 0.0.0.0 -p 4173",
     "preview": "next start -H 127.0.0.1 -p 4173",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit",
+    "lint": "biome lint .",
     "test": "vitest run",
     "test:e2e": "node tests/e2e/run-e2e.mjs",
     "generate:assets": "node scripts/generate-assets.mjs"

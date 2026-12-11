@@ -1,7 +1,7 @@
 "use client";
 
 import { AccountBadge } from "@nepal-in-motion/auth";
-import type { PlatformLocale } from "@nepal-in-motion/shared";
+import { getEcosystemUrls, type PlatformLocale } from "@nepal-in-motion/shared";
 import { useEffect, useMemo, useState } from "react";
 import { INITIAL_SYNDICATES, INITIAL_VENTURES } from "../data/seedCatalog";
 import {
@@ -19,14 +19,12 @@ import { VentureDetailModal } from "./VentureDetailModal";
 
 type ActiveTab = "ventures" | "syndicates" | "submit";
 
-const PORTAL_APP_URL =
-  process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:5170";
-const INVITES_APP_URL =
-  process.env.NEXT_PUBLIC_INVITES_APP_URL ?? "http://localhost:5174";
-const WALKS_APP_URL =
-  process.env.NEXT_PUBLIC_WALKS_APP_URL ?? "http://localhost:5173";
-const MAKES_APP_URL =
-  process.env.NEXT_PUBLIC_MAKES_APP_URL ?? "http://localhost:5176";
+const {
+  portal: PORTAL_APP_URL,
+  invites: INVITES_APP_URL,
+  walks: WALKS_APP_URL,
+  makes: MAKES_APP_URL
+} = getEcosystemUrls();
 
 export function InvestsApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("ventures");
@@ -92,15 +90,15 @@ export function InvestsApp() {
   }, [ventures]);
 
   return (
-    <div className="nv-shell">
-      <header className="nv-topbar">
-        <div className="nv-topbar-inner">
+    <div className="pillar-shell">
+      <header className="pillar-topbar">
+        <div className="pillar-topbar-inner">
           <button
             type="button"
-            className="nv-brand"
+            className="pillar-brand"
             onClick={() => setActiveTab("ventures")}
           >
-            <span className="nv-brand-mark" aria-hidden="true">
+            <span className="pillar-brand-mark" aria-hidden="true">
               NV
             </span>
             <span>
@@ -117,43 +115,43 @@ export function InvestsApp() {
             </span>
           </button>
 
-          <nav className="nv-nav" aria-label="Nepal Invests navigation">
+          <nav className="pillar-nav" aria-label="Nepal Invests navigation">
             <button
               type="button"
-              className={`nv-nav-btn ${activeTab === "ventures" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "ventures" ? "active" : ""}`}
               onClick={() => setActiveTab("ventures")}
             >
               {locale === "ne" ? "लगानी अवसरहरू" : "Deal Room"}
             </button>
             <button
               type="button"
-              className={`nv-nav-btn ${activeTab === "syndicates" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "syndicates" ? "active" : ""}`}
               onClick={() => setActiveTab("syndicates")}
             >
               {locale === "ne" ? "सिन्डिकेट र कोष" : "Syndicates & Funds"}
             </button>
             <button
               type="button"
-              className={`nv-nav-btn ${activeTab === "submit" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "submit" ? "active" : ""}`}
               onClick={() => setActiveTab("submit")}
             >
               {locale === "ne" ? "+ उद्यम पेस गर्नुहोस्" : "+ Pitch Venture"}
             </button>
-            <a className="nv-nav-btn" href={PORTAL_APP_URL}>
+            <a className="pillar-nav-btn" href={PORTAL_APP_URL}>
               Nepal in Motion
             </a>
-            <a className="nv-nav-btn" href={INVITES_APP_URL}>
+            <a className="pillar-nav-btn" href={INVITES_APP_URL}>
               Invites
             </a>
-            <a className="nv-nav-btn" href={WALKS_APP_URL}>
+            <a className="pillar-nav-btn" href={WALKS_APP_URL}>
               Walks
             </a>
-            <a className="nv-nav-btn" href={MAKES_APP_URL}>
+            <a className="pillar-nav-btn" href={MAKES_APP_URL}>
               Makes
             </a>
             <button
               type="button"
-              className="nv-nav-btn"
+              className="pillar-nav-btn"
               onClick={() => setLocale((prev) => (prev === "en" ? "ne" : "en"))}
             >
               {locale === "en" ? "नेपाली" : "English"}
@@ -163,10 +161,10 @@ export function InvestsApp() {
         </div>
       </header>
 
-      <main className="nv-main">
-        <section className="nv-hero">
+      <main className="pillar-main">
+        <section className="pillar-hero">
           <div>
-            <span className="nv-hero-kicker">
+            <span className="pillar-hero-kicker">
               KYC-Vetted Deal Rooms · All 7 Provinces of Nepal
             </span>
             <h1>
@@ -180,16 +178,16 @@ export function InvestsApp() {
                 : "Transparent deal discovery connecting Nepali diaspora angels, local syndicates, and impact funds with vetted high-growth ventures across Nepal."}
             </p>
           </div>
-          <div className="nv-stats" aria-label="Deal room highlights">
-            <div className="nv-stat">
+          <div className="pillar-stats" aria-label="Deal room highlights">
+            <div className="pillar-stat">
               <strong>{ventures.length}</strong>
               <span>Vetted Ventures</span>
             </div>
-            <div className="nv-stat">
+            <div className="pillar-stat">
               <strong>{syndicates.length}</strong>
               <span>Active Syndicates</span>
             </div>
-            <div className="nv-stat">
+            <div className="pillar-stat">
               <strong>${totalCommittedMillions}M</strong>
               <span>Committed</span>
             </div>
@@ -197,10 +195,10 @@ export function InvestsApp() {
         </section>
 
         {activeTab !== "submit" ? (
-          <div className="nv-controls" role="search">
+          <div className="pillar-controls" role="search">
             <input
               type="search"
-              className="nv-input"
+              className="pillar-input"
               aria-label="Search Nepali ventures and syndicates"
               placeholder="Search Ilam tea, solar irrigation, fintech, EV, Jumla..."
               value={query}
@@ -208,7 +206,7 @@ export function InvestsApp() {
             />
             {activeTab === "ventures" ? (
               <select
-                className="nv-select"
+                className="pillar-select"
                 aria-label="Filter by sector"
                 value={sector}
                 onChange={(e) =>
@@ -224,7 +222,7 @@ export function InvestsApp() {
               </select>
             ) : null}
             <select
-              className="nv-select"
+              className="pillar-select"
               aria-label="Filter by province"
               value={province}
               onChange={(e) =>
@@ -239,7 +237,7 @@ export function InvestsApp() {
               ))}
             </select>
             {activeTab === "ventures" ? (
-              <label className="nv-checkbox">
+              <label className="pillar-checkbox">
                 <input
                   type="checkbox"
                   checked={diasporaOnly}
@@ -253,7 +251,7 @@ export function InvestsApp() {
 
         {activeTab === "ventures" ? (
           filteredVentures.length > 0 ? (
-            <section className="nv-grid" data-testid="ventures-grid">
+            <section className="pillar-grid" data-testid="ventures-grid">
               {filteredVentures.map((venture) => {
                 const syn = syndicatesById.get(venture.syndicateId);
                 const pct = Math.min(
@@ -264,20 +262,20 @@ export function InvestsApp() {
                   )
                 );
                 return (
-                  <article key={venture.id} className="nv-card">
+                  <article key={venture.id} className="pillar-card">
                     <div
-                      className="nv-card-accent"
+                      className="pillar-card-accent"
                       style={{ backgroundColor: venture.accentColor }}
                     />
-                    <div className="nv-card-body">
-                      <div className="nv-card-meta">
+                    <div className="pillar-card-body">
+                      <div className="pillar-card-meta">
                         <span>{SECTOR_LABELS[venture.sector][locale]}</span>
                         <span>
                           {venture.district}, {venture.province}
                         </span>
                       </div>
-                      <h2 className="nv-card-title">{venture.title[locale]}</h2>
-                      <p className="nv-card-summary">
+                      <h2 className="pillar-card-title">{venture.title[locale]}</h2>
+                      <p className="pillar-card-summary">
                         {venture.summary[locale]}
                       </p>
                       {syn ? (
@@ -291,38 +289,38 @@ export function InvestsApp() {
                           Lead: {syn.name[locale]}
                         </div>
                       ) : null}
-                      <div className="nv-progress-wrap">
-                        <div className="nv-progress-label">
+                      <div className="pillar-progress-wrap">
+                        <div className="pillar-progress-label">
                           <span>
                             ${venture.committedUsd.toLocaleString("en-US")}{" "}
                             committed
                           </span>
                           <span>{pct}%</span>
                         </div>
-                        <div className="nv-progress-track">
+                        <div className="pillar-progress-track">
                           <div
-                            className="nv-progress-fill"
+                            className="pillar-progress-fill"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
                       </div>
-                      <div className="nv-badges">
-                        <span className="nv-badge nv-badge--amber">
+                      <div className="pillar-badges">
+                        <span className="pillar-badge pillar-badge--amber">
                           {venture.stage}
                         </span>
                         {venture.impactMetrics.slice(0, 2).map((metric) => (
-                          <span key={metric} className="nv-badge">
+                          <span key={metric} className="pillar-badge">
                             {metric}
                           </span>
                         ))}
                       </div>
-                      <div className="nv-card-footer">
-                        <span className="nv-price">
+                      <div className="pillar-card-footer">
+                        <span className="pillar-price">
                           Target ${venture.targetUsd.toLocaleString("en-US")}
                         </span>
                         <button
                           type="button"
-                          className="nv-btn nv-btn--primary"
+                          className="pillar-btn pillar-btn--primary"
                           onClick={() => setSelectedVenture(venture)}
                         >
                           Inspect Deal
@@ -334,7 +332,7 @@ export function InvestsApp() {
               })}
             </section>
           ) : (
-            <div className="nv-form-card">
+            <div className="pillar-form-card">
               <p style={{ margin: 0 }}>
                 No ventures match your current filters. Try clearing search or
                 selecting all provinces.
@@ -344,7 +342,7 @@ export function InvestsApp() {
         ) : null}
 
         {activeTab === "syndicates" ? (
-          <section className="nv-grid" data-testid="syndicates-grid">
+          <section className="pillar-grid" data-testid="syndicates-grid">
             {filteredSyndicates.map((syn) => {
               const count = ventures.filter(
                 (v) => v.syndicateId === syn.id
@@ -353,7 +351,7 @@ export function InvestsApp() {
               return (
                 <article
                   key={syn.id}
-                  className="nv-card"
+                  className="pillar-card"
                   style={
                     isHighlighted
                       ? { outline: "2px solid var(--pillar-accent)" }
@@ -361,32 +359,32 @@ export function InvestsApp() {
                   }
                 >
                   <div
-                    className="nv-card-accent"
+                    className="pillar-card-accent"
                     style={{ backgroundColor: "var(--pillar-accent)" }}
                   />
-                  <div className="nv-card-body">
-                    <div className="nv-card-meta">
+                  <div className="pillar-card-body">
+                    <div className="pillar-card-meta">
                       <span>{syn.type}</span>
                       <span>
                         {syn.district}, {syn.province}
                       </span>
                     </div>
-                    <h2 className="nv-card-title">{syn.name[locale]}</h2>
-                    <p className="nv-card-summary">{syn.thesis[locale]}</p>
-                    <div className="nv-badges">
-                      <span className="nv-badge nv-badge--amber">
+                    <h2 className="pillar-card-title">{syn.name[locale]}</h2>
+                    <p className="pillar-card-summary">{syn.thesis[locale]}</p>
+                    <div className="pillar-badges">
+                      <span className="pillar-badge pillar-badge--amber">
                         Est. {syn.foundedYear}
                       </span>
-                      <span className="nv-badge">
+                      <span className="pillar-badge">
                         {syn.portfolioCount} portfolio ventures
                       </span>
                       {syn.focusAreas.map((area) => (
-                        <span key={area} className="nv-badge nv-badge--teal">
+                        <span key={area} className="pillar-badge pillar-badge--teal">
                           {area}
                         </span>
                       ))}
                     </div>
-                    <div className="nv-card-footer">
+                    <div className="pillar-card-footer">
                       <span
                         style={{
                           fontSize: "0.82rem",
@@ -398,7 +396,7 @@ export function InvestsApp() {
                       </span>
                       <button
                         type="button"
-                        className="nv-btn nv-btn--teal"
+                        className="pillar-btn pillar-btn--teal"
                         onClick={() => {
                           setQuery(syn.district);
                           setActiveTab("ventures");
@@ -430,7 +428,7 @@ export function InvestsApp() {
         ) : null}
       </main>
 
-      <footer className="nv-footer">
+      <footer className="pillar-footer">
         Nepal Invests · Part of the Nepal in Motion (nepalinmotion.com)
         ecosystem — connecting diaspora angels, local syndicates, and vetted
         Nepali SMEs.

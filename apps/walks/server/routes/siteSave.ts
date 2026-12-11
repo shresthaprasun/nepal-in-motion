@@ -51,53 +51,39 @@ async function persistSiteToDisk(record: SavedSiteRecord): Promise<boolean> {
     const writePack = async (dir: string) => {
       await fs.writeFile(
         path.join(dir, "site.config.json"),
-        JSON.stringify(record.config, null, 2) + "\n",
+        `${JSON.stringify(record.config, null, 2)}\n`,
         "utf8"
       );
       await fs.writeFile(
         path.join(dir, "stops.json"),
-        JSON.stringify(
+        `${JSON.stringify(
           { siteId: record.siteId, stops: record.stops },
           null,
           2
-        ) + "\n",
+        )}\n`,
         "utf8"
       );
       await fs.writeFile(
         path.join(dir, "routes.json"),
-        JSON.stringify(
+        `${JSON.stringify(
           { siteId: record.siteId, routes: record.routes },
           null,
           2
-        ) + "\n",
+        )}\n`,
         "utf8"
       );
       await fs.writeFile(
         path.join(dir, "amenities.json"),
-        JSON.stringify(
+        `${JSON.stringify(
           { siteId: record.siteId, amenities: record.amenities },
           null,
           2
-        ) + "\n",
+        )}\n`,
         "utf8"
       );
     };
 
     await writePack(targetDir);
-
-    // Also update dist/sites/<siteId> if running under vite preview
-    const distDir = targetDir.replace(
-      `${path.sep}public${path.sep}sites${path.sep}`,
-      `${path.sep}dist${path.sep}sites${path.sep}`
-    );
-    if (distDir !== targetDir) {
-      try {
-        await fs.access(distDir);
-        await writePack(distDir);
-      } catch {
-        // dist directory may not exist during dev
-      }
-    }
 
     return true;
   } catch {

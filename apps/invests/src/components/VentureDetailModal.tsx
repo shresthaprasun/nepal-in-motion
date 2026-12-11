@@ -1,7 +1,7 @@
 "use client";
 
 import type { PlatformLocale } from "@nepal-in-motion/shared";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   SECTOR_LABELS,
   type SyndicateEntity,
@@ -24,6 +24,15 @@ export function VentureDetailModal({
   onSelectSyndicate
 }: VentureDetailModalProps) {
   const [interested, setInterested] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   const pct = Math.min(
     100,
     Math.round((venture.committedUsd / Math.max(1, venture.targetUsd)) * 100)
@@ -31,13 +40,16 @@ export function VentureDetailModal({
 
   return (
     <div
-      className="nv-modal-backdrop"
+      className="pillar-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="nv-modal-title"
+      aria-labelledby="pillar-modal-title"
       data-testid="venture-detail-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div className="nv-modal">
+      <div className="pillar-modal">
         <div
           style={{
             display: "flex",
@@ -48,12 +60,12 @@ export function VentureDetailModal({
           }}
         >
           <div>
-            <span className="nv-badge nv-badge--amber">
+            <span className="pillar-badge pillar-badge--amber">
               {SECTOR_LABELS[venture.sector][locale]} · {venture.district},{" "}
               {venture.province}
             </span>
             <h2
-              id="nv-modal-title"
+              id="pillar-modal-title"
               style={{
                 fontFamily: "var(--font-serif)",
                 margin: "8px 0 4px",
@@ -65,7 +77,7 @@ export function VentureDetailModal({
           </div>
           <button
             type="button"
-            className="nv-btn"
+            className="pillar-btn"
             aria-label="Close detail dialog"
             onClick={onClose}
           >
@@ -77,16 +89,16 @@ export function VentureDetailModal({
           {venture.summary[locale]}
         </p>
 
-        <div className="nv-progress-wrap" style={{ marginBottom: "14px" }}>
-          <div className="nv-progress-label">
+        <div className="pillar-progress-wrap" style={{ marginBottom: "14px" }}>
+          <div className="pillar-progress-label">
             <span>
               Committed ${venture.committedUsd.toLocaleString("en-US")} of $
               {venture.targetUsd.toLocaleString("en-US")}
             </span>
             <span>{pct}% funded</span>
           </div>
-          <div className="nv-progress-track">
-            <div className="nv-progress-fill" style={{ width: `${pct}%` }} />
+          <div className="pillar-progress-track">
+            <div className="pillar-progress-fill" style={{ width: `${pct}%` }} />
           </div>
         </div>
 
@@ -109,19 +121,19 @@ export function VentureDetailModal({
           >
             Impact Metrics &amp; Diligence
           </strong>
-          <div className="nv-badges">
+          <div className="pillar-badges">
             {venture.impactMetrics.map((metric) => (
-              <span key={metric} className="nv-badge">
+              <span key={metric} className="pillar-badge">
                 {metric}
               </span>
             ))}
             {venture.diasporaEligible ? (
-              <span className="nv-badge nv-badge--teal">
+              <span className="pillar-badge pillar-badge--teal">
                 Diaspora Eligible
               </span>
             ) : null}
             {venture.vettedKyc ? (
-              <span className="nv-badge nv-badge--amber">KYC Vetted</span>
+              <span className="pillar-badge pillar-badge--amber">KYC Vetted</span>
             ) : null}
           </div>
         </div>
@@ -156,7 +168,7 @@ export function VentureDetailModal({
             {onSelectSyndicate ? (
               <button
                 type="button"
-                className="nv-btn"
+                className="pillar-btn"
                 onClick={() => {
                   onClose();
                   onSelectSyndicate(syndicate.id);
@@ -179,7 +191,7 @@ export function VentureDetailModal({
           }}
         >
           <div>
-            <div className="nv-price">
+            <div className="pillar-price">
               Min Ticket ${venture.minTicketUsd.toLocaleString("en-US")}
             </div>
             <div style={{ fontSize: "0.76rem", color: "var(--color-ink-muted)" }}>
@@ -191,12 +203,12 @@ export function VentureDetailModal({
           <div style={{ display: "flex", gap: "8px" }}>
             <button
               type="button"
-              className="nv-btn nv-btn--primary"
+              className="pillar-btn pillar-btn--primary"
               onClick={() => setInterested(true)}
             >
               {interested ? "✓ Data Room Requested" : "Request Deal Room"}
             </button>
-            <button type="button" className="nv-btn" onClick={onClose}>
+            <button type="button" className="pillar-btn" onClick={onClose}>
               Done
             </button>
           </div>

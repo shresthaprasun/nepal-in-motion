@@ -1,7 +1,7 @@
 "use client";
 
 import { AccountBadge } from "@nepal-in-motion/auth";
-import type { PlatformLocale } from "@nepal-in-motion/shared";
+import { getEcosystemUrls, type PlatformLocale } from "@nepal-in-motion/shared";
 import { useEffect, useMemo, useState } from "react";
 import { INITIAL_ENTITIES, INITIAL_GOODS } from "../data/seedCatalog";
 import {
@@ -19,16 +19,11 @@ import { SubmitListingForm } from "./SubmitListingForm";
 
 type ActiveTab = "goods" | "entities" | "submit";
 
-const PORTAL_APP_URL =
-  process.env.NEXT_PUBLIC_PORTAL_URL ?? "http://localhost:5170";
-const INVITES_APP_URL =
-  process.env.NEXT_PUBLIC_INVITES_APP_URL ??
-  process.env.NEXT_PUBLIC_WEB_APP_URL ??
-  "http://localhost:5174";
-const WALKS_APP_URL =
-  process.env.NEXT_PUBLIC_WALKS_APP_URL ??
-  process.env.NEXT_PUBLIC_WALK_APP_URL ??
-  "http://localhost:5173";
+const {
+  portal: PORTAL_APP_URL,
+  invites: INVITES_APP_URL,
+  walks: WALKS_APP_URL
+} = getEcosystemUrls();
 
 export function MakesApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("goods");
@@ -78,15 +73,15 @@ export function MakesApp() {
   );
 
   return (
-    <div className="nm-shell">
-      <header className="nm-topbar">
-        <div className="nm-topbar-inner">
+    <div className="pillar-shell">
+      <header className="pillar-topbar">
+        <div className="pillar-topbar-inner">
           <button
             type="button"
-            className="nm-brand"
+            className="pillar-brand"
             onClick={() => setActiveTab("goods")}
           >
-            <span className="nm-brand-mark" aria-hidden="true">
+            <span className="pillar-brand-mark" aria-hidden="true">
               NM
             </span>
             <span>
@@ -103,40 +98,40 @@ export function MakesApp() {
             </span>
           </button>
 
-          <nav className="nm-nav" aria-label="Nepal Makes navigation">
+          <nav className="pillar-nav" aria-label="Nepal Makes navigation">
             <button
               type="button"
-              className={`nm-nav-btn ${activeTab === "goods" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "goods" ? "active" : ""}`}
               onClick={() => setActiveTab("goods")}
             >
               {locale === "ne" ? "उत्पादनहरू" : "Goods Showcase"}
             </button>
             <button
               type="button"
-              className={`nm-nav-btn ${activeTab === "entities" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "entities" ? "active" : ""}`}
               onClick={() => setActiveTab("entities")}
             >
               {locale === "ne" ? "उद्यम र कालिगड" : "Makers & Entities"}
             </button>
             <button
               type="button"
-              className={`nm-nav-btn ${activeTab === "submit" ? "active" : ""}`}
+              className={`pillar-nav-btn ${activeTab === "submit" ? "active" : ""}`}
               onClick={() => setActiveTab("submit")}
             >
               {locale === "ne" ? "+ सूची थप्नुहोस्" : "+ Submit Listing"}
             </button>
-            <a className="nm-nav-btn" href={PORTAL_APP_URL}>
+            <a className="pillar-nav-btn" href={PORTAL_APP_URL}>
               Nepal in Motion
             </a>
-            <a className="nm-nav-btn" href={INVITES_APP_URL}>
+            <a className="pillar-nav-btn" href={INVITES_APP_URL}>
               Invites
             </a>
-            <a className="nm-nav-btn" href={WALKS_APP_URL}>
+            <a className="pillar-nav-btn" href={WALKS_APP_URL}>
               Walks
             </a>
             <button
               type="button"
-              className="nm-nav-btn"
+              className="pillar-nav-btn"
               onClick={() => setLocale((prev) => (prev === "en" ? "ne" : "en"))}
             >
               {locale === "en" ? "नेपाली" : "English"}
@@ -146,10 +141,10 @@ export function MakesApp() {
         </div>
       </header>
 
-      <main className="nm-main">
-        <section className="nm-hero">
+      <main className="pillar-main">
+        <section className="pillar-hero">
           <div>
-            <span className="nm-hero-kicker">
+            <span className="pillar-hero-kicker">
               Verified Origin · All 7 Provinces of Nepal
             </span>
             <h1>
@@ -163,16 +158,16 @@ export function MakesApp() {
                 : "A curated showcase celebrating authentic Nepali goods, artisan cooperatives, family workshops, and independent studios building from Koshi to Sudurpashchim."}
             </p>
           </div>
-          <div className="nm-stats" aria-label="Catalog highlights">
-            <div className="nm-stat">
+          <div className="pillar-stats" aria-label="Catalog highlights">
+            <div className="pillar-stat">
               <strong>{goods.length}</strong>
               <span>Made-in-Nepal Goods</span>
             </div>
-            <div className="nm-stat">
+            <div className="pillar-stat">
               <strong>{entities.length}</strong>
               <span>Verified Entities</span>
             </div>
-            <div className="nm-stat">
+            <div className="pillar-stat">
               <strong>{provincesRepresented}/7</strong>
               <span>Provinces</span>
             </div>
@@ -180,10 +175,10 @@ export function MakesApp() {
         </section>
 
         {activeTab !== "submit" ? (
-          <div className="nm-controls" role="search">
+          <div className="pillar-controls" role="search">
             <input
               type="search"
-              className="nm-input"
+              className="pillar-input"
               aria-label="Search Nepali goods and entities"
               placeholder="Search Dhaka, Ilam tea, bronze, Allo, Mustang..."
               value={query}
@@ -191,7 +186,7 @@ export function MakesApp() {
             />
             {activeTab === "goods" ? (
               <select
-                className="nm-select"
+                className="pillar-select"
                 aria-label="Filter by category"
                 value={category}
                 onChange={(e) =>
@@ -207,7 +202,7 @@ export function MakesApp() {
               </select>
             ) : null}
             <select
-              className="nm-select"
+              className="pillar-select"
               aria-label="Filter by province"
               value={province}
               onChange={(e) =>
@@ -222,7 +217,7 @@ export function MakesApp() {
               ))}
             </select>
             {activeTab === "goods" ? (
-              <label className="nm-checkbox">
+              <label className="pillar-checkbox">
                 <input
                   type="checkbox"
                   checked={exportOnly}
@@ -236,24 +231,24 @@ export function MakesApp() {
 
         {activeTab === "goods" ? (
           filteredGoods.length > 0 ? (
-            <section className="nm-grid" data-testid="goods-grid">
+            <section className="pillar-grid" data-testid="goods-grid">
               {filteredGoods.map((good) => {
                 const maker = entitiesById.get(good.entityId);
                 return (
-                  <article key={good.id} className="nm-card">
+                  <article key={good.id} className="pillar-card">
                     <div
-                      className="nm-card-accent"
+                      className="pillar-card-accent"
                       style={{ backgroundColor: good.accentColor }}
                     />
-                    <div className="nm-card-body">
-                      <div className="nm-card-meta">
+                    <div className="pillar-card-body">
+                      <div className="pillar-card-meta">
                         <span>{CATEGORY_LABELS[good.category][locale]}</span>
                         <span>
                           {good.district}, {good.province}
                         </span>
                       </div>
-                      <h2 className="nm-card-title">{good.title[locale]}</h2>
-                      <p className="nm-card-summary">{good.summary[locale]}</p>
+                      <h2 className="pillar-card-title">{good.title[locale]}</h2>
+                      <p className="pillar-card-summary">{good.summary[locale]}</p>
                       {maker ? (
                         <div
                           style={{
@@ -265,20 +260,20 @@ export function MakesApp() {
                           By {maker.name[locale]}
                         </div>
                       ) : null}
-                      <div className="nm-badges">
+                      <div className="pillar-badges">
                         {good.originBadges.map((badge) => (
-                          <span key={badge} className="nm-badge">
+                          <span key={badge} className="pillar-badge">
                             {badge}
                           </span>
                         ))}
                       </div>
-                      <div className="nm-card-footer">
-                        <span className="nm-price">
+                      <div className="pillar-card-footer">
+                        <span className="pillar-price">
                           NPR {good.priceNpr.toLocaleString("en-US")}
                         </span>
                         <button
                           type="button"
-                          className="nm-btn nm-btn--primary"
+                          className="pillar-btn pillar-btn--primary"
                           onClick={() => setSelectedGood(good)}
                         >
                           Inspect Craft
@@ -290,7 +285,7 @@ export function MakesApp() {
               })}
             </section>
           ) : (
-            <div className="nm-form-card">
+            <div className="pillar-form-card">
               <p style={{ margin: 0 }}>
                 No goods match your current filters. Try clearing search or
                 selecting all provinces.
@@ -300,14 +295,14 @@ export function MakesApp() {
         ) : null}
 
         {activeTab === "entities" ? (
-          <section className="nm-grid" data-testid="entities-grid">
+          <section className="pillar-grid" data-testid="entities-grid">
             {filteredEntities.map((entity) => {
               const count = goods.filter((g) => g.entityId === entity.id).length;
               const isHighlighted = highlightedEntityId === entity.id;
               return (
                 <article
                   key={entity.id}
-                  className="nm-card"
+                  className="pillar-card"
                   style={
                     isHighlighted
                       ? { outline: "2px solid var(--color-crimson)" }
@@ -315,30 +310,30 @@ export function MakesApp() {
                   }
                 >
                   <div
-                    className="nm-card-accent"
+                    className="pillar-card-accent"
                     style={{ backgroundColor: "var(--color-teal)" }}
                   />
-                  <div className="nm-card-body">
-                    <div className="nm-card-meta">
+                  <div className="pillar-card-body">
+                    <div className="pillar-card-meta">
                       <span>{entity.type}</span>
                       <span>
                         {entity.district}, {entity.province}
                       </span>
                     </div>
-                    <h2 className="nm-card-title">{entity.name[locale]}</h2>
-                    <p className="nm-card-summary">{entity.story[locale]}</p>
-                    <div className="nm-badges">
-                      <span className="nm-badge nm-badge--amber">
+                    <h2 className="pillar-card-title">{entity.name[locale]}</h2>
+                    <p className="pillar-card-summary">{entity.story[locale]}</p>
+                    <div className="pillar-badges">
+                      <span className="pillar-badge pillar-badge--amber">
                         Est. {entity.foundedYear}
                       </span>
-                      <span className="nm-badge">{entity.teamSize}</span>
+                      <span className="pillar-badge">{entity.teamSize}</span>
                       {entity.certifications.map((cert) => (
-                        <span key={cert} className="nm-badge">
+                        <span key={cert} className="pillar-badge">
                           {cert}
                         </span>
                       ))}
                     </div>
-                    <div className="nm-card-footer">
+                    <div className="pillar-card-footer">
                       <span
                         style={{
                           fontSize: "0.82rem",
@@ -350,7 +345,7 @@ export function MakesApp() {
                       </span>
                       <button
                         type="button"
-                        className="nm-btn nm-btn--teal"
+                        className="pillar-btn pillar-btn--teal"
                         onClick={() => {
                           setQuery(entity.district);
                           setActiveTab("goods");
@@ -382,7 +377,7 @@ export function MakesApp() {
         ) : null}
       </main>
 
-      <footer className="nm-footer">
+      <footer className="pillar-footer">
         Nepal Makes · Part of the Nepal in Motion (nepalinmotion.com) ecosystem
         — celebrating authentic craftsmanship, agriculture, and innovation built
         in Nepal.

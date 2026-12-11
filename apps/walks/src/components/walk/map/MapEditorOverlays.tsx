@@ -222,8 +222,7 @@ export function MapEditorOverlays({
                 onPointerMove={(e) => {
                   const nd = nodeDragRef.current;
                   if (
-                    !nd ||
-                    nd.kind !== "waypoint" ||
+                    nd?.kind !== "waypoint" ||
                     nd.pointerId !== e.pointerId
                   ) {
                     return;
@@ -243,8 +242,7 @@ export function MapEditorOverlays({
                   clearLongPress();
                   const nd = nodeDragRef.current;
                   if (
-                    !nd ||
-                    nd.kind !== "waypoint" ||
+                    nd?.kind !== "waypoint" ||
                     nd.pointerId !== e.pointerId
                   ) {
                     return;
@@ -443,8 +441,7 @@ export function MapEditorOverlays({
                   onPointerMove={(e) => {
                     const nd = nodeDragRef.current;
                     if (
-                      !nd ||
-                      nd.kind !== "shape_vertex" ||
+                      nd?.kind !== "shape_vertex" ||
                       nd.shapeId !== shape.id ||
                       nd.index !== vIdx ||
                       nd.pointerId !== e.pointerId
@@ -464,8 +461,7 @@ export function MapEditorOverlays({
                   onPointerUp={(e) => {
                     const nd = nodeDragRef.current;
                     if (
-                      !nd ||
-                      nd.kind !== "shape_vertex" ||
+                      nd?.kind !== "shape_vertex" ||
                       nd.pointerId !== e.pointerId
                     ) {
                       return;

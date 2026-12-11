@@ -214,7 +214,7 @@ export function EtiquetteModal({
           </section>
         ) : null}
 
-        {/* Offline Nepal Invites Emergency Info Card (shared platform safety) */}
+        {/* Offline Nepal in Motion Emergency Info Card (shared platform safety) */}
         <section
           style={{
             marginBottom: "16px",
@@ -232,7 +232,7 @@ export function EtiquetteModal({
               color: "var(--color-crimson-dark)"
             }}
           >
-            Nepal Invites · Offline Emergency Contacts
+            Nepal in Motion · Offline Emergency Contacts
           </h3>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
             {NEPAL_EMERGENCY_NUMBERS.map((em) => (

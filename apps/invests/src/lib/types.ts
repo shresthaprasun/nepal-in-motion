@@ -1,3 +1,12 @@
+import {
+  type LocalizedLabel,
+  matchesSearchQuery,
+  NEPAL_PROVINCES,
+  type NepalProvince
+} from "@nepal-in-motion/shared";
+
+export { NEPAL_PROVINCES, type LocalizedLabel, type NepalProvince };
+
 export type VentureSector =
   | "agritech"
   | "clean-energy"
@@ -5,15 +14,6 @@ export type VentureSector =
   | "tourism-infra"
   | "manufacturing"
   | "healthtech";
-
-export type NepalProvince =
-  | "Koshi"
-  | "Madhesh"
-  | "Bagmati"
-  | "Gandaki"
-  | "Lumbini"
-  | "Karnali"
-  | "Sudurpashchim";
 
 export type SyndicateType =
   | "Diaspora Angel Syndicate"
@@ -27,11 +27,6 @@ export type FundingStage =
   | "Seed"
   | "Growth SME"
   | "Revenue-Based";
-
-export interface LocalizedLabel {
-  en: string;
-  ne: string;
-}
 
 export interface SyndicateEntity {
   id: string;
@@ -77,7 +72,6 @@ export function filterVentures(
   syndicatesById: Map<string, SyndicateEntity>,
   filter: VenturesFilter
 ): VentureDeal[] {
-  const q = filter.query?.trim().toLowerCase() ?? "";
   return ventures.filter((item) => {
     if (filter.sector && filter.sector !== "all" && item.sector !== filter.sector) {
       return false;
@@ -88,9 +82,8 @@ export function filterVentures(
     if (filter.diasporaOnly && !item.diasporaEligible) {
       return false;
     }
-    if (!q) return true;
     const syndicate = syndicatesById.get(item.syndicateId);
-    const haystack = [
+    return matchesSearchQuery(filter.query, [
       item.title.en,
       item.title.ne,
       item.district,
@@ -99,12 +92,9 @@ export function filterVentures(
       item.summary.en,
       item.useOfFunds,
       ...item.impactMetrics,
-      syndicate?.name.en ?? "",
-      syndicate?.name.ne ?? ""
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+      syndicate?.name.en,
+      syndicate?.name.ne
+    ]);
   });
 }
 
@@ -113,11 +103,9 @@ export function filterSyndicates(
   query: string,
   province: NepalProvince | "all"
 ): SyndicateEntity[] {
-  const q = query.trim().toLowerCase();
   return syndicates.filter((syn) => {
     if (province !== "all" && syn.province !== province) return false;
-    if (!q) return true;
-    const haystack = [
+    return matchesSearchQuery(query, [
       syn.name.en,
       syn.name.ne,
       syn.type,
@@ -125,10 +113,7 @@ export function filterSyndicates(
       syn.province,
       syn.thesis.en,
       ...syn.focusAreas
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+    ]);
   });
 }
 
@@ -140,13 +125,3 @@ export const SECTOR_LABELS: Record<VentureSector, LocalizedLabel> = {
   manufacturing: { en: "Export Manufacturing", ne: "निर्यातमूलक उत्पादन" },
   healthtech: { en: "HealthTech & Diagnostics", ne: "स्वास्थ्य प्रविधि" }
 };
-
-export const NEPAL_PROVINCES: NepalProvince[] = [
-  "Koshi",
-  "Madhesh",
-  "Bagmati",
-  "Gandaki",
-  "Lumbini",
-  "Karnali",
-  "Sudurpashchim"
-];

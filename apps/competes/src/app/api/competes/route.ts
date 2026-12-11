@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   const query = searchParams.get("q") ?? "";
   const openOnly = searchParams.get("openOnly") === "true";
 
-  const { organizers, competitions } = listCompetesCatalog();
+  const { organizers, competitions } = await listCompetesCatalog();
   const organizersById = new Map(organizers.map((o) => [o.id, o]));
   const filteredCompetitions = filterCompetitions(competitions, organizersById, {
     category,
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
       id: organizer.id || `org-${Date.now()}`,
       verifiedTiming: true
     };
-    addOrganizer(created);
+    await addOrganizer(created);
     return NextResponse.json({ ok: true, organizer: created }, { status: 201 });
   }
 
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       ...competition,
       id: competition.id || `comp-${Date.now()}`
     };
-    addCompetition(created);
+    await addCompetition(created);
     return NextResponse.json({ ok: true, competition: created }, { status: 201 });
   }
 

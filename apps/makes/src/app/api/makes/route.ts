@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   const query = searchParams.get("q") ?? "";
   const exportOnly = searchParams.get("exportOnly") === "true";
 
-  const { entities, goods } = listMakesCatalog();
+  const { entities, goods } = await listMakesCatalog();
   const entitiesById = new Map(entities.map((e) => [e.id, e]));
   const filteredGoods = filterGoods(goods, entitiesById, {
     category,
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
       id: entity.id || `ent-${Date.now()}`,
       verifiedMadeInNepal: true
     };
-    addEntity(created);
+    await addEntity(created);
     return NextResponse.json({ ok: true, entity: created }, { status: 201 });
   }
 
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
       ...good,
       id: good.id || `good-${Date.now()}`
     };
-    addGood(created);
+    await addGood(created);
     return NextResponse.json({ ok: true, good: created }, { status: 201 });
   }
 

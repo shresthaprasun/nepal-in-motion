@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@nepal-in-motion/shared/styles/tokens.css";
+import "@nepal-in-motion/shared/styles/pillar-shell.css";
 import "../styles/makes.css";
 
 export const metadata: Metadata = {

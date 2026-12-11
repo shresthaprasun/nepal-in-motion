@@ -139,7 +139,7 @@ export function SubmitListingForm({
   };
 
   return (
-    <section className="nm-form-card" data-testid="submit-listing-form">
+    <section className="pillar-form-card" data-testid="submit-listing-form">
       <h2 style={{ fontFamily: "var(--font-serif)", marginTop: 0 }}>
         Submit a Made-in-Nepal Good or Maker Entity
       </h2>
@@ -151,14 +151,14 @@ export function SubmitListingForm({
       <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
         <button
           type="button"
-          className={`nm-nav-btn ${kind === "good" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "good" ? "active" : ""}`}
           onClick={() => setKind("good")}
         >
           List a Product / Good
         </button>
         <button
           type="button"
-          className={`nm-nav-btn ${kind === "entity" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "entity" ? "active" : ""}`}
           onClick={() => setKind("entity")}
         >
           List a Maker / Entity
@@ -202,23 +202,23 @@ export function SubmitListingForm({
       <form onSubmit={handleSubmit}>
         {kind === "good" ? (
           <>
-            <div className="nm-form-grid">
-              <div className="nm-field">
-                <label htmlFor="nm-good-title">Product name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-title">Product name</label>
                 <input
-                  id="nm-good-title"
-                  className="nm-input"
+                  id="pillar-good-title"
+                  className="pillar-input"
                   required
                   value={goodTitle}
                   onChange={(e) => setGoodTitle(e.target.value)}
                   placeholder="e.g. Bhaktapur Black Clay Tea Set"
                 />
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-good-entity">Maker entity</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-entity">Maker entity</label>
                 <select
-                  id="nm-good-entity"
-                  className="nm-select"
+                  id="pillar-good-entity"
+                  className="pillar-select"
                   value={goodEntityId}
                   onChange={(e) => setGoodEntityId(e.target.value)}
                 >
@@ -229,11 +229,11 @@ export function SubmitListingForm({
                   ))}
                 </select>
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-good-category">Category</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-category">Category</label>
                 <select
-                  id="nm-good-category"
-                  className="nm-select"
+                  id="pillar-good-category"
+                  className="pillar-select"
                   value={goodCategory}
                   onChange={(e) => setGoodCategory(e.target.value as GoodCategory)}
                 >
@@ -244,11 +244,11 @@ export function SubmitListingForm({
                   ))}
                 </select>
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-good-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-province">Province</label>
                 <select
-                  id="nm-good-province"
-                  className="nm-select"
+                  id="pillar-good-province"
+                  className="pillar-select"
                   value={goodProvince}
                   onChange={(e) => setGoodProvince(e.target.value as NepalProvince)}
                 >
@@ -259,22 +259,22 @@ export function SubmitListingForm({
                   ))}
                 </select>
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-good-district">Origin district</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-district">Origin district</label>
                 <input
-                  id="nm-good-district"
-                  className="nm-input"
+                  id="pillar-good-district"
+                  className="pillar-input"
                   required
                   value={goodDistrict}
                   onChange={(e) => setGoodDistrict(e.target.value)}
                   placeholder="e.g. Bhaktapur"
                 />
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-good-price">Indicative price (NPR)</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-good-price">Indicative price (NPR)</label>
                 <input
-                  id="nm-good-price"
-                  className="nm-input"
+                  id="pillar-good-price"
+                  className="pillar-input"
                   type="number"
                   min={0}
                   value={goodPriceNpr}
@@ -283,23 +283,23 @@ export function SubmitListingForm({
               </div>
             </div>
 
-            <div className="nm-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="nm-good-materials">
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-good-materials">
                 Materials (comma-separated)
               </label>
               <input
-                id="nm-good-materials"
-                className="nm-input"
+                id="pillar-good-materials"
+                className="pillar-input"
                 value={goodMaterials}
                 onChange={(e) => setGoodMaterials(e.target.value)}
                 placeholder="e.g. Local terracotta clay, natural glaze"
               />
             </div>
 
-            <div className="nm-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="nm-good-summary">Craft &amp; origin story</label>
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-good-summary">Craft &amp; origin story</label>
               <textarea
-                id="nm-good-summary"
+                id="pillar-good-summary"
                 required
                 value={goodSummary}
                 onChange={(e) => setGoodSummary(e.target.value)}
@@ -307,7 +307,7 @@ export function SubmitListingForm({
               />
             </div>
 
-            <label className="nm-checkbox" style={{ marginBottom: "16px" }}>
+            <label className="pillar-checkbox" style={{ marginBottom: "16px" }}>
               <input
                 type="checkbox"
                 checked={goodExportReady}
@@ -318,23 +318,23 @@ export function SubmitListingForm({
           </>
         ) : (
           <>
-            <div className="nm-form-grid">
-              <div className="nm-field">
-                <label htmlFor="nm-entity-name">Entity / Maker name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-name">Entity / Maker name</label>
                 <input
-                  id="nm-entity-name"
-                  className="nm-input"
+                  id="pillar-entity-name"
+                  className="pillar-input"
                   required
                   value={entityName}
                   onChange={(e) => setEntityName(e.target.value)}
                   placeholder="e.g. Pokhara Coffee Roasters Guild"
                 />
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-entity-type">Entity type</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-type">Entity type</label>
                 <select
-                  id="nm-entity-type"
-                  className="nm-select"
+                  id="pillar-entity-type"
+                  className="pillar-select"
                   value={entityType}
                   onChange={(e) => setEntityType(e.target.value as EntityType)}
                 >
@@ -345,11 +345,11 @@ export function SubmitListingForm({
                   ))}
                 </select>
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-entity-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-province">Province</label>
                 <select
-                  id="nm-entity-province"
-                  className="nm-select"
+                  id="pillar-entity-province"
+                  className="pillar-select"
                   value={entityProvince}
                   onChange={(e) =>
                     setEntityProvince(e.target.value as NepalProvince)
@@ -362,22 +362,22 @@ export function SubmitListingForm({
                   ))}
                 </select>
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-entity-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-district">District</label>
                 <input
-                  id="nm-entity-district"
-                  className="nm-input"
+                  id="pillar-entity-district"
+                  className="pillar-input"
                   required
                   value={entityDistrict}
                   onChange={(e) => setEntityDistrict(e.target.value)}
                   placeholder="e.g. Kaski"
                 />
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-entity-founded">Founded year</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-founded">Founded year</label>
                 <input
-                  id="nm-entity-founded"
-                  className="nm-input"
+                  id="pillar-entity-founded"
+                  className="pillar-input"
                   type="number"
                   min={1900}
                   max={2030}
@@ -385,11 +385,11 @@ export function SubmitListingForm({
                   onChange={(e) => setEntityFounded(e.target.value)}
                 />
               </div>
-              <div className="nm-field">
-                <label htmlFor="nm-entity-team">Team size</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-entity-team">Team size</label>
                 <input
-                  id="nm-entity-team"
-                  className="nm-input"
+                  id="pillar-entity-team"
+                  className="pillar-input"
                   value={entityTeamSize}
                   onChange={(e) => setEntityTeamSize(e.target.value)}
                   placeholder="e.g. 25 artisans"
@@ -397,10 +397,10 @@ export function SubmitListingForm({
               </div>
             </div>
 
-            <div className="nm-field" style={{ marginBottom: "16px" }}>
-              <label htmlFor="nm-entity-story">About this maker entity</label>
+            <div className="pillar-field" style={{ marginBottom: "16px" }}>
+              <label htmlFor="pillar-entity-story">About this maker entity</label>
               <textarea
-                id="nm-entity-story"
+                id="pillar-entity-story"
                 required
                 value={entityStory}
                 onChange={(e) => setEntityStory(e.target.value)}
@@ -413,7 +413,7 @@ export function SubmitListingForm({
         <div>
           <button
             type="submit"
-            className="nm-btn nm-btn--primary"
+            className="pillar-btn pillar-btn--primary"
             disabled={busy}
           >
             {busy ? "Submitting..." : "Publish to Nepal Makes"}

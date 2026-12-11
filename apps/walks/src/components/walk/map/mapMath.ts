@@ -100,7 +100,7 @@ export function clampCamera(
   config: SiteConfig
 ): CameraState {
   const zoom = clamp(cam.zoom, config.minZoom, getEffectiveMaxZoom(config));
-  const worldSize = config.mapSize * Math.pow(2, zoom);
+  const worldSize = config.mapSize * 2 ** zoom;
   const halfVisU = viewportW > 0 ? viewportW / 2 / worldSize : 0.25;
   const halfVisV = viewportH > 0 ? viewportH / 2 / worldSize : 0.25;
 

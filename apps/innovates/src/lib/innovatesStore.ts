@@ -1,43 +1,30 @@
+import { createPillarCatalogRepository } from "@nepal-in-motion/shared";
 import { INITIAL_LABS, INITIAL_PROJECTS } from "../data/seedCatalog";
 import type { InnovationProject, ResearchLab } from "./types";
 
-interface InnovatesState {
+const repo = createPillarCatalogRepository<InnovationProject, ResearchLab>({
+  pillar: "innovates",
+  itemKind: "project",
+  entityKind: "lab",
+  storeKey: "__nepal_innovates_store__",
+  seedItems: INITIAL_PROJECTS,
+  seedEntities: INITIAL_LABS
+});
+
+export async function listInnovatesCatalog(): Promise<{
   labs: ResearchLab[];
   projects: InnovationProject[];
+}> {
+  const { items, entities } = await repo.list();
+  return { labs: entities, projects: items };
 }
 
-const globalKey = "__nepal_innovates_store__";
-const globalObj = globalThis as unknown as Record<
-  string,
-  InnovatesState | undefined
->;
-
-function getState(): InnovatesState {
-  if (!globalObj[globalKey]) {
-    globalObj[globalKey] = {
-      labs: [...INITIAL_LABS],
-      projects: [...INITIAL_PROJECTS]
-    };
-  }
-  return globalObj[globalKey];
+export async function addLab(lab: ResearchLab): Promise<ResearchLab> {
+  return repo.addEntity(lab);
 }
 
-export function listInnovatesCatalog(): InnovatesState {
-  const state = getState();
-  return {
-    labs: [...state.labs],
-    projects: [...state.projects]
-  };
-}
-
-export function addLab(lab: ResearchLab): ResearchLab {
-  const state = getState();
-  state.labs = [lab, ...state.labs];
-  return lab;
-}
-
-export function addProject(project: InnovationProject): InnovationProject {
-  const state = getState();
-  state.projects = [project, ...state.projects];
-  return project;
+export async function addProject(
+  project: InnovationProject
+): Promise<InnovationProject> {
+  return repo.addItem(project);
 }

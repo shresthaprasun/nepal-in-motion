@@ -1,8 +1,11 @@
-import type {
-  EventListing,
-  GeofenceHazardAlert,
-  KycStatus,
-  KycSubmission
+import {
+  createGlobalStore,
+  type EventListing,
+  type GeofenceHazardAlert,
+  type KycStatus,
+  type KycSubmission,
+  listEcosystemRecordsByPillar,
+  upsertEcosystemRecord
 } from "@nepal-in-motion/shared";
 import {
   INITIAL_EVENTS,
@@ -22,81 +25,123 @@ interface StoreState {
   alerts: GeofenceHazardAlert[];
 }
 
-const globalForStore = globalThis as unknown as {
-  __nepalInvitesPlatformStore?: StoreState;
-};
+const getStore = createGlobalStore<StoreState>(
+  "__nepalInvitesPlatformStore",
+  () => ({
+    events: structuredClone(INITIAL_EVENTS),
+    kycSubmissions: structuredClone(INITIAL_KYC_SUBMISSIONS),
+    alerts: structuredClone(INITIAL_GEOFENCE_ALERTS)
+  })
+);
 
-function getStore(): StoreState {
-  if (!globalForStore.__nepalInvitesPlatformStore) {
-    globalForStore.__nepalInvitesPlatformStore = {
-      events: structuredClone(INITIAL_EVENTS),
-      kycSubmissions: structuredClone(INITIAL_KYC_SUBMISSIONS),
-      alerts: structuredClone(INITIAL_GEOFENCE_ALERTS)
-    };
+function mergeById<T extends { id: string }>(primary: T[], fallback: T[]): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const row of [...primary, ...fallback]) {
+    if (!seen.has(row.id)) {
+      seen.add(row.id);
+      out.push(row);
+    }
   }
-  return globalForStore.__nepalInvitesPlatformStore;
+  return out;
 }
 
-export function getPlatformSnapshot(): PlatformSnapshot {
+export async function getPlatformSnapshot(): Promise<PlatformSnapshot> {
   const s = getStore();
+  const rows = await listEcosystemRecordsByPillar("invites");
+  if (!rows) {
+    return {
+      events: s.events,
+      kycSubmissions: s.kycSubmissions,
+      alerts: s.alerts
+    };
+  }
+
+  const dbEvents = rows
+    .filter((r) => r.kind === "event" && r.payload)
+    .map((r) => r.payload as EventListing);
+  const dbKyc = rows
+    .filter((r) => r.kind === "kyc" && r.payload)
+    .map((r) => r.payload as KycSubmission);
+  const dbAlerts = rows
+    .filter((r) => r.kind === "alert" && r.payload)
+    .map((r) => r.payload as GeofenceHazardAlert);
+
   return {
-    events: s.events,
-    kycSubmissions: s.kycSubmissions,
-    alerts: s.alerts
+    events: mergeById(dbEvents, s.events),
+    kycSubmissions: mergeById(dbKyc, s.kycSubmissions),
+    alerts: mergeById(dbAlerts, s.alerts)
   };
 }
 
-export function publishEventInStore(event: EventListing): EventListing {
+export async function publishEventInStore(
+  event: EventListing
+): Promise<EventListing> {
   const s = getStore();
   s.events = [event, ...s.events];
+  await upsertEcosystemRecord("invites", "event", event);
   return event;
 }
 
-export function bookSeatInStore(eventId: string): EventListing | null {
+export async function bookSeatInStore(
+  eventId: string
+): Promise<EventListing | null> {
   const s = getStore();
   const target = s.events.find((e) => e.id === eventId);
   if (!target || target.seatsBooked >= target.capacity) return null;
   target.seatsBooked += 1;
+  await upsertEcosystemRecord("invites", "event", target);
   return target;
 }
 
-export function joinWaitlistInStore(eventId: string): EventListing | null {
+export async function joinWaitlistInStore(
+  eventId: string
+): Promise<EventListing | null> {
   const s = getStore();
   const target = s.events.find((e) => e.id === eventId);
   if (!target) return null;
   target.waitlistCount += 1;
+  await upsertEcosystemRecord("invites", "event", target);
   return target;
 }
 
-export function submitKycInStore(submission: KycSubmission): KycSubmission {
+export async function submitKycInStore(
+  submission: KycSubmission
+): Promise<KycSubmission> {
   const s = getStore();
   s.kycSubmissions = [submission, ...s.kycSubmissions];
+  await upsertEcosystemRecord("invites", "kyc", submission);
   return submission;
 }
 
-export function updateKycStatusInStore(
+export async function updateKycStatusInStore(
   id: string,
   status: KycStatus
-): KycSubmission | null {
+): Promise<KycSubmission | null> {
   const s = getStore();
   const target = s.kycSubmissions.find((k) => k.id === id);
   if (!target) return null;
   target.status = status;
+  await upsertEcosystemRecord("invites", "kyc", target);
   return target;
 }
 
-export function addAlertInStore(
+export async function addAlertInStore(
   alert: GeofenceHazardAlert
-): GeofenceHazardAlert {
+): Promise<GeofenceHazardAlert> {
   const s = getStore();
   s.alerts = [alert, ...s.alerts];
+  await upsertEcosystemRecord("invites", "alert", alert);
   return alert;
 }
 
-export function toggleAlertInStore(id: string): GeofenceHazardAlert | null {
+export async function toggleAlertInStore(
+  id: string
+): Promise<GeofenceHazardAlert | null> {
   const s = getStore();
   const target = s.alerts.find((a) => a.id === id);
   if (!target) return null;
   target.active = !target.active;
+  await upsertEcosystemRecord("invites", "alert", target);
   return target;
 }

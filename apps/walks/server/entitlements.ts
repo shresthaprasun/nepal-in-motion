@@ -216,7 +216,7 @@ export async function verifySandboxSession(
 ): Promise<
   { valid: true; data: SandboxSessionData } | { valid: false; reason: string }
 > {
-  if (!sessionId || !sessionId.startsWith("cs_demo_")) {
+  if (!sessionId?.startsWith("cs_demo_")) {
     return { valid: false, reason: "Not a sandbox session ID" };
   }
   const rest = sessionId.slice("cs_demo_".length);

@@ -1,3 +1,12 @@
+import {
+  type LocalizedLabel,
+  matchesSearchQuery,
+  NEPAL_PROVINCES,
+  type NepalProvince
+} from "@nepal-in-motion/shared";
+
+export { NEPAL_PROVINCES, type LocalizedLabel, type NepalProvince };
+
 export type CompetitionCategory =
   | "trail-running"
   | "hackathon"
@@ -5,15 +14,6 @@ export type CompetitionCategory =
   | "robotics"
   | "cycling"
   | "cultural-sports";
-
-export type NepalProvince =
-  | "Koshi"
-  | "Madhesh"
-  | "Bagmati"
-  | "Gandaki"
-  | "Lumbini"
-  | "Karnali"
-  | "Sudurpashchim";
 
 export type OrganizerType =
   | "Athletics Federation"
@@ -25,11 +25,6 @@ export type OrganizerType =
 export type CompetitionStatus = "open" | "upcoming" | "live-leaderboard";
 
 export type CompetitionFormat = "Solo" | "Team" | "Solo & Team";
-
-export interface LocalizedLabel {
-  en: string;
-  ne: string;
-}
 
 export interface OrganizerEntity {
   id: string;
@@ -76,7 +71,6 @@ export function filterCompetitions(
   organizersById: Map<string, OrganizerEntity>,
   filter: CompetitionsFilter
 ): Competition[] {
-  const q = filter.query?.trim().toLowerCase() ?? "";
   return competitions.filter((item) => {
     if (filter.category && filter.category !== "all" && item.category !== filter.category) {
       return false;
@@ -87,9 +81,8 @@ export function filterCompetitions(
     if (filter.openOnly && item.status !== "open") {
       return false;
     }
-    if (!q) return true;
     const organizer = organizersById.get(item.organizerId);
-    const haystack = [
+    return matchesSearchQuery(filter.query, [
       item.title.en,
       item.title.ne,
       item.district,
@@ -98,12 +91,9 @@ export function filterCompetitions(
       item.summary.en,
       item.rulesSummary,
       ...item.highlights,
-      organizer?.name.en ?? "",
-      organizer?.name.ne ?? ""
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+      organizer?.name.en,
+      organizer?.name.ne
+    ]);
   });
 }
 
@@ -112,11 +102,9 @@ export function filterOrganizers(
   query: string,
   province: NepalProvince | "all"
 ): OrganizerEntity[] {
-  const q = query.trim().toLowerCase();
   return organizers.filter((org) => {
     if (province !== "all" && org.province !== province) return false;
-    if (!q) return true;
-    const haystack = [
+    return matchesSearchQuery(query, [
       org.name.en,
       org.name.ne,
       org.type,
@@ -124,10 +112,7 @@ export function filterOrganizers(
       org.province,
       org.story.en,
       ...org.certifications
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(q);
+    ]);
   });
 }
 
@@ -139,13 +124,3 @@ export const CATEGORY_LABELS: Record<CompetitionCategory, LocalizedLabel> = {
   cycling: { en: "Mountain & Road Cycling", ne: "साइकल दौड" },
   "cultural-sports": { en: "Heritage & Folk Sports", ne: "परम्परागत खेलकुद" }
 };
-
-export const NEPAL_PROVINCES: NepalProvince[] = [
-  "Koshi",
-  "Madhesh",
-  "Bagmati",
-  "Gandaki",
-  "Lumbini",
-  "Karnali",
-  "Sudurpashchim"
-];

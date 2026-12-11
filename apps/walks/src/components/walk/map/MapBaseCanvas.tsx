@@ -58,6 +58,7 @@ export function MapBaseCanvas({
         }}
       >
         {visibleTiles.map((tile) => (
+          // biome-ignore lint/performance/noImgElement: dynamic tiled map canvas uses raw tile images with absolute positioning
           <img
             key={`${tile.z}-${tile.x}-${tile.y}`}
             src={tile.url}
@@ -100,6 +101,7 @@ export function MapBaseCanvas({
               "--vector-label-opacity": String(vectorLabelOpacity)
             } as CSSProperties
           }
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: vectorMap.innerHtml is sanitized by parseAndSanitizeSvg()
           dangerouslySetInnerHTML={{ __html: vectorMap.innerHtml }}
         />
       ) : null}
@@ -109,6 +111,7 @@ export function MapBaseCanvas({
       overlayRect &&
       overlayVisible &&
       overlayOpacity > 0 ? (
+        // biome-ignore lint/performance/noImgElement: georeferenced 2D map overlay uses dynamic runtime bounds and mix-blend-mode
         <img
           data-testid="official-2d-map-overlay"
           src={config.officialMapOverlay.url}

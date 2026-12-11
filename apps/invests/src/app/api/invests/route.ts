@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   const query = searchParams.get("q") ?? "";
   const diasporaOnly = searchParams.get("diasporaOnly") === "true";
 
-  const { syndicates, ventures } = listInvestsCatalog();
+  const { syndicates, ventures } = await listInvestsCatalog();
   const syndicatesById = new Map(syndicates.map((s) => [s.id, s]));
   const filteredVentures = filterVentures(ventures, syndicatesById, {
     sector,
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       ...syndicate,
       id: syndicate.id || `syn-${Date.now()}`
     };
-    addSyndicate(created);
+    await addSyndicate(created);
     return NextResponse.json({ ok: true, syndicate: created }, { status: 201 });
   }
 
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       ...venture,
       id: venture.id || `deal-${Date.now()}`
     };
-    addVenture(created);
+    await addVenture(created);
     return NextResponse.json({ ok: true, venture: created }, { status: 201 });
   }
 

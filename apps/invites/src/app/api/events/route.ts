@@ -10,10 +10,10 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as EventListing | null;
-  if (!body || !body.id || !body.title?.en) {
+  if (!body?.id || !body.title?.en) {
     return NextResponse.json({ error: "Invalid event payload" }, { status: 400 });
   }
-  const saved = publishEventInStore(body);
+  const saved = await publishEventInStore(body);
   return NextResponse.json({ ok: true, event: saved }, { status: 201 });
 }
 
@@ -27,8 +27,8 @@ export async function PATCH(request: Request) {
   }
   const updated =
     body.action === "book"
-      ? bookSeatInStore(body.eventId)
-      : joinWaitlistInStore(body.eventId);
+      ? await bookSeatInStore(body.eventId)
+      : await joinWaitlistInStore(body.eventId);
   if (!updated) {
     return NextResponse.json(
       { error: "Event not found or capacity reached" },

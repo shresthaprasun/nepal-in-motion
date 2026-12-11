@@ -152,7 +152,7 @@ export function SubmitProjectForm({
   };
 
   return (
-    <section className="ni-form-card" data-testid="submit-project-form">
+    <section className="pillar-form-card" data-testid="submit-project-form">
       <h2 style={{ fontFamily: "var(--font-serif)", marginTop: 0 }}>
         Publish an Open R&amp;D Project or Register a Lab
       </h2>
@@ -170,14 +170,14 @@ export function SubmitProjectForm({
       <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
         <button
           type="button"
-          className={`ni-nav-btn ${kind === "project" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "project" ? "active" : ""}`}
           onClick={() => setKind("project")}
         >
           Publish a Project
         </button>
         <button
           type="button"
-          className={`ni-nav-btn ${kind === "lab" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "lab" ? "active" : ""}`}
           onClick={() => setKind("lab")}
         >
           Register a Research Lab
@@ -221,23 +221,23 @@ export function SubmitProjectForm({
       <form onSubmit={handleSubmit}>
         {kind === "project" ? (
           <>
-            <div className="ni-form-grid">
-              <div className="ni-field">
-                <label htmlFor="ni-title">Project name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-title">Project name</label>
                 <input
-                  id="ni-title"
-                  className="ni-input"
+                  id="pillar-title"
+                  className="pillar-input"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Mustang Wind-Sensor Open Telemetry"
                 />
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab">Research lab / Guild</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab">Research lab / Guild</label>
                 <select
-                  id="ni-lab"
-                  className="ni-select"
+                  id="pillar-lab"
+                  className="pillar-select"
                   value={labId}
                   onChange={(e) => setLabId(e.target.value)}
                 >
@@ -248,11 +248,11 @@ export function SubmitProjectForm({
                   ))}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-domain">Domain</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-domain">Domain</label>
                 <select
-                  id="ni-domain"
-                  className="ni-select"
+                  id="pillar-domain"
+                  className="pillar-select"
                   value={domain}
                   onChange={(e) =>
                     setDomain(e.target.value as InnovationDomain)
@@ -267,11 +267,11 @@ export function SubmitProjectForm({
                   )}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-maturity">Maturity</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-maturity">Maturity</label>
                 <select
-                  id="ni-maturity"
-                  className="ni-select"
+                  id="pillar-maturity"
+                  className="pillar-select"
                   value={maturity}
                   onChange={(e) =>
                     setMaturity(e.target.value as ProjectMaturity)
@@ -284,11 +284,11 @@ export function SubmitProjectForm({
                   ))}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-province">Province</label>
                 <select
-                  id="ni-province"
-                  className="ni-select"
+                  id="pillar-province"
+                  className="pillar-select"
                   value={province}
                   onChange={(e) =>
                     setProvince(e.target.value as NepalProvince)
@@ -301,22 +301,22 @@ export function SubmitProjectForm({
                   ))}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-district">Pilot district</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-district">Pilot district</label>
                 <input
-                  id="ni-district"
-                  className="ni-input"
+                  id="pillar-district"
+                  className="pillar-input"
                   required
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
                   placeholder="e.g. Mustang"
                 />
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-license">Open-source license</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-license">Open-source license</label>
                 <input
-                  id="ni-license"
-                  className="ni-input"
+                  id="pillar-license"
+                  className="pillar-input"
                   value={license}
                   onChange={(e) => setLicense(e.target.value)}
                   placeholder="e.g. MIT, Apache-2.0, CERN-OHL"
@@ -324,21 +324,21 @@ export function SubmitProjectForm({
               </div>
             </div>
 
-            <div className="ni-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="ni-stack">Tech stack (comma-separated)</label>
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-stack">Tech stack (comma-separated)</label>
               <input
-                id="ni-stack"
-                className="ni-input"
+                id="pillar-stack"
+                className="pillar-input"
                 value={techStack}
                 onChange={(e) => setTechStack(e.target.value)}
                 placeholder="e.g. LoRaWAN, Rust, Solar MPPT, Open Data"
               />
             </div>
 
-            <div className="ni-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="ni-summary">Project overview &amp; field notes</label>
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-summary">Project overview &amp; field notes</label>
               <textarea
-                id="ni-summary"
+                id="pillar-summary"
                 required
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
@@ -346,7 +346,7 @@ export function SubmitProjectForm({
               />
             </div>
 
-            <label className="ni-checkbox" style={{ marginBottom: "16px" }}>
+            <label className="pillar-checkbox" style={{ marginBottom: "16px" }}>
               <input
                 type="checkbox"
                 checked={openForContributors}
@@ -357,23 +357,23 @@ export function SubmitProjectForm({
           </>
         ) : (
           <>
-            <div className="ni-form-grid">
-              <div className="ni-field">
-                <label htmlFor="ni-lab-name">Lab / Guild name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-name">Lab / Guild name</label>
                 <input
-                  id="ni-lab-name"
-                  className="ni-input"
+                  id="pillar-lab-name"
+                  className="pillar-input"
                   required
                   value={labName}
                   onChange={(e) => setLabName(e.target.value)}
                   placeholder="e.g. Dharan Open Robotics Lab"
                 />
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab-type">Lab type</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-type">Lab type</label>
                 <select
-                  id="ni-lab-type"
-                  className="ni-select"
+                  id="pillar-lab-type"
+                  className="pillar-select"
                   value={labType}
                   onChange={(e) => setLabType(e.target.value as LabType)}
                 >
@@ -384,11 +384,11 @@ export function SubmitProjectForm({
                   ))}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-province">Province</label>
                 <select
-                  id="ni-lab-province"
-                  className="ni-select"
+                  id="pillar-lab-province"
+                  className="pillar-select"
                   value={labProvince}
                   onChange={(e) =>
                     setLabProvince(e.target.value as NepalProvince)
@@ -401,22 +401,22 @@ export function SubmitProjectForm({
                   ))}
                 </select>
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-district">District</label>
                 <input
-                  id="ni-lab-district"
-                  className="ni-input"
+                  id="pillar-lab-district"
+                  className="pillar-input"
                   required
                   value={labDistrict}
                   onChange={(e) => setLabDistrict(e.target.value)}
                   placeholder="e.g. Sunsari"
                 />
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab-founded">Founded year</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-founded">Founded year</label>
                 <input
-                  id="ni-lab-founded"
-                  className="ni-input"
+                  id="pillar-lab-founded"
+                  className="pillar-input"
                   type="number"
                   min={1990}
                   max={2030}
@@ -424,11 +424,11 @@ export function SubmitProjectForm({
                   onChange={(e) => setLabFounded(e.target.value)}
                 />
               </div>
-              <div className="ni-field">
-                <label htmlFor="ni-lab-contributors">Active contributors</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-lab-contributors">Active contributors</label>
                 <input
-                  id="ni-lab-contributors"
-                  className="ni-input"
+                  id="pillar-lab-contributors"
+                  className="pillar-input"
                   type="number"
                   min={1}
                   value={labContributors}
@@ -437,10 +437,10 @@ export function SubmitProjectForm({
               </div>
             </div>
 
-            <div className="ni-field" style={{ marginBottom: "16px" }}>
-              <label htmlFor="ni-lab-mission">Research mission</label>
+            <div className="pillar-field" style={{ marginBottom: "16px" }}>
+              <label htmlFor="pillar-lab-mission">Research mission</label>
               <textarea
-                id="ni-lab-mission"
+                id="pillar-lab-mission"
                 required
                 value={labMission}
                 onChange={(e) => setLabMission(e.target.value)}
@@ -453,7 +453,7 @@ export function SubmitProjectForm({
         <div>
           <button
             type="submit"
-            className="ni-btn ni-btn--primary"
+            className="pillar-btn pillar-btn--primary"
             disabled={busy}
           >
             {busy ? "Publishing..." : "Publish to Nepal Innovates"}

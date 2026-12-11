@@ -77,7 +77,7 @@ function parseRelevantApps(raw: string): RelevantAppLink[] {
       return {
         id: `app-${Date.now()}-${i}`,
         name: name || "Companion App",
-        url: url && /^https?:\/\//i.test(url) ? url : "https://nepalinvites.com",
+        url: url && /^https?:\/\//i.test(url) ? url : "https://nepalinmotion.com",
         category: category || "App"
       };
     });
@@ -129,7 +129,7 @@ export function StudioAdminModal({
     "27.7215, 85.3620, 1365, 110"
   );
   const [relevantAppsRaw, setRelevantAppsRaw] = useState(
-    "Nepal Invites Portal | https://nepalinvites.com | Companion"
+    "Nepal in Motion Portal | https://nepalinmotion.com | Companion"
   );
   const [defaultAudioUrl, setDefaultAudioUrl] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
@@ -554,7 +554,7 @@ export function StudioAdminModal({
                 data-testid="new-site-relevant-apps"
                 value={relevantAppsRaw}
                 onChange={(e) => setRelevantAppsRaw(e.target.value)}
-                placeholder="Nepal Invites Portal | https://nepalinvites.com | Companion"
+                placeholder="Nepal in Motion Portal | https://nepalinmotion.com | Companion"
                 style={inputStyle}
               />
             </label>

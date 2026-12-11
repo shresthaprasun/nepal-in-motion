@@ -35,7 +35,7 @@ export async function handlePostVote(request: Request): Promise<Response> {
   if (
     !siteId ||
     !SITE_ID_PATTERN.test(siteId) ||
-    !Object.prototype.hasOwnProperty.call(DEFAULT_VOTE_BASELINES, siteId)
+    !Object.hasOwn(DEFAULT_VOTE_BASELINES, siteId)
   ) {
     return jsonResponse({ error: "Invalid siteId" }, 400);
   }

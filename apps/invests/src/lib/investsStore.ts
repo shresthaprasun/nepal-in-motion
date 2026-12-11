@@ -1,40 +1,30 @@
+import { createPillarCatalogRepository } from "@nepal-in-motion/shared";
 import { INITIAL_SYNDICATES, INITIAL_VENTURES } from "../data/seedCatalog";
 import type { SyndicateEntity, VentureDeal } from "./types";
 
-interface InvestsState {
+const repo = createPillarCatalogRepository<VentureDeal, SyndicateEntity>({
+  pillar: "invests",
+  itemKind: "venture",
+  entityKind: "syndicate",
+  storeKey: "__nepal_invests_store__",
+  seedItems: INITIAL_VENTURES,
+  seedEntities: INITIAL_SYNDICATES
+});
+
+export async function listInvestsCatalog(): Promise<{
   syndicates: SyndicateEntity[];
   ventures: VentureDeal[];
+}> {
+  const { items, entities } = await repo.list();
+  return { syndicates: entities, ventures: items };
 }
 
-const globalKey = "__nepal_invests_store__";
-const globalObj = globalThis as unknown as Record<string, InvestsState | undefined>;
-
-function getState(): InvestsState {
-  if (!globalObj[globalKey]) {
-    globalObj[globalKey] = {
-      syndicates: [...INITIAL_SYNDICATES],
-      ventures: [...INITIAL_VENTURES]
-    };
-  }
-  return globalObj[globalKey];
+export async function addSyndicate(
+  syndicate: SyndicateEntity
+): Promise<SyndicateEntity> {
+  return repo.addEntity(syndicate);
 }
 
-export function listInvestsCatalog(): InvestsState {
-  const state = getState();
-  return {
-    syndicates: [...state.syndicates],
-    ventures: [...state.ventures]
-  };
-}
-
-export function addSyndicate(syndicate: SyndicateEntity): SyndicateEntity {
-  const state = getState();
-  state.syndicates = [syndicate, ...state.syndicates];
-  return syndicate;
-}
-
-export function addVenture(venture: VentureDeal): VentureDeal {
-  const state = getState();
-  state.ventures = [venture, ...state.ventures];
-  return venture;
+export async function addVenture(venture: VentureDeal): Promise<VentureDeal> {
+  return repo.addItem(venture);
 }

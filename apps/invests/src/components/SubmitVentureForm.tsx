@@ -161,7 +161,7 @@ export function SubmitVentureForm({
   };
 
   return (
-    <section className="nv-form-card" data-testid="submit-venture-form">
+    <section className="pillar-form-card" data-testid="submit-venture-form">
       <h2 style={{ fontFamily: "var(--font-serif)", marginTop: 0 }}>
         Pitch a Nepali Venture or Register a Syndicate
       </h2>
@@ -179,14 +179,14 @@ export function SubmitVentureForm({
       <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
         <button
           type="button"
-          className={`nv-nav-btn ${kind === "venture" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "venture" ? "active" : ""}`}
           onClick={() => setKind("venture")}
         >
           Pitch a Venture
         </button>
         <button
           type="button"
-          className={`nv-nav-btn ${kind === "syndicate" ? "active" : ""}`}
+          className={`pillar-nav-btn ${kind === "syndicate" ? "active" : ""}`}
           onClick={() => setKind("syndicate")}
         >
           Register a Syndicate
@@ -230,23 +230,23 @@ export function SubmitVentureForm({
       <form onSubmit={handleSubmit}>
         {kind === "venture" ? (
           <>
-            <div className="nv-form-grid">
-              <div className="nv-field">
-                <label htmlFor="nv-title">Venture / Deal name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-title">Venture / Deal name</label>
                 <input
-                  id="nv-title"
-                  className="nv-input"
+                  id="pillar-title"
+                  className="pillar-input"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Chitwan Cold-Chain Dairy Logistics"
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syndicate">Lead syndicate</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syndicate">Lead syndicate</label>
                 <select
-                  id="nv-syndicate"
-                  className="nv-select"
+                  id="pillar-syndicate"
+                  className="pillar-select"
                   value={syndicateId}
                   onChange={(e) => setSyndicateId(e.target.value)}
                 >
@@ -257,11 +257,11 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-sector">Sector</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-sector">Sector</label>
                 <select
-                  id="nv-sector"
-                  className="nv-select"
+                  id="pillar-sector"
+                  className="pillar-select"
                   value={sector}
                   onChange={(e) => setSector(e.target.value as VentureSector)}
                 >
@@ -272,11 +272,11 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-stage">Stage</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-stage">Stage</label>
                 <select
-                  id="nv-stage"
-                  className="nv-select"
+                  id="pillar-stage"
+                  className="pillar-select"
                   value={stage}
                   onChange={(e) => setStage(e.target.value as FundingStage)}
                 >
@@ -287,11 +287,11 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-province">Province</label>
                 <select
-                  id="nv-province"
-                  className="nv-select"
+                  id="pillar-province"
+                  className="pillar-select"
                   value={province}
                   onChange={(e) =>
                     setProvince(e.target.value as NepalProvince)
@@ -304,33 +304,33 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-district">District</label>
                 <input
-                  id="nv-district"
-                  className="nv-input"
+                  id="pillar-district"
+                  className="pillar-input"
                   required
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
                   placeholder="e.g. Chitwan"
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-target">Target raise (USD)</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-target">Target raise (USD)</label>
                 <input
-                  id="nv-target"
-                  className="nv-input"
+                  id="pillar-target"
+                  className="pillar-input"
                   type="number"
                   min={1000}
                   value={targetUsd}
                   onChange={(e) => setTargetUsd(e.target.value)}
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-ticket">Minimum ticket (USD)</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-ticket">Minimum ticket (USD)</label>
                 <input
-                  id="nv-ticket"
-                  className="nv-input"
+                  id="pillar-ticket"
+                  className="pillar-input"
                   type="number"
                   min={500}
                   value={minTicketUsd}
@@ -339,23 +339,23 @@ export function SubmitVentureForm({
               </div>
             </div>
 
-            <div className="nv-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="nv-metrics">
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-metrics">
                 Impact metrics (comma-separated)
               </label>
               <input
-                id="nv-metrics"
-                className="nv-input"
+                id="pillar-metrics"
+                className="pillar-input"
                 value={impactMetrics}
                 onChange={(e) => setImpactMetrics(e.target.value)}
                 placeholder="e.g. 200 Farmer Suppliers, Solar Powered, Export Ready"
               />
             </div>
 
-            <div className="nv-field" style={{ marginBottom: "14px" }}>
-              <label htmlFor="nv-summary">Thesis &amp; use of funds</label>
+            <div className="pillar-field" style={{ marginBottom: "14px" }}>
+              <label htmlFor="pillar-summary">Thesis &amp; use of funds</label>
               <textarea
-                id="nv-summary"
+                id="pillar-summary"
                 required
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
@@ -363,7 +363,7 @@ export function SubmitVentureForm({
               />
             </div>
 
-            <label className="nv-checkbox" style={{ marginBottom: "16px" }}>
+            <label className="pillar-checkbox" style={{ marginBottom: "16px" }}>
               <input
                 type="checkbox"
                 checked={diasporaEligible}
@@ -374,23 +374,23 @@ export function SubmitVentureForm({
           </>
         ) : (
           <>
-            <div className="nv-form-grid">
-              <div className="nv-field">
-                <label htmlFor="nv-syn-name">Syndicate / Fund name</label>
+            <div className="pillar-form-grid">
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-name">Syndicate / Fund name</label>
                 <input
-                  id="nv-syn-name"
-                  className="nv-input"
+                  id="pillar-syn-name"
+                  className="pillar-input"
                   required
                   value={synName}
                   onChange={(e) => setSynName(e.target.value)}
                   placeholder="e.g. Sagarmatha Founders Fund"
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syn-type">Entity type</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-type">Entity type</label>
                 <select
-                  id="nv-syn-type"
-                  className="nv-select"
+                  id="pillar-syn-type"
+                  className="pillar-select"
                   value={synType}
                   onChange={(e) => setSynType(e.target.value as SyndicateType)}
                 >
@@ -401,11 +401,11 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syn-province">Province</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-province">Province</label>
                 <select
-                  id="nv-syn-province"
-                  className="nv-select"
+                  id="pillar-syn-province"
+                  className="pillar-select"
                   value={synProvince}
                   onChange={(e) =>
                     setSynProvince(e.target.value as NepalProvince)
@@ -418,22 +418,22 @@ export function SubmitVentureForm({
                   ))}
                 </select>
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syn-district">District</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-district">District</label>
                 <input
-                  id="nv-syn-district"
-                  className="nv-input"
+                  id="pillar-syn-district"
+                  className="pillar-input"
                   required
                   value={synDistrict}
                   onChange={(e) => setSynDistrict(e.target.value)}
                   placeholder="e.g. Lalitpur"
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syn-founded">Founded year</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-founded">Founded year</label>
                 <input
-                  id="nv-syn-founded"
-                  className="nv-input"
+                  id="pillar-syn-founded"
+                  className="pillar-input"
                   type="number"
                   min={1990}
                   max={2030}
@@ -441,11 +441,11 @@ export function SubmitVentureForm({
                   onChange={(e) => setSynFounded(e.target.value)}
                 />
               </div>
-              <div className="nv-field">
-                <label htmlFor="nv-syn-portfolio">Portfolio ventures</label>
+              <div className="pillar-field">
+                <label htmlFor="pillar-syn-portfolio">Portfolio ventures</label>
                 <input
-                  id="nv-syn-portfolio"
-                  className="nv-input"
+                  id="pillar-syn-portfolio"
+                  className="pillar-input"
                   type="number"
                   min={0}
                   value={synPortfolio}
@@ -454,10 +454,10 @@ export function SubmitVentureForm({
               </div>
             </div>
 
-            <div className="nv-field" style={{ marginBottom: "16px" }}>
-              <label htmlFor="nv-syn-thesis">Investment thesis</label>
+            <div className="pillar-field" style={{ marginBottom: "16px" }}>
+              <label htmlFor="pillar-syn-thesis">Investment thesis</label>
               <textarea
-                id="nv-syn-thesis"
+                id="pillar-syn-thesis"
                 required
                 value={synThesis}
                 onChange={(e) => setSynThesis(e.target.value)}
@@ -470,7 +470,7 @@ export function SubmitVentureForm({
         <div>
           <button
             type="submit"
-            className="nv-btn nv-btn--primary"
+            className="pillar-btn pillar-btn--primary"
             disabled={busy}
           >
             {busy ? "Submitting..." : "Publish to Nepal Invests"}
