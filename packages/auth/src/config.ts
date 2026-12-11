@@ -13,30 +13,60 @@ export interface AuthUserSummary {
   provider?: string;
 }
 
-const ALLOWED_REDIRECT_HOSTS = new Set([
-  "nepalinmotion.com",
-  "www.nepalinmotion.com",
-  "accounts.nepalinmotion.com",
-  "invites.nepalinmotion.com",
-  "walks.nepalinmotion.com",
-  "makes.nepalinmotion.com",
-  "competes.nepalinmotion.com",
-  "invests.nepalinmotion.com",
-  "innovates.nepalinmotion.com",
-  "nepalinvites.com",
-  "www.nepalinvites.com",
-  "walk.nepalinvites.com",
-  "localhost",
-  "127.0.0.1"
-]);
+const ALLOWED_APEX_DOMAINS = ["nepalinmotion.com", "nepalinvites.com"] as const;
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
+
+function isAllowedRedirectHost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  if (LOCAL_HOSTS.has(lower)) return true;
+  return ALLOWED_APEX_DOMAINS.some(
+    (apex) => lower === apex || lower.endsWith(`.${apex}`)
+  );
+}
+
+/**
+ * Normalizes a cookie domain so accidental URLs (e.g. "https://www.nepalinmotion.com/")
+ * don't throw `TypeError: option domain is invalid` in the cookie serializer.
+ */
+export function normalizeCookieDomain(
+  raw: string | null | undefined
+): string | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+
+  let host = trimmed;
+  if (/^https?:\/\//i.test(host)) {
+    try {
+      host = new URL(host).hostname;
+    } catch {
+      return undefined;
+    }
+  } else {
+    host = host.replace(/\/.*$/, "");
+  }
+
+  host = host.toLowerCase();
+  if (!host || LOCAL_HOSTS.has(host)) return undefined;
+
+  if (host.startsWith("www.")) {
+    host = `.${host.slice(4)}`;
+  }
+
+  return host;
+}
 
 export function readAuthConfig(): AuthConfig {
   return {
     supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
-    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
-    cookieDomain: process.env.NEXT_PUBLIC_COOKIE_DOMAIN || undefined,
-    accountsUrl:
+    supabaseAnonKey:
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ??
+      "",
+    cookieDomain: normalizeCookieDomain(process.env.NEXT_PUBLIC_COOKIE_DOMAIN),
+    accountsUrl: (
       process.env.NEXT_PUBLIC_ACCOUNTS_URL ?? "http://localhost:5175"
+    ).replace(/\/+$/, "")
   };
 }
 
@@ -60,7 +90,7 @@ export function resolveSafeRedirectUrl(
   try {
     const parsed = new URL(trimmed);
     const isHttp = parsed.protocol === "https:" || parsed.protocol === "http:";
-    if (isHttp && ALLOWED_REDIRECT_HOSTS.has(parsed.hostname)) {
+    if (isHttp && isAllowedRedirectHost(parsed.hostname)) {
       return parsed.toString();
     }
   } catch {
@@ -85,8 +115,9 @@ export function buildSharedCookieOptions(cookieDomain?: string): {
   secure: boolean;
 } {
   const isProd = process.env.NODE_ENV === "production";
+  const normalizedDomain = normalizeCookieDomain(cookieDomain);
   return {
-    ...(cookieDomain ? { domain: cookieDomain } : {}),
+    ...(normalizedDomain ? { domain: normalizedDomain } : {}),
     path: "/",
     sameSite: "lax",
     secure: isProd

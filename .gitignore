@@ -18,6 +18,7 @@ blob-report/
 
 # Environment & local state
 .env
+.env.dev
 .env.local
 .env.*.local
 

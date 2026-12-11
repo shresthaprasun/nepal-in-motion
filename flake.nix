@@ -259,7 +259,7 @@
               runtimeInputs = [ pkgs.docker-client pkgs.git ];
               text = ''
                 ${loadEnvSnippet}
-                IMAGE_NAME="''${IMAGE_NAME:-nepal-in-motion-walks}"
+                IMAGE_NAME="''${IMAGE_NAME:-nepal-walks}"
                 IMAGE_TAG="''${IMAGE_TAG:-dev}"
                 DOCKER_PLATFORM="''${DOCKER_PLATFORM:-}"
 
@@ -304,7 +304,7 @@
                 DEV_SERVER_USER="''${DEV_SERVER_USER:-deploy}"
                 DEV_SERVER_PORT="''${DEV_SERVER_PORT:-22}"
                 DEV_SERVER_DIR="''${DEV_SERVER_DIR:-/opt/nepal-in-motion}"
-                IMAGE_NAME="''${IMAGE_NAME:-nepal-in-motion-walks}"
+                IMAGE_NAME="''${IMAGE_NAME:-nepal-walks}"
                 IMAGE_TAG="''${IMAGE_TAG:-dev}"
                 DOCKER_PLATFORM="''${DOCKER_PLATFORM:-linux/amd64}"
                 HOST_PORT="''${HOST_PORT:-4173}"
