@@ -58,13 +58,21 @@ export function useAuthSession(): UseAuthSessionResult {
       };
     };
 
-    client.auth
-      .getUser()
-      .then(({ data }: { data: { user: RawAuthUser | null } }) => {
-        if (!mounted) return;
-        setUser(mapUser(data.user));
-        setLoading(false);
-      });
+    const syncUser = () => {
+      client.auth
+        .getUser()
+        .then(({ data }: { data: { user: RawAuthUser | null } }) => {
+          if (!mounted) return;
+          setUser(mapUser(data.user));
+          setLoading(false);
+        })
+        .catch(() => {
+          if (!mounted) return;
+          setLoading(false);
+        });
+    };
+
+    syncUser();
 
     const { data: sub } = client.auth.onAuthStateChange(
       (_event: string, session: { user: RawAuthUser | null } | null) => {
@@ -74,9 +82,18 @@ export function useAuthSession(): UseAuthSessionResult {
       }
     );
 
+    const onFocus = () => syncUser();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") syncUser();
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => {
       mounted = false;
       sub.subscription.unsubscribe();
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 

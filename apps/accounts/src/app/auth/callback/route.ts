@@ -17,14 +17,29 @@ export async function GET(request: Request) {
   );
 
   const cookieStore = await cookies();
+  const pendingCookies: Array<{
+    name: string;
+    value: string;
+    options?: Parameters<NextResponse["cookies"]["set"]>[2];
+  }> = [];
+
   const supabase = createServerSupabaseClient({
     getAll: () => cookieStore.getAll(),
     setAll: (cookiesToSet) => {
       for (const { name, value, options } of cookiesToSet) {
         cookieStore.set(name, value, options);
+        pendingCookies.push({ name, value, options });
       }
     }
   });
+
+  const redirectWithCookies = (target: string | URL) => {
+    const response = NextResponse.redirect(target);
+    for (const { name, value, options } of pendingCookies) {
+      response.cookies.set(name, value, options);
+    }
+    return response;
+  };
 
   if (!supabase) {
     return NextResponse.redirect(new URL("/?error=supabase_not_configured", url.origin));
@@ -33,11 +48,11 @@ export async function GET(request: Request) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (error) {
-      return NextResponse.redirect(
+      return redirectWithCookies(
         new URL(`/?error=${encodeURIComponent(error.message)}`, url.origin)
       );
     }
-    return NextResponse.redirect(safeNext);
+    return redirectWithCookies(safeNext);
   }
 
   if (tokenHash && type) {
@@ -46,12 +61,12 @@ export async function GET(request: Request) {
       type
     });
     if (error) {
-      return NextResponse.redirect(
+      return redirectWithCookies(
         new URL(`/?error=${encodeURIComponent(error.message)}`, url.origin)
       );
     }
-    return NextResponse.redirect(safeNext);
+    return redirectWithCookies(safeNext);
   }
 
-  return NextResponse.redirect(safeNext);
+  return redirectWithCookies(safeNext);
 }

@@ -57,15 +57,15 @@ export function normalizeCookieDomain(
 
 export function readAuthConfig(): AuthConfig {
   return {
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "",
     supabaseAnonKey:
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY?.trim() ||
       "",
     cookieDomain: normalizeCookieDomain(process.env.NEXT_PUBLIC_COOKIE_DOMAIN),
     accountsUrl: (
-      process.env.NEXT_PUBLIC_ACCOUNTS_URL ?? "http://localhost:5175"
+      process.env.NEXT_PUBLIC_ACCOUNTS_URL?.trim() || "http://localhost:5175"
     ).replace(/\/+$/, "")
   };
 }
