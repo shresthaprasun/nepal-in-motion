@@ -7,7 +7,7 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @nepal-in-motion/portal dev",
+    "dev": "pnpm -r --parallel --filter './apps/*' dev",
     "dev:portal": "pnpm --filter @nepal-in-motion/portal dev",
     "dev:invites": "pnpm --filter @nepal-in-motion/invites dev",
     "dev:walks": "pnpm --filter @nepal-in-motion/walks dev",

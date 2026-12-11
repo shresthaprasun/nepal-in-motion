@@ -14,10 +14,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getGuideBySlug(slug);
   if (!guide) {
-    return { title: "Travel Guide Not Found — Nepal Invites Walks" };
+    return { title: "Travel Guide Not Found — nepal-walks" };
   }
   return {
-    title: `${guide.title} — Nepal Invites Walks`,
+    title: `${guide.title} — nepal-walks`,
     description: guide.summary
   };
 }

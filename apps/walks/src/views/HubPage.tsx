@@ -171,7 +171,7 @@ export function HubPage(): JSX.Element {
   );
 
   useEffect(() => {
-    document.title = "nepal-invites/walks — Living Heritage Maps & Audio Walks";
+    document.title = "nepal-walks — Living Heritage Maps & Audio Walks";
   }, []);
 
   useEffect(() => {
@@ -502,7 +502,7 @@ export function HubPage(): JSX.Element {
         </section>
 
         <footer className="hub-footer" style={{ marginTop: "32px" }}>
-          <span>nepal-invites/walks</span>
+          <span>nepal-walks</span>
           <a href="#accessible-sites">Back to top</a>
         </footer>
       </main>

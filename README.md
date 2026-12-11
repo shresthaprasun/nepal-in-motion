@@ -29,7 +29,7 @@ pnpm test:e2e:invites
 pnpm test:e2e:walks
 ```
 
-Run any individual app locally:
+Run all apps together (`pnpm dev`) or any individual app locally:
 
 ```bash
 pnpm dev:portal     # http://localhost:5170
@@ -46,7 +46,8 @@ pnpm dev:innovates  # http://localhost:5179
 
 ```bash
 pnpm dev:local                      # Build & start container in background
-pnpm dev:local:start portal         # Start portal inside Docker (also: invites, walks, makes, competes, invests, innovates, accounts)
+pnpm dev:local:start                # Start ALL apps inside Docker (5170, 5173-5179)
+pnpm dev:local:start portal         # Or start a single app (invites, walks, makes, competes, invests, innovates, accounts)
 pnpm dev:local:shell                # Open bash inside container
 pnpm dev:local:exec pnpm test       # Run any command inside container
 pnpm dev:local:down                 # Stop container

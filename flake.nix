@@ -161,7 +161,8 @@
                 run_compose -f docker-compose.yml up -d --build "$@"
                 echo ""
                 echo "Dev container is running! Next steps:"
-                echo "  pnpm dev:local:start              # Start Vite dev server on http://localhost:''${DEV_PORT:-5173}"
+                echo "  pnpm dev:local:start              # Start ALL dev servers (5170, 5173-5179)"
+                echo "  pnpm dev:local:start <app>        # Start one app (portal|walks|invites|accounts|makes|competes|invests|innovates)"
                 echo "  pnpm dev:local:shell              # Open interactive bash shell inside container"
                 echo "  pnpm dev:local:exec pnpm test     # Run any command inside container"
                 echo "  pnpm dev:local:down               # Stop and remove container"
@@ -175,28 +176,45 @@
                 ${loadEnvSnippet}
                 ${composeHelperSnippet}
                 ensure_dev_container
-                TARGET_APP="''${1:-portal}"
-                case "$TARGET_APP" in
-                  invites|web)
-                    PKG="@nepal-in-motion/invites"; PORT="5174" ;;
-                  walks|walk)
-                    PKG="@nepal-in-motion/walks"; PORT="5173" ;;
-                  makes)
-                    PKG="@nepal-in-motion/makes"; PORT="5176" ;;
-                  competes)
-                    PKG="@nepal-in-motion/competes"; PORT="5177" ;;
-                  invests)
-                    PKG="@nepal-in-motion/invests"; PORT="5178" ;;
-                  innovates)
-                    PKG="@nepal-in-motion/innovates"; PORT="5179" ;;
-                  accounts)
-                    PKG="@nepal-in-motion/accounts"; PORT="5175" ;;
-                  *)
-                    PKG="@nepal-in-motion/portal"; PORT="5170" ;;
-                esac
-                echo "Starting $PKG Next.js dev server inside container on http://localhost:$PORT ..."
-                run_compose -f docker-compose.yml exec nim-dev \
-                  sh -c "pnpm install --frozen-lockfile && pnpm --filter @nepal-in-motion/shared build && pnpm --filter @nepal-in-motion/auth build && pnpm --filter $PKG exec next dev -H 0.0.0.0 -p $PORT"
+                TARGET_APP="''${1:-all}"
+                if [[ "$TARGET_APP" == "all" ]]; then
+                  echo "Starting ALL Nepal in Motion Next.js dev servers inside container..."
+                  echo "  portal    → http://localhost:''${PORTAL_DEV_PORT:-5170}"
+                  echo "  walks     → http://localhost:''${WALKS_DEV_PORT:-5173}"
+                  echo "  invites   → http://localhost:''${INVITES_DEV_PORT:-5174}"
+                  echo "  accounts  → http://localhost:''${ACCOUNTS_DEV_PORT:-5175}"
+                  echo "  makes     → http://localhost:''${MAKES_DEV_PORT:-5176}"
+                  echo "  competes  → http://localhost:''${COMPETES_DEV_PORT:-5177}"
+                  echo "  invests   → http://localhost:''${INVESTS_DEV_PORT:-5178}"
+                  echo "  innovates → http://localhost:''${INNOVATES_DEV_PORT:-5179}"
+                  run_compose -f docker-compose.yml exec nim-dev \
+                    sh -c "pnpm install --frozen-lockfile && pnpm --filter @nepal-in-motion/shared build && pnpm --filter @nepal-in-motion/auth build && HOSTNAME=0.0.0.0 pnpm -r --parallel --filter './apps/*' dev"
+                else
+                  case "$TARGET_APP" in
+                    portal)
+                      PKG="@nepal-in-motion/portal"; PORT="5170" ;;
+                    invites|web)
+                      PKG="@nepal-in-motion/invites"; PORT="5174" ;;
+                    walks|walk)
+                      PKG="@nepal-in-motion/walks"; PORT="5173" ;;
+                    makes)
+                      PKG="@nepal-in-motion/makes"; PORT="5176" ;;
+                    competes)
+                      PKG="@nepal-in-motion/competes"; PORT="5177" ;;
+                    invests)
+                      PKG="@nepal-in-motion/invests"; PORT="5178" ;;
+                    innovates)
+                      PKG="@nepal-in-motion/innovates"; PORT="5179" ;;
+                    accounts)
+                      PKG="@nepal-in-motion/accounts"; PORT="5175" ;;
+                    *)
+                      echo "Unknown app '$TARGET_APP'. Valid targets: all, portal, walks, invites, accounts, makes, competes, invests, innovates" >&2
+                      exit 1 ;;
+                  esac
+                  echo "Starting $PKG Next.js dev server inside container on http://localhost:$PORT ..."
+                  run_compose -f docker-compose.yml exec nim-dev \
+                    sh -c "pnpm install --frozen-lockfile && pnpm --filter @nepal-in-motion/shared build && pnpm --filter @nepal-in-motion/auth build && pnpm --filter $PKG exec next dev -H 0.0.0.0 -p $PORT"
+                fi
               '';
             };
 

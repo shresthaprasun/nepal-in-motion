@@ -18,11 +18,11 @@ export function GuidePage({ slug }: { slug?: string }): JSX.Element {
 
   useEffect(() => {
     if (activeGuide) {
-      document.title = `${activeGuide.title} — nepal-invites/walks`;
+      document.title = `${activeGuide.title} — nepal-walks`;
     } else if (isUnknownSlug) {
-      document.title = "Travel Guide Not Found — nepal-invites/walks";
+      document.title = "Travel Guide Not Found — nepal-walks";
     } else {
-      document.title = "Pashupatinath Visitor Guides — nepal-invites/walks";
+      document.title = "Pashupatinath Visitor Guides — nepal-walks";
     }
   }, [activeGuide, isUnknownSlug]);
 
@@ -38,7 +38,7 @@ export function GuidePage({ slug }: { slug?: string }): JSX.Element {
             <span className="hub-brand-mark" aria-hidden="true">
               <TempleIcon size={20} />
             </span>
-            <span>nepal-invites/walks</span>
+            <span>nepal-walks</span>
           </Link>
 
           <nav className="hub-nav" aria-label="Guide navigation">
@@ -313,7 +313,7 @@ export function GuidePage({ slug }: { slug?: string }): JSX.Element {
 
         <footer className="hub-footer">
           <span>
-            nepal-invites/walks · Culturally vetted Pashupatinath visitor guides
+            nepal-walks · Culturally vetted Pashupatinath visitor guides
           </span>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
             <Link href="/">Sites Hub</Link>

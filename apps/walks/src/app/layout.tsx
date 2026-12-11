@@ -5,7 +5,7 @@ import "../styles/global.css";
 import { PwaBootstrap } from "../components/PwaBootstrap";
 
 export const metadata: Metadata = {
-  title: "nepal-invites/walks — Living Heritage Audio Walks",
+  title: "nepal-walks — Living Heritage Audio Walks",
   description:
     "Self-guided 2.5D illustrated maps, etiquette guidance, and offline audio walks for Nepal's living heritage sites.",
   manifest: "/manifest.webmanifest",

@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD)
 
-- **Product Name:** nepal-invites/walks
+- **Product Name:** nepal-walks
 - **Tagline:** Self-guided maps & audio stories for living heritage sites
 - **Pilot Site:** Pashupatinath Temple Complex (`/pashupati`)
 - **Platform:** Mobile-first Progressive Web App (PWA)

@@ -54,7 +54,7 @@ async function dispatchReceiptEmail(
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: "Nepal Invites Walks <walks@nepalinvites.com>",
+        from: "Nepal Walks <walks@nepalinmotion.com>",
         to: [params.email],
         subject: `Your ${params.siteId} Audio Walk Pass & Magic Link`,
         text: `Thank you for unlocking your Nepal Heritage Audio Walk. Restore your pass anytime on any device: ${absoluteMagicLink}`
