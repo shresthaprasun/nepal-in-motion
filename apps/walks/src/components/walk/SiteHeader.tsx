@@ -11,6 +11,7 @@ export interface SiteHeaderProps {
   isUnlocked: boolean;
   offlineMeta: OfflineSiteMetadata | null;
   editorMode: boolean;
+  canEdit?: boolean;
   onOfflineSaved: (meta: OfflineSiteMetadata) => void;
   onToggleEditorMode: () => void;
   onOpenEtiquette: () => void;
@@ -21,6 +22,7 @@ export function SiteHeader({
   isUnlocked,
   offlineMeta,
   editorMode,
+  canEdit = true,
   onOfflineSaved,
   onToggleEditorMode,
   onOpenEtiquette
@@ -105,29 +107,31 @@ export function SiteHeader({
         >
           <AccountBadge compact />
 
-          <button
-            type="button"
-            className="btn btn-secondary"
-            data-testid={editorMode ? "editor-done-btn" : "editor-enter-btn"}
-            aria-pressed={editorMode}
-            onClick={onToggleEditorMode}
-            style={{
-              fontSize: "0.76rem",
-              padding: "5px 10px",
-              minHeight: "34px",
-              whiteSpace: "nowrap",
-              ...(editorMode
-                ? {
-                    backgroundColor: "var(--color-gold)",
-                    color: "#ffffff",
-                    borderColor: "var(--color-gold)"
-                  }
-                : {})
-            }}
-          >
-            <EditIcon size={14} />
-            <span>{editorMode ? "Done" : "Edit"}</span>
-          </button>
+          {canEdit ? (
+            <button
+              type="button"
+              className="btn btn-secondary"
+              data-testid={editorMode ? "editor-done-btn" : "editor-enter-btn"}
+              aria-pressed={editorMode}
+              onClick={onToggleEditorMode}
+              style={{
+                fontSize: "0.76rem",
+                padding: "5px 10px",
+                minHeight: "34px",
+                whiteSpace: "nowrap",
+                ...(editorMode
+                  ? {
+                      backgroundColor: "var(--color-gold)",
+                      color: "#ffffff",
+                      borderColor: "var(--color-gold)"
+                    }
+                  : {})
+              }}
+            >
+              <EditIcon size={14} />
+              <span>{editorMode ? "Done" : "Edit"}</span>
+            </button>
+          ) : null}
 
           <button
             type="button"

@@ -127,7 +127,7 @@ export const INITIAL_EVENTS: EventListing[] = [
     host: {
       id: "host-ku-youth-03",
       name: "Kathmandu Valley Youth Culinary Collective",
-      profileType: "organization",
+      profileType: "group",
       tier: "identity_verified",
       rating: 4.86,
       completedEvents: 14,

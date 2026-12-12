@@ -378,6 +378,110 @@ describe("server/handlers API integration", () => {
     expect(verifyJson.payload.siteId).toBe("pashupati");
   });
 
+  it("GET and POST /api/walks-roles allow ONLY admins to assign editor or visitor to non-admin users", async () => {
+    const visitorList = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        headers: { "x-walks-actor-role": "visitor" }
+      }),
+      TEST_ENV
+    );
+    expect(visitorList.status).toBe(403);
+
+    const editorList = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        headers: { "x-walks-actor-role": "editor" }
+      }),
+      TEST_ENV
+    );
+    expect(editorList.status).toBe(403);
+
+    const adminList = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        headers: { "x-walks-actor-role": "admin" }
+      }),
+      TEST_ENV
+    );
+    expect(adminList.status).toBe(200);
+
+    // Editor cannot assign roles
+    const editorAssign = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-walks-actor-role": "editor"
+        },
+        body: JSON.stringify({ userId: "usr-visitor-01", walksRole: "editor" })
+      }),
+      TEST_ENV
+    );
+    expect(editorAssign.status).toBe(403);
+
+    // Admin can promote visitor -> editor
+    const promoteRes = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-walks-actor-role": "admin"
+        },
+        body: JSON.stringify({
+          userId: "usr-visitor-01",
+          walksRole: "editor",
+          walksEditorSites: ["pashupati"]
+        })
+      }),
+      TEST_ENV
+    );
+    expect(promoteRes.status).toBe(200);
+    const promoteJson = (await promoteRes.json()) as {
+      ok: boolean;
+      user: { walksRole: string };
+    };
+    expect(promoteJson.user.walksRole).toBe("editor");
+
+    // Admin can demote editor -> visitor
+    const demoteRes = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-walks-actor-role": "admin"
+        },
+        body: JSON.stringify({ userId: "usr-visitor-01", walksRole: "visitor" })
+      }),
+      TEST_ENV
+    );
+    expect(demoteRes.status).toBe(200);
+
+    // Admin cannot assign 'admin' role in-app or modify another admin
+    const promoteAdminRes = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-walks-actor-role": "admin"
+        },
+        body: JSON.stringify({ userId: "usr-visitor-01", walksRole: "admin" })
+      }),
+      TEST_ENV
+    );
+    expect(promoteAdminRes.status).toBe(403);
+
+    const demoteAdminRes = await handleApiRequest(
+      new Request("https://walk.nepalinmotion.test/api/walks-roles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-walks-actor-role": "admin"
+        },
+        body: JSON.stringify({ userId: "usr-admin-01", walksRole: "editor" })
+      }),
+      TEST_ENV
+    );
+    expect(demoteAdminRes.status).toBe(403);
+  });
+
   it("returns 404 for unknown API routes", async () => {
     const res = await handleApiRequest(
       new Request("https://walk.nepalinmotion.test/api/nonexistent"),

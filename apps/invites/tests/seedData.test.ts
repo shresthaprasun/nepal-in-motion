@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   EVENT_CATEGORIES,
   getSeatsRemaining,
+  INVITES_HOST_TYPES,
   isPointInsideGeofence
 } from "@nepal-in-motion/shared";
 import {
@@ -27,5 +28,12 @@ describe("apps/web Nepal Invites platform seed integrity", () => {
     expect(langtang).toBeDefined();
     expect(isPointInsideGeofence(langtang!.coords, rasuwaAlert)).toBe(true);
     expect(INITIAL_KYC_SUBMISSIONS.every((k) => k.status === "pending")).toBe(true);
+  });
+
+  it("represents all three host types (individual, group, organization) in seed events", () => {
+    const presentTypes = new Set(INITIAL_EVENTS.map((e) => e.host.profileType));
+    for (const hostType of INVITES_HOST_TYPES) {
+      expect(presentTypes.has(hostType)).toBe(true);
+    }
   });
 });

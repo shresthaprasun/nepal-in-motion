@@ -134,7 +134,128 @@ export const EVENT_CATEGORIES: readonly EventCategoryMeta[] = [
   }
 ];
 
-export type HostProfileType = "individual" | "organization";
+export type HostProfileType = "individual" | "group" | "organization";
+export type InvitesHostType = HostProfileType;
+
+export const INVITES_HOST_TYPES: readonly InvitesHostType[] = [
+  "individual",
+  "group",
+  "organization"
+];
+
+export interface InvitesHostTypeMeta {
+  id: InvitesHostType;
+  label: LocalizedText;
+  description: string;
+  requirements: string[];
+}
+
+export const INVITES_HOST_TYPE_META: Record<InvitesHostType, InvitesHostTypeMeta> = {
+  individual: {
+    id: "individual",
+    label: { en: "Individual Host", ne: "व्यक्तिगत आयोजक" },
+    description:
+      "Independent facilitators, mountain guides, workshop hosts, and solo community organizers.",
+    requirements: [
+      "Government-issued ID (Citizenship, Passport, or Driving License)",
+      "Personal PAN number",
+      "Live selfie verification"
+    ]
+  },
+  group: {
+    id: "group",
+    label: { en: "Group / Collective", ne: "समूह / सामुदायिक टोली" },
+    description:
+      "Community clubs, trekking collectives, student societies, and recurring meetup groups.",
+    requirements: [
+      "Lead organizer government ID & PAN",
+      "Group name, charter/description & co-organizer contact",
+      "Ward notification for public gatherings"
+    ]
+  },
+  organization: {
+    id: "organization",
+    label: { en: "Organization (KYB)", ne: "दर्ता संस्था / कम्पनी" },
+    description:
+      "Legally registered businesses, venues, event companies, cooperatives, and NGOs.",
+    requirements: [
+      "OCR / Department of Industry company registration certificate",
+      "Company PAN / VAT registration",
+      "Ward business registration & authorized signatory ID"
+    ]
+  }
+};
+
+export function isValidInvitesHostType(value: unknown): value is InvitesHostType {
+  return (
+    value === "individual" || value === "group" || value === "organization"
+  );
+}
+
+export type WalksUserRole = "admin" | "editor" | "visitor";
+export type AssignableWalksRole = "editor" | "visitor";
+
+export const WALKS_USER_ROLES: readonly WalksUserRole[] = [
+  "admin",
+  "editor",
+  "visitor"
+];
+
+export const ASSIGNABLE_WALKS_ROLES: readonly AssignableWalksRole[] = [
+  "editor",
+  "visitor"
+];
+
+export function isValidWalksUserRole(value: unknown): value is WalksUserRole {
+  return value === "admin" || value === "editor" || value === "visitor";
+}
+
+export function isWalksAdmin(role: WalksUserRole | null | undefined): boolean {
+  return role === "admin";
+}
+
+export function canEditWalkSite(
+  role: WalksUserRole | null | undefined,
+  assignedSites: readonly string[] = [],
+  siteId?: string
+): boolean {
+  if (role === "admin") return true;
+  if (role !== "editor") return false;
+  if (!siteId || assignedSites.length === 0) return true;
+  return assignedSites.includes("*") || assignedSites.includes(siteId);
+}
+
+/**
+ * Enforces Nepal Walks role-assignment rules:
+ * - Only `admin` users can assign `editor` or `visitor` roles.
+ * - Neither `editor` nor `visitor` can assign or modify any role.
+ * - Existing `admin` users cannot be modified in-app and `admin` cannot be assigned in-app.
+ */
+export function canAssignWalksRole(
+  actorRole: WalksUserRole | null | undefined,
+  targetCurrentRole: WalksUserRole,
+  nextRole: unknown
+): { allowed: boolean; reason?: string } {
+  if (actorRole !== "admin") {
+    return {
+      allowed: false,
+      reason: "Only Nepal Walks admins can assign editor or visitor roles."
+    };
+  }
+  if (targetCurrentRole === "admin") {
+    return {
+      allowed: false,
+      reason: "Admin accounts cannot be modified via in-app role management."
+    };
+  }
+  if (nextRole !== "editor" && nextRole !== "visitor") {
+    return {
+      allowed: false,
+      reason: "Admins can only assign the 'editor' or 'visitor' role."
+    };
+  }
+  return { allowed: true };
+}
 
 export type HostVerificationTier =
   | "unverified"

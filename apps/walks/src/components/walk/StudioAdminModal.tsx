@@ -1,5 +1,11 @@
 import { useEffect, useState, type ChangeEvent } from "react";
-import type { ElevationPoint, RelevantAppLink } from "@nepal-in-motion/shared";
+import { useAuthSession } from "@nepal-in-motion/auth";
+import {
+  isWalksAdmin,
+  type ElevationPoint,
+  type RelevantAppLink
+} from "@nepal-in-motion/shared";
+import { StudioRolesTab } from "./StudioRolesTab";
 import {
   buildOpenEditUrl,
   type StoredEditorCapability
@@ -18,7 +24,7 @@ import {
 
 export interface StudioAdminModalProps {
   isOpen: boolean;
-  initialTab?: "share" | "new_site";
+  initialTab?: "share" | "new_site" | "roles";
   currentSiteId: string;
   capability: StoredEditorCapability | null;
   onCapabilityChange: (cap: StoredEditorCapability | null) => void;
@@ -90,7 +96,9 @@ export function StudioAdminModal({
   onSiteCreated,
   onClose
 }: StudioAdminModalProps) {
-  const [tab, setTab] = useState<"share" | "new_site">(initialTab);
+  const { user: authUser, configured: authConfigured } = useAuthSession();
+  const isAdmin = !authConfigured || isWalksAdmin(authUser?.walksRole);
+  const [tab, setTab] = useState<"share" | "new_site" | "roles">(initialTab);
 
   useEffect(() => {
     if (isOpen) {
@@ -300,7 +308,22 @@ export function StudioAdminModal({
             <MountainIcon size={15} />
             <span>+ Add New Site</span>
           </button>
+          {isAdmin ? (
+            <button
+              type="button"
+              data-testid="studio-tab-roles"
+              aria-pressed={tab === "roles"}
+              onClick={() => setTab("roles")}
+              className={`btn ${tab === "roles" ? "btn-primary" : "btn-secondary"}`}
+              style={{ fontSize: "0.82rem", padding: "8px 10px" }}
+            >
+              <ShieldIcon size={15} />
+              <span>Roles</span>
+            </button>
+          ) : null}
         </div>
+
+        {tab === "roles" ? <StudioRolesTab /> : null}
 
         {/* TAB 1: OPEN SHAREABLE EDIT LINK */}
         {tab === "share" ? (

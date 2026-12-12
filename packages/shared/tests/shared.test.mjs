@@ -11,6 +11,13 @@ import {
   calculateRefundQuote,
   isPointInsideGeofence,
   getSeatsRemaining,
+  INVITES_HOST_TYPES,
+  INVITES_HOST_TYPE_META,
+  isValidInvitesHostType,
+  WALKS_USER_ROLES,
+  canEditWalkSite,
+  canAssignWalksRole,
+  isWalksAdmin,
 } from "../dist/index.js";
 
 const PASHUPATI_BOUNDS = {
@@ -251,5 +258,36 @@ describe("Nepal Invites platform domain helpers", () => {
     );
     assert.equal(getSeatsRemaining({ capacity: 12, seatsBooked: 9 }), 3);
     assert.equal(getSeatsRemaining({ capacity: 10, seatsBooked: 12 }), 0);
+  });
+});
+
+describe("Unified user host types (Invites) & roles (Walks)", () => {
+  it("supports individual, group, and organization host types for Nepal Invites", () => {
+    assert.deepEqual([...INVITES_HOST_TYPES], ["individual", "group", "organization"]);
+    for (const hostType of INVITES_HOST_TYPES) {
+      assert.equal(isValidInvitesHostType(hostType), true);
+      assert.ok(INVITES_HOST_TYPE_META[hostType].requirements.length >= 3);
+    }
+    assert.equal(isValidInvitesHostType("enterprise"), false);
+  });
+
+  it("enforces admin, editor, and visitor permissions and admin-only role assignment", () => {
+    assert.deepEqual([...WALKS_USER_ROLES], ["admin", "editor", "visitor"]);
+    assert.equal(isWalksAdmin("admin"), true);
+    assert.equal(isWalksAdmin("editor"), false);
+    assert.equal(isWalksAdmin("visitor"), false);
+
+    assert.equal(canEditWalkSite("admin", [], "pashupati"), true);
+    assert.equal(canEditWalkSite("editor", ["pashupati"], "pashupati"), true);
+    assert.equal(canEditWalkSite("editor", ["boudhanath"], "pashupati"), false);
+    assert.equal(canEditWalkSite("visitor", ["*"], "pashupati"), false);
+
+    // Only admin can assign editor or visitor to non-admin users
+    assert.equal(canAssignWalksRole("admin", "visitor", "editor").allowed, true);
+    assert.equal(canAssignWalksRole("admin", "editor", "visitor").allowed, true);
+    assert.equal(canAssignWalksRole("admin", "visitor", "admin").allowed, false);
+    assert.equal(canAssignWalksRole("admin", "admin", "editor").allowed, false);
+    assert.equal(canAssignWalksRole("editor", "visitor", "editor").allowed, false);
+    assert.equal(canAssignWalksRole("visitor", "visitor", "editor").allowed, false);
   });
 });

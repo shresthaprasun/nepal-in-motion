@@ -11,6 +11,9 @@ export interface AuthUserSummary {
   fullName?: string;
   avatarUrl?: string;
   provider?: string;
+  invitesHostType?: "individual" | "group" | "organization" | null;
+  walksRole?: "admin" | "editor" | "visitor";
+  walksEditorSites?: string[];
 }
 
 const ALLOWED_APEX_DOMAINS = ["nepalinmotion.com", "nepalinvites.com"] as const;

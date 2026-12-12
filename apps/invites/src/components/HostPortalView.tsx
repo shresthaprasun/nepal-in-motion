@@ -4,6 +4,8 @@ import {
   type EventCategoryId,
   type EventListing,
   type HostProfileType,
+  INVITES_HOST_TYPE_META,
+  INVITES_HOST_TYPES,
   type KycSubmission
 } from "@nepal-in-motion/shared";
 
@@ -117,9 +119,9 @@ export function HostPortalView({
         </span>
         <h1>Host Onboarding, Verification (KYC / KYB) & Payouts</h1>
         <p style={{ margin: 0, color: "var(--color-ink-muted)" }}>
-          Complete Individual KYC (Citizenship/Passport + PAN) or Organization
-          KYB (OCR + PAN/VAT + Ward registration) to publish paid experiences
-          with automated T+2 settlements via eSewa, Khalti, or ConnectIPS.
+          Complete Individual KYC, Group / Collective verification, or
+          Organization KYB to publish paid experiences with automated T+2
+          settlements via eSewa, Khalti, or ConnectIPS.
         </p>
       </section>
 
@@ -133,8 +135,30 @@ export function HostPortalView({
         {/* KYC/KYB Verification Form */}
         <form className="ni-card" onSubmit={handleKycSubmit} style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           <h2>1. Host KYC / KYB Verification</h2>
+          <div
+            data-testid="host-type-requirements"
+            style={{
+              padding: "10px 12px",
+              borderRadius: "var(--radius-sm)",
+              background: "var(--color-bg-parchment)",
+              border: "1px solid var(--color-border)",
+              fontSize: "0.8rem"
+            }}
+          >
+            <strong style={{ display: "block", marginBottom: "4px" }}>
+              {INVITES_HOST_TYPE_META[profileType].label.en} Requirements
+            </strong>
+            <p style={{ margin: "0 0 6px", color: "var(--color-ink-muted)" }}>
+              {INVITES_HOST_TYPE_META[profileType].description}
+            </p>
+            <ul style={{ margin: 0, paddingLeft: "18px", color: "var(--color-ink-muted)" }}>
+              {INVITES_HOST_TYPE_META[profileType].requirements.map((req) => (
+                <li key={req}>{req}</li>
+              ))}
+            </ul>
+          </div>
           <label className="ni-field">
-            <span>Host or Organization Name</span>
+            <span>Host, Group, or Organization Name</span>
             <input
               className="ni-input"
               required
@@ -145,16 +169,20 @@ export function HostPortalView({
           </label>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
             <label className="ni-field">
-              <span>Profile Type</span>
+              <span>Host Type</span>
               <select
                 className="ni-select"
+                data-testid="host-profile-type-select"
                 value={profileType}
                 onChange={(e) =>
                   setProfileType(e.target.value as HostProfileType)
                 }
               >
-                <option value="individual">Individual Host (KYC)</option>
-                <option value="organization">Registered Entity (KYB)</option>
+                {INVITES_HOST_TYPES.map((typeId) => (
+                  <option key={typeId} value={typeId}>
+                    {INVITES_HOST_TYPE_META[typeId].label.en}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="ni-field">

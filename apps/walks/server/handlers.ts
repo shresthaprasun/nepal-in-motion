@@ -10,14 +10,22 @@ import {
   handleCreateEditorLink,
   handleVerifyEditorToken
 } from "./routes/editorAuth.ts";
+import {
+  handleAssignWalksRole,
+  handleGetWalksRoles,
+  resetWalksRolesForTests
+} from "./routes/roles.ts";
 import { handleSaveSite } from "./routes/siteSave.ts";
 import {
   handleGetVotes,
   handlePostVote,
-  resetInMemoryStateForTests
+  resetInMemoryStateForTests as resetVotesForTests
 } from "./routes/votes.ts";
 
-export { resetInMemoryStateForTests };
+export function resetInMemoryStateForTests(): void {
+  resetVotesForTests();
+  resetWalksRolesForTests();
+}
 export type { ApiEnv };
 
 export async function handleApiRequest(
@@ -64,6 +72,14 @@ export async function handleApiRequest(
 
   if (pathname === "/api/site-save" && method === "POST") {
     return handleSaveSite(request, env);
+  }
+
+  if (pathname === "/api/walks-roles" && method === "GET") {
+    return handleGetWalksRoles(request, env);
+  }
+
+  if (pathname === "/api/walks-roles" && method === "POST") {
+    return handleAssignWalksRole(request, env);
   }
 
   if (pathname === "/api/votes" && method === "GET") {

@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from "react";
-import type {
-  GeofenceHazardAlert,
-  HazardSeverity,
-  KycStatus,
-  KycSubmission
+import {
+  type GeofenceHazardAlert,
+  type HazardSeverity,
+  INVITES_HOST_TYPE_META,
+  type KycStatus,
+  type KycSubmission
 } from "@nepal-in-motion/shared";
 
 interface AdminPanelViewProps {
@@ -98,8 +99,10 @@ export function AdminPanelView({
                 </span>
               </div>
               <div style={{ fontSize: "0.8rem", color: "var(--color-ink-muted)" }}>
-                {sub.profileType.toUpperCase()} · {sub.district} · Doc:{" "}
-                {sub.documentType} · PAN: {sub.panNumber}
+                {INVITES_HOST_TYPE_META[sub.profileType]?.label.en ??
+                  sub.profileType.toUpperCase()}{" "}
+                · {sub.district} · Doc: {sub.documentType} · PAN:{" "}
+                {sub.panNumber}
               </div>
               {sub.notes ? (
                 <div style={{ fontSize: "0.78rem", color: "var(--color-ink-subtle)" }}>

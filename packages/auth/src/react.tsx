@@ -58,13 +58,72 @@ export function useAuthSession(): UseAuthSessionResult {
       };
     };
 
+    const hydrateProfileRoles = async (
+      baseUser: AuthUserSummary
+    ): Promise<AuthUserSummary> => {
+      try {
+        const { data: profile } = await client
+          .from("profiles")
+          .select("full_name, invites_host_type, walks_role, walks_editor_sites")
+          .eq("id", baseUser.id)
+          .maybeSingle();
+
+        if (!profile) {
+          return { ...baseUser, walksRole: "visitor", walksEditorSites: [] };
+        }
+
+        const rawRole = profile.walks_role;
+        const walksRole =
+          rawRole === "admin" || rawRole === "editor" || rawRole === "visitor"
+            ? rawRole
+            : "visitor";
+        const rawHost = profile.invites_host_type;
+        const invitesHostType =
+          rawHost === "individual" ||
+          rawHost === "group" ||
+          rawHost === "organization"
+            ? rawHost
+            : null;
+
+        return {
+          ...baseUser,
+          fullName:
+            typeof profile.full_name === "string" && profile.full_name.trim()
+              ? profile.full_name
+              : baseUser.fullName,
+          invitesHostType,
+          walksRole,
+          walksEditorSites: Array.isArray(profile.walks_editor_sites)
+            ? (profile.walks_editor_sites as string[])
+            : []
+        };
+      } catch {
+        return { ...baseUser, walksRole: "visitor", walksEditorSites: [] };
+      }
+    };
+
+    const applyRawUser = (raw: RawAuthUser | null) => {
+      const mapped = mapUser(raw);
+      if (!mapped) {
+        if (mounted) {
+          setUser(null);
+          setLoading(false);
+        }
+        return;
+      }
+      void hydrateProfileRoles(mapped).then((enriched) => {
+        if (!mounted) return;
+        setUser(enriched);
+        setLoading(false);
+      });
+    };
+
     const syncUser = () => {
       client.auth
         .getUser()
         .then(({ data }: { data: { user: RawAuthUser | null } }) => {
           if (!mounted) return;
-          setUser(mapUser(data.user));
-          setLoading(false);
+          applyRawUser(data.user);
         })
         .catch(() => {
           if (!mounted) return;
@@ -77,8 +136,7 @@ export function useAuthSession(): UseAuthSessionResult {
     const { data: sub } = client.auth.onAuthStateChange(
       (_event: string, session: { user: RawAuthUser | null } | null) => {
         if (!mounted) return;
-        setUser(mapUser(session?.user ?? null));
-        setLoading(false);
+        applyRawUser(session?.user ?? null);
       }
     );
 

@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import type { KycStatus, KycSubmission } from "@nepal-in-motion/shared";
+import {
+  isValidInvitesHostType,
+  type KycStatus,
+  type KycSubmission
+} from "@nepal-in-motion/shared";
 import {
   submitKycInStore,
   updateKycStatusInStore
@@ -9,8 +13,18 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as KycSubmission | null;
-  if (!body?.id || !body.hostName) {
-    return NextResponse.json({ error: "Invalid KYC payload" }, { status: 400 });
+  if (
+    !body?.id ||
+    !body.hostName ||
+    !isValidInvitesHostType(body.profileType)
+  ) {
+    return NextResponse.json(
+      {
+        error:
+          "Invalid KYC payload (hostName and profileType: individual | group | organization are required)."
+      },
+      { status: 400 }
+    );
   }
   const saved = await submitKycInStore(body);
   return NextResponse.json({ ok: true, submission: saved }, { status: 201 });

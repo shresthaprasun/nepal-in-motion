@@ -1,8 +1,10 @@
 "use client";
 
+import { useAuthSession } from "@nepal-in-motion/auth";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  canEditWalkSite,
   resolveRouteNodes,
   type Amenity,
   type AmenityCategory,
@@ -51,6 +53,12 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
     ? `?${searchParams.toString()}`
     : "";
   const router = useRouter();
+  const { user: authUser, configured: authConfigured } = useAuthSession();
+  const canEditCurrentSite =
+    !authConfigured ||
+    (authUser
+      ? canEditWalkSite(authUser.walksRole, authUser.walksEditorSites, siteId)
+      : false);
 
   const [bundle, setBundle] = useState<SiteBundle | null>(null);
   const [loading, setLoading] = useState(true);
@@ -627,6 +635,7 @@ export function SiteWalkPage({ siteId = "pashupati" }: { siteId?: string }) {
           isUnlocked={isUnlocked}
           offlineMeta={offlineMeta}
           editorMode={editorMode}
+          canEdit={canEditCurrentSite}
           onOfflineSaved={setOfflineMeta}
           onToggleEditorMode={handleToggleEditorMode}
           onOpenEtiquette={handleOpenEtiquette}

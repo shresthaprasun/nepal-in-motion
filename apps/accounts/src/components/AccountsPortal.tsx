@@ -7,7 +7,10 @@ import {
   supportsPasskeys,
   useAuthSession
 } from "@nepal-in-motion/auth";
-import { getEcosystemUrls } from "@nepal-in-motion/shared";
+import {
+  getEcosystemUrls,
+  INVITES_HOST_TYPE_META
+} from "@nepal-in-motion/shared";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { PasskeyRecord } from "../lib/webauthn";
@@ -155,7 +158,24 @@ export function AccountsPortal() {
       ) : (
         <>
           <section className="accounts-card" data-testid="account-dashboard">
-            <span className="accounts-badge">Signed In · Passwordless SSO</span>
+            <div className="accounts-row" style={{ marginBottom: "8px" }}>
+              <span className="accounts-badge">Signed In · Passwordless SSO</span>
+              <span
+                className="accounts-badge"
+                data-testid="walks-role-badge"
+              >
+                Walks Role: {(user.walksRole ?? "visitor").toUpperCase()}
+              </span>
+              {user.invitesHostType ? (
+                <span
+                  className="accounts-badge"
+                  data-testid="invites-host-type-badge"
+                >
+                  Invites Host:{" "}
+                  {INVITES_HOST_TYPE_META[user.invitesHostType].label.en}
+                </span>
+              ) : null}
+            </div>
             <h1 className="accounts-heading">{fullName || user.email}</h1>
             <p className="accounts-sub">
               Signed in as <strong>{user.email}</strong>
